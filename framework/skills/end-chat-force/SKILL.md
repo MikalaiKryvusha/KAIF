@@ -14,7 +14,13 @@ closes) — never «the window feels full»; with hooks running, the context-win
 At the measured forced level, enter this skill instead of continuing ordinary work. A new owner message does not clear an unfinished
 closure while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish this forced handover. After entering this skill, run only the handover — never a new task, build, test suite or judge.
 
+For a window-triggered force closure in Codex, check `node .kaif/hooks/codex-context.mjs --measure-force`
+(origin: `framework/hooks/`). Exit 0 means the thread reached 95%. At 85% start soft closure and
+at 90% expedite it. An explicit urgent closure order from the owner still applies at any level.
+
 ## Step 1. The handover — only what must not be lost
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
 Update `STATUS.md`, tersely:
 
@@ -59,6 +65,10 @@ Write that line into `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` at the project
 print it: the Stop hook `stop-farewell-capture.mjs` only repeats the write, and in a session whose hooks do not run nothing else does.
 
 ## What this skill refuses to skip
+
+In Codex, after saving STATUS and the farewell and just before sending the farewell, run
+`node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
+the autonomous loop and identifies this thread to the Stop farewell hook.
 
 - **The handover.** No closure without Step 1 — that is the one thing force mode exists to protect.
 - **The staging gate.** A sweeping add that grabs the owner's stray files is not faster, it is a

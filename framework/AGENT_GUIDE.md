@@ -305,7 +305,7 @@ excepts does not hold). Orchestrated work (parallel evidence fan-out, adversaria
 cycles, per backlog item. **A brief to a subagent has five parts** (2.10): task context · bounds · role · report · the main agent's duty
 after — subagents counted before and after against the project owner's budget, the report a finding until verified — copy
 `.kaif/_subagent-brief-template.md`; where the subagent hook is wired (`.kaif/hooks/subagent-preamble.mjs`), it adds the canon reading
-and three bounds. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
+and three bounds. If the owner enables strict code review for this chat, announce the trigger and use `/strict-code-review` for each finished change. Otherwise follow the usual cadence. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
 done — mandatory in the loops and in `/release`. **KAIF adds one obligation at step 5, and it is stated HERE rather than inside the
 loop's own text:** verification is not only *observed*, it is *produced*. New behaviour ships together with the artifact that checks it
 — test suite, checklist, fixture, guard — planned in the SAME step, never "later" (`TESTING_FRAMEWORK.md` → "The work produces its own

@@ -56,7 +56,7 @@ content of the `FILE:` block below (verbatim — the label is law). Then print:
 **Step 3 — hand over.** Run (substituting the owner's parameters; omit what they didn't set):
 
 ```bash
-node KAIF-LOADER.mjs --lang <code>
+node KAIF-LOADER.mjs --lang <code>{{INSTALL_SOURCE}}
 ```
 
 The loader fetches the machinery from the origin (sha256-verified), and the machinery deploys KAIF

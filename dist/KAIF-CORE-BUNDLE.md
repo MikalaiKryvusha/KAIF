@@ -1,16 +1,16 @@
 <!-- GENERATED FILE — the KAIF installer bundle. Built by tools/build-framework.mjs; fetched and parsed by KAIF-CORE.mjs. Never edit or deploy by hand. -->
-# KAIF-CORE-BUNDLE · v2.10 (2026-11-22)
+# KAIF-CORE-BUNDLE · v2.10-rc1 (2026-12-05)
 
 > **FILE: `kaif-bundle-manifest.json`** — bundle metadata (data for KAIF-CORE, never written to disk)
 
 ``````json
 {
   "framework": "KAIF",
-  "version": "2.10",
-  "released": "2026-11-22",
+  "version": "2.10-rc1",
+  "released": "2026-12-05",
   "build": {
-    "sourceTree": "6ff903d992fd1ed7a39ca49edd541ad46c2315e21d506287890ee8eec578bd20",
-    "prerelease": null
+    "sourceTree": "b7b626ad58fef45f50fa1f7c0bf0c9ab530a66fbd3f2f43ee96e3789742be1cf",
+    "prerelease": "2.10"
   },
   "templateNotes": [
     "Release codename for this version: KAIF 2.10 — Confronted KAIF (owner's choice, background question, 2026-11-21).",
@@ -414,7 +414,7 @@
       "# Портрет голоса владельца KAIF — публичный слепок правил",
       "# Ядро голоса и мышления владельца KAIF — публичный слепок"
     ],
-    "url": "https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.10/AUTHOR_STYLOMETRY.md"
+    "url": "https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.10-rc1/AUTHOR_STYLOMETRY.md"
   },
   "sources": {
     ".kaif/_explain-page-template.html": "framework/templates/_explain-page-template.html",
@@ -424,6 +424,7 @@
     ".kaif/_testcases-template.md": "framework/templates/_testcases-template.md",
     ".kaif/_testrun-report-template.md": "framework/templates/_testrun-report-template.md",
     ".kaif/hooks/clock-now.mjs": "framework/hooks/clock-now.mjs",
+    ".kaif/hooks/codex-context.mjs": "framework/hooks/codex-context.mjs",
     ".kaif/hooks/context-window.mjs": "framework/hooks/context-window.mjs",
     ".kaif/hooks/kimi-config-fragment.toml": "framework/hooks/kimi-config-fragment.toml",
     ".kaif/hooks/kimi-hook.mjs": "framework/hooks/kimi-hook.mjs",
@@ -484,6 +485,7 @@
     ".kaif/skills-canonical/report-bug/SKILL.md": "framework/skills/report-bug/SKILL.md",
     ".kaif/skills-canonical/resume/SKILL.md": "framework/skills/resume/SKILL.md",
     ".kaif/skills-canonical/revision/SKILL.md": "framework/skills/revision/SKILL.md",
+    ".kaif/skills-canonical/strict-code-review/SKILL.md": "framework/skills/strict-code-review/SKILL.md",
     ".kaif/skills-canonical/team-deployment/references/team-adopt.md": "framework/skills/team-deployment/references/team-adopt.md",
     ".kaif/skills-canonical/team-deployment/references/team-ci-template.md": "framework/skills/team-deployment/references/team-ci-template.md",
     ".kaif/skills-canonical/team-deployment/references/team-constitution-template.md": "framework/skills/team-deployment/references/team-constitution-template.md",
@@ -616,6 +618,9 @@
   "sectionsNew": {
     "prev": "v2.9",
     "files": {
+      ".kaif/hooks/README.md": [
+        "### Codex installation and update"
+      ],
       ".kaif/KAIF_REFERENCE.md": [
         "### `TESTING_FRAMEWORK.md` → Red is a claim too — earn it like green"
       ],
@@ -937,7 +942,7 @@ excepts does not hold). Orchestrated work (parallel evidence fan-out, adversaria
 cycles, per backlog item. **A brief to a subagent has five parts** (2.10): task context · bounds · role · report · the main agent's duty
 after — subagents counted before and after against the project owner's budget, the report a finding until verified — copy
 `.kaif/_subagent-brief-template.md`; where the subagent hook is wired (`.kaif/hooks/subagent-preamble.mjs`), it adds the canon reading
-and three bounds. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
+and three bounds. If the owner enables strict code review for this chat, announce the trigger and use `/strict-code-review` for each finished change. Otherwise follow the usual cadence. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
 done — mandatory in the loops and in `/release`. **KAIF adds one obligation at step 5, and it is stated HERE rather than inside the
 loop's own text:** verification is not only *observed*, it is *produced*. New behaviour ships together with the artifact that checks it
 — test suite, checklist, fixture, guard — planned in the SAME step, never "later" (`TESTING_FRAMEWORK.md` → "The work produces its own
@@ -3361,7 +3366,7 @@ project's working language); **OTHER KAIF documents** — the project's local "h
 
 ## 6. The skill system
 
-Thirty-seven skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
+Thirty-eight skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
 mirrored into every declared agent system (§7.3). Groups:
 
 - **Session:** `resume` (read ALL canon documents, pick one main thing) · `pause` (soft-park the
@@ -3383,6 +3388,7 @@ mirrored into every declared agent system (§7.3). Groups:
   meta-plan with phases → operational plan of the NEXT phase only).
 - **Vision:** `revision` · `fix-vision` · `what-next` · `help-kaif` (reads THIS reference).
 - **Canon writing:** `derive-styleguide` (§13.4).
+- **Strict code review:** `strict-code-review` enables independent review of each finished code change for the current chat at the owner’s request. After fixes a fresh reviewer checks the revised diff until a round finds no confirmed defects.
 - **Code quality (2.1):** `code-revision` — the periodic reading revision of the codebase by the
   strongest model: zoned parallel reviewers armed with the project's paid-for failure classes
   (EXPERIENCE + bugs), verbatim quote per finding, adversarial skeptic with the default verdict
@@ -3429,7 +3435,7 @@ gates (§7.5) and self-cleans the installer.
 
 Declared via `--agents` (default: claude-code, codex, kimi-code, grok-build, cline, zoo-code). The canonical
 skill set lives in `.kaif/skills-canonical/`; mirrors derive from it mechanically (`sync` command;
-`update-verify` re-syncs automatically). Kimi Code reads native `AGENTS.md` and receives
+`update-verify` re-syncs automatically). The primary RC1 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge 16 project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
 `.kimi-code/skills/<name>/SKILL.md`: descriptions become folded YAML blocks (safe for `: ` and localized
 alias tails), invocations become `/skill:<name>`, resources use `${KIMI_SKILL_DIR}`, and references travel
 beside the skill. The Kimi-specific directory keeps its adapted text separate from Codex's `.agents/skills/`
@@ -3829,7 +3835,7 @@ in `farewell-capture.json` → `closedSessionIds`, so a completed closure ends l
 `stop-status-guard.mjs` (a dirty worktree or a commit within 3 h while `STATUS.md` went stale → one soft block per
 session, naming what it saw), `prompt-resume-word.mjs` (2.7, epic RS: the prompt's FIRST word is `resume` or its Russian shorthand — an imperative
 before it counts, the Russian noun as a heading with a colon does not (2.8) → the order to run `/resume` in full before the work;
-a leading "stop" → the order to stop in this turn (2.8, epic OW — an amplifier of "The owner's word mid-turn"); silent on every other message — Claude Code only,
+a leading "stop" → the order to stop in this turn (2.8, epic OW — an amplifier of "The owner's word mid-turn"); Codex and Claude Code receive the prompt text,
 other systems' prompt field not verified), `clock-now.mjs` (2.10, epic PT; origin tickets #170 · #172: one context line with the
 machine's local moment on every prompt, and on the owner's own prompt the presence mark `.kaif/owner-presence.json` that lifts the
 contour's quiet hours while fresh (#193); on `PreToolUse` of Write · Edit · MultiEdit a time placeholder — the word NOW, NOW-ISO, DATE
@@ -3878,7 +3884,7 @@ which merges the fragment into `.claude/settings.json` additively — the owner'
 the injection differs, so each script takes `--emit <shape>` and the SAMPLE names the shape
 explicitly — never auto-detection, because a hook must exit silently on anything unclear and a
 wrong guess would therefore fail invisibly. Four samples ship beside the reference one:
-`sample-codex-hooks.json` (identical field names — the scripts run unchanged),
+`sample-codex-hooks.json` (the project registrations merged by `wire-hooks --codex`),
 `sample-cursor-hooks.json`, `sample-copilot-hooks.json`, `sample-antigravity-hooks.json`. Grok
 Build needs none — it reads `.claude/settings.json` directly. Where a system's contract carries
 only one hook of three, the sample ships that one and says why in its own `_readme`; where a
@@ -4391,6 +4397,13 @@ grind the pool of AUTONOMOUS tasks** one by one, until the pool is empty or a bl
 tasks — short chat reports so the human can glance in and see progress.
 
 ## 🔁 Self-invoke and self-restart (the agent starts itself)
+
+In Codex, arm this thread when entering the authorized loop with
+`node .kaif/hooks/codex-context.mjs --loop-on` (at the KAIF origin use `framework/hooks/`).
+The project's Stop hook returns the next continuation while armed. Run the same script with
+`--loop-off` at completion, at a genuine blocker, on an owner stop, or before handing over
+through a closing skill. An Interrupt also disarms the thread. Manual window measurements
+use `context-window.mjs --measure`; see the project's hook README for the five levels.
 
 The agent may and SHOULD invoke this skill **on its own initiative** (via the Skill tool), without
 waiting for an explicit command, when ALL conditions hold:
@@ -5205,7 +5218,13 @@ closes) — never «the window feels full»; with hooks running, the context-win
 At the measured forced level, enter this skill instead of continuing ordinary work. A new owner message does not clear an unfinished
 closure while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish this forced handover. After entering this skill, run only the handover — never a new task, build, test suite or judge.
 
+For a window-triggered force closure in Codex, check `node .kaif/hooks/codex-context.mjs --measure-force`
+(origin: `framework/hooks/`). Exit 0 means the thread reached 95%. At 85% start soft closure and
+at 90% expedite it. An explicit urgent closure order from the owner still applies at any level.
+
 ## Step 1. The handover — only what must not be lost
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
 Update `STATUS.md`, tersely:
 
@@ -5251,6 +5270,10 @@ print it: the Stop hook `stop-farewell-capture.mjs` only repeats the write, and 
 
 ## What this skill refuses to skip
 
+In Codex, after saving STATUS and the farewell and just before sending the farewell, run
+`node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
+the autonomous loop and identifies this thread to the Stop farewell hook.
+
 - **The handover.** No closure without Step 1 — that is the one thing force mode exists to protect.
 - **The staging gate.** A sweeping add that grabs the owner's stray files is not faster, it is a
   leak; the gate's refusal is obeyed even in force mode.
@@ -5291,6 +5314,8 @@ Once the measured window reaches the closing level, do not take another task in 
 message does not clear that obligation while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish the forced handover.
 
 ## Phase A. The advance order — keep working to a natural cut
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
@@ -5430,6 +5455,10 @@ the five steps BEFORE the farewell, never after it — and if a place could not 
 place and its missing retraction command instead of answering `none`.
 
 ## Notes
+
+In Codex, after saving STATUS and the farewell and just before sending the farewell, run
+`node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
+the autonomous loop and identifies this thread to the Stop farewell hook.
 
 - The family in one line: **/pause — the chat continues later; /end-chat-soft — finish properly,
   then say goodbye; /end-chat-force — capture the essentials and say goodbye right now.**
@@ -7002,6 +7031,14 @@ files itself, adds the new ones, never enters owner content (`GOAL.md`, `STATUS.
 directories, your project files), and hands you a short `KAIF_UPDATE_TASK.md` covering ONLY the genuinely
 diverged places. Your cognitive work is that task, not the migration.
 
+**When the owner names a candidate** such as `2.10-rc1`, select that exact tag's
+`https://raw.githubusercontent.com/<owner>/<repo>/v2.10-rc1/dist` from the project's origin.
+Read its manifest first and check that `version` equals the requested candidate. Use the same
+`--source` on rehearsal and deployment. After update-verify, read the installed version and
+include the tag and bundle SHA-256 in the field report. The ordinary release channel serves
+stable releases. Compare candidate numbers numerically within one release line; its final
+version is newer than every candidate. A request to install the final uses the stable channel.
+
 > ⚠️ This changes the framework wrapper. Confirm with the human before applying. Commit first so the
 > update is a clean, revertable diff.
 
@@ -8566,6 +8603,11 @@ restores it quickly and forms a current backlog.
 
 ## What to do
 
+For `$refresh-context window` in Codex, run `node .kaif/hooks/context-window.mjs --measure`
+(at the KAIF origin use `framework/hooks/`). Report the measured tokens and percentage.
+Exit 1 means the measurement is below soft closure; exit 2 means no usable measurement.
+Finish this read-only request here.
+
 1. **Re-read strategy & map:**
    - `MASTER_PLAN.md` — the master plan and phases (where we're going).
    - `PROJECT_STRUCTURE_EXTERNAL_MAP.md` — the map of modules/files and data flows (how it's built).
@@ -9106,7 +9148,9 @@ message, written by the `stop-farewell-capture.mjs` hook. Compare its date with 
 say «the farewell predates the last commit — STATUS.md leads» and trust `STATUS.md`. Carry its «show first / do first» items into
 Step 2. No file → go on; the owner may paste the farewell under `resume` as before (origin ticket #181).
 
-**Do this session's hooks run?** After your first read: `node .kaif/hooks/context-window.mjs --alive` (where the refresh-hooks module is
+**Do this session's hooks run?** In Codex, `--alive` checks the current thread's project monitor. On exit 1 report that its event has yet to be observed and point to Settings → Hooks. Verify skills separately through the client catalog. For other clients follow the interpretation below.
+
+After your first read: `node .kaif/hooks/context-window.mjs --alive` (where the refresh-hooks module is
 deployed). Exit 1 — the agent system ran none of the project's hooks in this session: say so to the owner as the FIRST line of your
 announcement — the project's hooks, skills and `CLAUDE.md` were not given to it — and name his action from the output (Claude Code: the
 window «Trust this folder in Claude Code?» → «Trust folder»). Until then no hook writes the farewell: the message that ends this chat —
@@ -9250,6 +9294,26 @@ to fill it, and pause. The master plan is derived from the goal, never guessed i
 - `MASTER_PLAN.md` is a **living reference**, not a task — never DONE-tag it.
 - The relationship is one-directional: `GOAL.md` drives `MASTER_PLAN.md`, which drives `plans/NN_*.md`.
   Keep it flowing that way — don't let the plan drift from the goal.
+``````
+
+> **FILE: `.kaif/skills-canonical/strict-code-review/SKILL.md`** — replace the command placeholders with the project's real commands
+
+``````md
+---
+name: strict-code-review
+description: Enable strict recurring independent code review for the current chat when the owner explicitly asks for strict code review, a fresh judge for every code change or commit, or the KUMM review procedure for this session. A one-off diff review, an example trigger, and questions about the mode leave the current mode unchanged.
+---
+
+# Strict code review for this chat
+
+On activation, tell the owner immediately in their language which words triggered the skill and what they mean. For example, “Trigger recognized. I understood your request as starting strict periodic code review for the current work in this chat. Each finished code change gets an independent review, with another round after fixes.” If the request includes coding work, continue it in the same turn.
+
+Apply the mode to the current work and subsequent coding in this thread. Carry it in a same-thread context summary. A new chat starts with ordinary KAIF judging at completion of a substantial work item. When the owner asks to return to ordinary review, acknowledge the change and resume that cadence. A single request to review a diff applies to that diff alone.
+
+1. At each finished piece of code and before committing code, give a **fresh independent reviewer** the acceptance criteria, the exact diff and the affected files, including new files. Use the same clean verdict for the commit when the reviewed change is identical. Respect the project's concurrent-agent budget. Omit the author's rationale, earlier verdicts and suspected findings from the brief. Ask for the file and line, a failure scenario and an observable check for each finding.
+2. Verify each finding yourself against the code or a focused run. Fix confirmed defects and rerun their checks. Record why a refuted finding fails reproduction. Assess correctness first, then simplifications and missing checks.
+3. Give the revised diff to a fresh reviewer. Finish when a round yields zero confirmed defects. Cosmetic suggestions can be declined with a reason. If the same defect survives three fix rounds, enter the project's bug-research procedure. If no independent reviewer is available, report the outstanding review and keep the verdict pending.
+4. When a commit is part of the task, record the result in its message: `review: <R> rounds — <N> findings, fixed <K>, refuted <M>`. For a typo or comment-only edit record `review: skipped — <reason>`. If a verdict arrives after an already published commit, attach it using the project's authorized review-record procedure. Review mode alone grants no permission to commit, push or publish.
 ``````
 
 > **FILE: `.kaif/skills-canonical/team-deployment/SKILL.md`** — replace the command placeholders with the project's real commands
@@ -20476,6 +20540,22 @@ try {
     process.stdout.write(kimi ? line : JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: line } }));
   } else if (event === 'PreToolUse') {
     const tool = String(input.tool_name || '');
+    if (tool === 'apply_patch' && typeof input.tool_input?.command === 'string') {
+      // Codex only accepts updatedInput with an explicit permission grant. Leave permission
+      // decisions to the client and ask for a retry when a new markdown timestamp needs filling.
+      for (const section of input.tool_input.command.split(/^\*\*\* (?:Add|Update) File: /m).slice(1)) {
+        const [file, ...lines] = section.split(/\r?\n/);
+        if (!isMarkdown(file)) continue;
+        const added = lines.filter(l => l.startsWith('+')).map(l => l.slice(1)).join('\n');
+        const old = lines.filter(l => l.startsWith('-')).map(l => l.slice(1)).join('\n');
+        if (fill(added, v, carriedWords(old), true) !== added) {
+          process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: event,
+            permissionDecision: 'deny', permissionDecisionReason: 'Fill the new timestamp before retrying this patch. Clock values: ' + JSON.stringify(v) } }));
+          break;
+        }
+      }
+      process.exit(0);
+    }
     // Kimi's Write / Edit name the file `path`, relative to the session folder (live wire of 2026-11-21: {"path":"src/app.mjs",…};
     // bugs/146 of the origin) — the readers below take `file_path`
     const ti = input.tool_input && typeof input.tool_input === 'object' && !input.tool_input.file_path && typeof input.tool_input.path === 'string'
@@ -20492,6 +20572,183 @@ try {
   }
 } catch { /* a hook must never take the session down with it */ }
 process.exit(0);
+``````
+
+> **FILE: `.kaif/hooks/codex-context.mjs`** — refresh-hooks module — verbatim; wired by the install/update task (`kaif-core wire-hooks`, Claude Code), "hooks": "off" opts out (.kaif/hooks/README.md)
+
+``````js
+// Codex hook and manual entry. The rollout identifies the thread and supplies both numbers.
+// Codex events: UserPromptSubmit, PostToolUse, Stop, Interrupt.
+import { closeSync, createReadStream, existsSync, mkdirSync, openSync, readFileSync, readdirSync, readSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { homedir } from 'node:os';
+import { createInterface } from 'node:readline';
+
+const steps = [
+  [75, 'Window warning. Continue the current work.'],
+  [80, 'Bring the current work to a logical cut.'],
+  [85, 'Start $end-chat-soft now.'],
+  [90, 'Expedite $end-chat-soft now.'],
+  [95, 'Execute $end-chat-force immediately.'],
+];
+const readJson = p => JSON.parse(readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
+function rootOf(dir) {
+  let d = resolve(dir);
+  while (!existsSync(join(d, '.kaif', 'kaif.json'))) {
+    const up = dirname(d);
+    if (up === d) return null;
+    d = up;
+  }
+  return d;
+}
+
+function rolloutFor(id) {
+  const dirs = [join(process.env.CODEX_HOME || join(homedir(), '.codex'), 'sessions')];
+  while (dirs.length) {
+    const dir = dirs.pop();
+    if (!existsSync(dir)) continue;
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) dirs.push(join(dir, e.name));
+      else if (e.isFile() && e.name.startsWith('rollout-') && e.name.endsWith('-' + id + '.jsonl')) return join(dir, e.name);
+    }
+  }
+}
+
+async function measurement(path, id, root) {
+  if (!path || !existsSync(path)) return null;
+  const stream = createReadStream(path);
+  const lines = createInterface({ input: stream, crlfDelay: Infinity });
+  let meta;
+  try { for await (const line of lines) { meta = JSON.parse(line.replace(/^\uFEFF/, '')); break; } }
+  finally { lines.close(); stream.destroy(); }
+  if (meta?.type !== 'session_meta' || meta.payload?.id !== id || meta.payload.source?.subagent || meta.payload.source === 'subagent')
+    throw new Error('Transcript does not identify this main Codex thread.');
+  if (typeof meta.payload.cwd === 'string') {
+    const recordedRoot = rootOf(meta.payload.cwd);
+    if (!recordedRoot || relative(root, recordedRoot)) throw new Error('Codex thread belongs to a different project.');
+  }
+  // Only complete records from the tail. A large tool result can temporarily hide the latest sample.
+  const fd = openSync(path, 'r');
+  let rows;
+  try {
+    const size = statSync(path).size, start = Math.max(0, size - 4 * 1024 * 1024);
+    const buf = Buffer.alloc(size - start);
+    const n = readSync(fd, buf, 0, buf.length, start);
+    rows = buf.toString('utf8', 0, n).split('\n');
+    rows.pop();
+    if (start) rows.shift();
+  } finally { closeSync(fd); }
+  for (const line of rows.reverse()) {
+    const r = JSON.parse(line);
+    if (r.type === 'compacted' || (r.type === 'event_msg' && r.payload?.type === 'context_compacted')) return null;
+    if (r.type !== 'event_msg' || r.payload?.type !== 'token_count') continue;
+    const info = r.payload.info, used = info?.last_token_usage?.total_tokens, win = info?.model_context_window;
+    if (Number.isSafeInteger(used) && used >= 0 && Number.isSafeInteger(win) && win > 0) return { used, win };
+    return null;
+  }
+  return null;
+}
+
+async function main() {
+  const mode = process.argv[2];
+  const ev = mode ? {} : JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
+  const id = ev.session_id || process.env.CODEX_THREAD_ID;
+  if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(id || '') || ev.agent_id ||
+      (ev.session_id && process.env.CODEX_THREAD_ID && ev.session_id !== process.env.CODEX_THREAD_ID)) return mode ? 2 : 0;
+  const root = rootOf(ev.cwd || process.cwd());
+  if (!root) return mode ? 2 : 0;
+  const dir = join(root, '.kaif', 'codex-runtime', id);
+  const loop = join(dir, 'autonomous'), seen = join(dir, 'last-event.json');
+  const paused = join(dir, 'paused');
+  const handoverFiles = ['STATUS.md', 'FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md'];
+  const handoverStart = join(dir, 'handover-start.json');
+  const stamp = file => statSync(join(root, file), { bigint: true, throwIfNoEntry: false })?.mtimeNs.toString() ?? null;
+  if (mode === '--loop-off' || ev.hook_event_name === 'Interrupt' ||
+      (ev.hook_event_name === 'UserPromptSubmit' && /^(?:stop|\u0441\u0442\u043e\u043f|\u043f\u0430\u0443\u0437\u0430|\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0441\u044c)(?:\s|[.!?,]|$)/iu.test(String(ev.prompt || '').trim()))) {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(paused, 'paused\n');
+    rmSync(loop, { force: true }); return 0;
+  }
+  if (ev.hook_event_name === 'UserPromptSubmit' || mode === '--loop-on') rmSync(paused, { force: true });
+  if (mode === '--begin-handoff') {
+    mkdirSync(dir, { recursive: true });
+    if (!existsSync(handoverStart)) writeFileSync(handoverStart, JSON.stringify(handoverFiles.map(stamp)));
+    return 0;
+  }
+  if (mode === '--handoff') {
+    if (!existsSync(handoverStart)) throw new Error('Begin this closure with --begin-handoff before writing STATUS and the farewell.');
+    const before = readJson(handoverStart);
+    for (const [i, file] of handoverFiles.entries()) {
+      if (stamp(file) === before[i] || !readFileSync(join(root, file), 'utf8').trim())
+        throw new Error('This closure still needs to save ' + file);
+    }
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'handoff'), new Date().toISOString());
+    rmSync(loop, { force: true });
+    return 0;
+  }
+  const manualMeasure = mode === '--measure' || mode === '--measure-force';
+  if (readJson(join(root, '.kaif', 'kaif.json')).hooks === 'off' && !manualMeasure) return mode ? 1 : 0;
+  if (mode === '--alive') {
+    console.log(existsSync(seen) ? 'KAIF Codex hook observed in this thread at ' + readJson(seen).at : 'No KAIF Codex hook observed in this thread. Check project Hooks and trust in Codex.');
+    return existsSync(seen) ? 0 : 1;
+  }
+  if (mode === '--loop-on') { mkdirSync(dir, { recursive: true }); writeFileSync(loop, 'active\n'); return 0; }
+  const event = ev.hook_event_name;
+  if (!mode && existsSync(paused)) { if (event === 'Stop') console.log('{}'); return 0; }
+  if (event === 'Stop') {
+    const memory = join(root, '.kaif', 'farewell-capture.json');
+    if (existsSync(join(dir, 'handoff')) || (existsSync(memory) && readJson(memory).closedSessionIds?.includes(id))) {
+      console.log('{}');
+      return 0;
+    }
+  }
+  const lock = join(dir, 'lock');
+  let acquired = false;
+  try {
+    if (!mode) {
+      if (!['UserPromptSubmit','PostToolUse','PostCompact','Stop'].includes(event)) return 0;
+      mkdirSync(dir, { recursive: true });
+      for (let i = 0; i < 80; i++) {
+        try { mkdirSync(lock); acquired = true; break; }
+        catch (e) {
+          if (e.code !== 'EEXIST') throw e;
+          try { if (Date.now() - statSync(lock).mtimeMs > 30000) rmSync(lock, { recursive: true, force: true }); } catch {}
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25);
+        }
+      }
+      if (!acquired) return 0;
+    }
+    const prior = existsSync(seen) ? readJson(seen) : {};
+    const path = ev.transcript_path || (prior.path && existsSync(prior.path) ? prior.path : rolloutFor(id));
+    const sample = event === 'PostCompact' ? null : await measurement(path, id, root);
+    const stage = sample && steps.filter(([p]) => sample.used * 100 >= sample.win * p).at(-1);
+    const detail = sample && `KAIF Codex: ${sample.used} / ${sample.win} tokens (${Math.round(100 * sample.used / sample.win)}% used); ${sample.win - sample.used} remaining.`;
+    if (manualMeasure) {
+      console.log(detail ? detail + (stage ? ' ' + stage[1] : '') : 'Current Codex window measurement unavailable.');
+      return !sample ? 2 : stage && stage[0] >= (mode === '--measure-force' ? 95 : 85) ? 0 : 1;
+    }
+    if (mode) return 2;
+    const sameWindow = prior.win === sample?.win && prior.model === (ev.model || prior.model);
+    let level = sameWindow ? Math.min(prior.level || 0, stage?.[0] || 0) : 0;
+    let msg = '';
+    if (stage && stage[0] > level) { level = stage[0]; msg = detail + ' ' + stage[1]; }
+    if (event === 'Stop') {
+      if (stage && stage[0] >= 85) msg = detail + ' ' + stage[1];
+      else if (existsSync(loop)) msg ||= 'Continue the authorized KAIF task from its next executable step. Verify the result. Disarm --loop-off when complete, blocked on the owner, interrupted, or handing over.';
+      else { msg = ''; level = Math.min(level, prior.level || 0); }
+    }
+    const tmp = seen + '.tmp';
+    writeFileSync(tmp, JSON.stringify({ at: new Date().toISOString(), path, model: ev.model || prior.model, win: sample?.win, level }));
+    renameSync(tmp, seen);
+    if (msg) console.log(JSON.stringify(event === 'Stop' ? { decision: 'block', reason: msg } :
+      { hookSpecificOutput: { hookEventName: event, additionalContext: msg } }));
+    else if (event === 'Stop') console.log('{}');
+    return 0;
+  } finally { if (acquired) rmSync(lock, { recursive: true, force: true }); }
+}
+try { process.exitCode = await main(); }
+catch (err) { if (process.argv[2]) { console.error(err.message); process.exitCode = 2; } }
 ``````
 
 > **FILE: `.kaif/hooks/context-window.mjs`** — refresh-hooks module — verbatim; wired by the install/update task (`kaif-core wire-hooks`, Claude Code), "hooks": "off" opts out (.kaif/hooks/README.md)
@@ -21008,7 +21265,7 @@ if (process.argv[2] === '--selftest') {
       'git add STATUS.md', 'git commit -m "wip: handover"', 'git push', 'node tools/commit.mjs "wip: handover"',
       "date '+%Y-%m-%d %H:%M %z'", 'git pull --rebase'];
     const forceDenied = ['git status --short\nnode tools/build-framework.mjs', 'git status --short\rgit push',
-      'git status --short-extra', 'git status --short && git push', 'git status --short$(node tools/build-framework.mjs)',
+      'git status --short-extra', ['git status --short', 'git push'].join(' && '), 'git status --short$(node tools/build-framework.mjs)',
       'git status --short`node tools/build-framework.mjs`', 'git pull', 'git pull --rebase --autostash', 'git merge main',
       'node tools/build-framework.mjs', 'node tools/commit.mjs.evil', 'git push origin main\nnode tools/build-framework.mjs',
       'git status --short\n', '\ngit status --short', 'git status --short\r', '\tgit status', 'git status\u0000 --short'];
@@ -21127,6 +21384,11 @@ export function kimiWiring(configText) {
 }
 const kimiIds = (sid) => [...new Set([sid, sid.startsWith('session_') ? sid.slice(8) : `session_${sid}`])];
 const handRoot = process.env.CLAUDE_PROJECT_DIR || projectRoot(process.cwd());
+if (process.env.CODEX_THREAD_ID && !process.argv[3] && !process.env.KIMI_CODE_SESSION_ID && !process.env.CLAUDE_CODE_SESSION_ID &&
+    ['--alive', '--measure'].includes(process.argv[2])) {
+  await import('./codex-context.mjs');
+  process.exit(process.exitCode ?? 0);
+}
 const handKimiHome = process.env.KIMI_CODE_HOME || join(homedir(), '.kimi-code');
 const handKimiId = process.env.KIMI_CODE_SESSION_ID || (!process.env.CLAUDE_CODE_SESSION_ID && ['--alive', '--measure'].includes(process.argv[2]) ? kimiFallbackId(handRoot, handKimiHome) : '');
 const handKimiBy = process.env.KIMI_CODE_SESSION_ID ? 'session id' : 'the newest Kimi session of the project';
@@ -21845,7 +22107,10 @@ export function decide(ev, st, root, exists = existsSync, lookup = docsLookup(ro
     if (NOT_THE_OWNER.test(String(ev.prompt || ''))) return { line: null, state: s };
     s.weight = 0; return { line: LINES.owner, state: s };
   }
-  if (name === 'PostToolUseFailure') { s.weight = 0; return { line: LINES.failure, state: s }; }
+  if (name === 'PostToolUseFailure' || (name === 'PostToolUse' && (ev.tool_response?.isError === true ||
+      (Number.isInteger(ev.tool_response?.exit_code) && ev.tool_response.exit_code !== 0)))) {
+    s.weight = 0; return { line: LINES.failure, state: s };
+  }
   if (name !== 'PostToolUse') return { line: null, state: s };
   const tool = String(ev.tool_name || ''), file = pathOf(ev.tool_input);
   if (TOUCH_TOOLS.has(tool) && file) {
@@ -22144,10 +22409,7 @@ process.exit(0);
 //  bundle with the predicate broken exactly the 3 order asserts red - hygiene alone never flipped this
 //  marker (TESTING_FRAMEWORK.md, hygiene is not a test)]
 //
-// PORTABILITY — `--emit <shape>`: `claude` only. OpenAI Codex reads the same output fields on
-// UserPromptSubmit, but whether ITS event carries the prompt text was not read in its live
-// documentation — so no Codex sample wires this hook (README table: "prompt field not verified").
-// A wrong guess would fail invisibly; an explicit gap stays visible.
+// Codex UserPromptSubmit supplies prompt text and accepts the default additionalContext envelope.
 // 2.9, epic HK (origin ticket #94): the /resume order names the refresh marker by its FULL path in the project root — an agent that
 // ran `cd src` stamped `src/.kaif/refresh-marker.json`, where no hook reads it.
 // [TESTED: 2026-09-28 · suite s14: the order from <root>/src/deep names the root marker by its full path; red on v2.8; mutant M26;
@@ -22269,6 +22531,17 @@ session cannot forget. A deployment without hooks is not degraded and never redd
 lacking them.
 
 ## What ships here
+
+### Codex installation and update
+
+Both project tasks include `wire-codex-hooks` when Codex is selected. Execute
+`node .kaif/kaif-core.mjs wire-hooks --codex`, then checkpoint the item. Existing project
+handlers are preserved. Review the project registrations in Codex Settings > Hooks. In a
+new chat use `node .kaif/hooks/context-window.mjs --alive` to check observed execution.
+Use `--measure` for current-thread usage. At 75/80/85/90/95 percent of the reported window
+the actions are warning, logical cut, soft closure, expedited soft closure and forced closure.
+Autonomous continuation uses the thread-scoped arm/disarm commands in the autoloop skill.
+The [Codex hook contract](https://learn.chatgpt.com/docs/hooks) defines Stop continuation.
 
 | Script | Event (Claude Code) | Predicate (anti-noise) | Repeats? | Action |
 |---|---|---|---|---|
@@ -22403,12 +22676,12 @@ Contracts below were read in each vendor's live documentation on **2026-08-07**.
 older than a few weeks as a hypothesis and re-read the vendor doc before relying on it — hook
 APIs were still moving through beta across the industry when this table was written. The end-of-turn cells of Codex, Copilot and Grok
 Build were re-read on **2026-09-29** from the vendors' own GitHub repositories, pinned by commit (their documentation sites were not
-reachable from that session): each of them can now return the agent to work from its end-of-turn event — the samples do not wire it yet.
+reachable from that session). The Codex registrations were updated for KAIF 2.10.
 
 | System | Sample | Canon after compaction | Hourly timer | STATUS guard |
 |---|---|---|---|---|
 | **Claude Code** | `settings-fragment.json` | ✅ | ✅ | ✅ |
-| **OpenAI Codex** | `sample-codex-hooks.json` | ✅ same field names, matcher on `source` | ✅ | ❌ not wired — `Stop` returns `{"decision":"block","reason"}` (2026-09-29); continuation cap not found |
+| **OpenAI Codex** | `sample-codex-hooks.json` | ✅ SessionStart | ✅ UserPromptSubmit | ✅ Stop, project registrations from install/update |
 | **Kimi Code** | `kimi-config-fragment.toml` — full KAIF set | ✅ pending mark → next `UserPromptSubmit` | ✅ plain stdout | ✅ exit 2 on `Stop`, once per session |
 | **Cursor** | `sample-cursor-hooks.json` | ✅ `additional_context` | ❌ `beforeSubmitPrompt` cannot inject agent context | ❌ `stop` auto-submits a followup prompt instead |
 | **Google Antigravity** | `sample-antigravity-hooks.json` | ❌ no session/compaction event exists | ✅ `PreInvocation` → `injectSteps` | ❌ field names match, blocking value not verified |
@@ -22419,13 +22692,11 @@ reachable from that session): each of them can now return the agent to work from
 | **Cline** | *(not supported)* | ❌ | ❌ | ❌ hooks are SDK plugins (TS/JS objects), not config-invoked commands |
 | **Zoo Code** | *(markdown ritual)* | — | — | — no hook mechanism |
 
-**The fourth hook — `prompt-resume-word.mjs` (2.7, epic RS) — is wired for Claude Code only.** It
-needs the prompt TEXT in the event (`prompt`), and only the Claude Code contract was read to carry
-it; the Codex, Cursor, Copilot and Antigravity samples do not wire it — whether their per-prompt
-event carries the text was not read in the vendor documentation: **prompt field not verified**.
-Wire it yourself only after reading that contract.
+**The resume-word hook** reads `prompt` on UserPromptSubmit in Claude Code and Codex. The Cursor,
+Copilot and Antigravity samples omit it (prompt field not verified for those three clients).
 
-**The clock hook — `clock-now.mjs` (2.10, epic PT) — is wired for Claude Code only.** A model has no clock, so a moment it writes
+**The clock hook — `clock-now.mjs` (2.10, epic PT).** In Codex it supplies the time on prompt and asks
+for an explicit timestamp on a patch that introduces a placeholder. In Claude Code a moment written
 from memory drifts with the amount of work done. The agent writes a PLACEHOLDER where a moment goes — the word `NOW`, `NOW-ISO`,
 `DATE` or `TIME` between white square brackets (U+27E6 and U+27E7) — and the hook fills it in the tool input before the write runs:
 `NOW` → `2026-10-23 14:41 +03:00`, `NOW-ISO` → `2026-10-23T14:41:10+03:00`, `DATE` → `2026-10-23`, `TIME` → `14:41`, the machine's
@@ -22441,7 +22712,7 @@ carries `updatedInput` and no `permissionDecision`: "allow" would skip the owner
 rule stands as written: take the moment with a `date` probe in the same call. The other systems' samples do not wire it — their
 input-rewrite contract was not read.
 
-**The subagent hook — `subagent-preamble.mjs` (2.10, epic PT) — is wired for Claude Code only.** A subagent starts with an empty
+**The subagent hook — `subagent-preamble.mjs` (2.10, epic PT).** Codex receives the canon through SubagentStart. In Claude Code a subagent starts with an empty
 context and only the brief the main agent wrote; a brief that forgets the canon sends it to work blind. The hook puts a marked
 preamble in front of the task of every `Agent` launch (`Task` before Claude Code 2.1.63): read IN FULL the documents of step 1 of
 `/resume` — the list is read from `.kaif/skills-canonical/resume/SKILL.md` by the step's number, so a skill in the owner's language works the
@@ -22451,7 +22722,7 @@ brief may lack: no subagents of its own, no commit, no push. The rest of the bri
 rewritten task reach 48 of 48 subagents without one. Each firing appends one JSON line to `.kaif/subagent-preamble.jsonl` (ignored —
 session state). Without the hook the brief rule stands as written.
 
-**The farewell hook — `stop-farewell-capture.mjs` (2.10, epic PT, origin #181) — is wired for Claude Code only.** The closing rituals end
+**The farewell hook — `stop-farewell-capture.mjs` (2.10, epic PT, origin #181).** Codex closing skills mark the current thread with `--handoff`. The closing rituals end
 with a farewell written after the closing commit — the densest handover there is — and the owner used to copy it by hand into the next
 chat. On the stop of a turn that ran a closing ritual the hook replaces `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` at the project root
 with that turn's last message; `/resume` reads it first on the chat's first entry. Every stop of the closing turn writes and the last one
@@ -22460,7 +22731,7 @@ task's notification does not open a new turn: a closing turn that waited on a po
 replaces the interim line. `stop_hook_active` is not the test — it is already true on the first stop after the closure when a guard
 blocked earlier in the turn. `.kaif/farewell-capture.json` records which closure wrote last. Both files are session state (ignored). Without the hook the owner's paste under `resume` stands as before.
 
-**The context-window hook — `context-window.mjs` (2.10, epic PT, origin #188) — is wired for Claude Code and Kimi Code.** A field agent read a
+**The context-window hook — `context-window.mjs` (2.10, epic PT, origin #188).** Codex uses the five levels above. Claude Code uses the following defaults. A field agent read a
 warning at 70 % that already spoke of closing as the closure itself and stopped taking work with 30 % of the window left; another field
 owner set his own line. The KAIF owner set the steps (2.10, decision №161): at 75 % a warning that the end of the window is near, at
 80 % bring the work in hand to a logical cut, at 85 % start the soft closure, at 92 % finish the soft closure quickly — or start the forced
@@ -22477,7 +22748,7 @@ The Kimi adapter therefore measures on `UserPromptSubmit` and `PostToolUse`, kee
 than the latest `context.apply_compaction`; `PostCompact` rearms the steps. Automatic compaction uses `loop_control.reserved_context_size`,
 so its internal trigger need not equal the displayed percentage (Kimi Code configuration docs, `loop_control` and `token_counting`).
 
-**The knowledge hook — `knowledge-moment.mjs` (2.10, epic MM, origin #160 · #159 · #186) — is wired for Claude Code only.** A session
+**The knowledge hook — `knowledge-moment.mjs` (2.10, epic MM, origin #160 · #159 · #186).** Codex registers it for prompts and tool results. A session
 understood how a part works, or saw a map say otherwise, and the finding stayed in the chat. The hook speaks at the moments a memory is
 written — the owner's word, an error of prediction (a failed call), a recalled document that may now be wrong, the first touch of a
 component with notes — and on the SUM of plain work (twelve results), never on a timer: a field prototype's single ten-minute window
@@ -22485,7 +22756,7 @@ swallowed every novelty moment it was built for. It never blocks and never stops
 events, not understanding: the canon carries the rest — the `KNOWLEDGE:` line of the closing and loop rituals. A queued message — a
 subagent's hand-back — reaches it as a prompt and is recognised as not the owner's; whether the owner's own mid-turn word reaches it is not yet observed. Without the hook the `KNOWLEDGE:` line stands as written.
 
-**The testing hook — `test-after-code.mjs` (2.10, epic HC, origin #175 · #176) — is wired for Claude Code only.** Two field
+**The testing hook — `test-after-code.mjs` (2.10, epic HC, origin #175 · #176).** Codex records source files touched through apply_patch and checks outstanding debt on Stop. Two field
 deployments of one owner built it the same week: a session wrote code, checked its syntax and said "done", or asked the owner whether
 to test it. Every write of a file that changes the product becomes a test debt; only a RUN of its own kind clears it — a build, a
 linter, `--check`, `--help` never do, and the body of a heredoc is data; the stop of a turn with debt is refused once per debt with the
@@ -22550,32 +22821,17 @@ the relevant script and a sample next to these.
 
 ``````json
 {
-  "_readme": "SAMPLE OpenAI Codex hooks config for the optional KAIF refresh-hooks module. Destination: <repo>/.codex/hooks.json (per-project) or ~/.codex/hooks.json (per-profile). Not wired by the machinery: this system starts the script by a relative path, verified only from the project root. Since 2.9 the AGENT wires it by hand, without asking the project owner (what KAIF delivers is wired, issue #115): merge the `hooks` object below into the destination additively, then run the smoke of .kaif/hooks/README.md step 3; `\"hooks\": \"off\"` in .kaif/kaif.json opts out. Contract live-fetched 2026-08-07.",
-  "_why_no_emit_flag": "Codex reads the SAME output fields as Claude Code ({\"hookSpecificOutput\": {\"additionalContext\": ...}}) and the SAME snake_case stdin fields, so the scripts run in their default shape — no --emit needed. Its config nesting (event -> matcher group -> \"hooks\" handlers) is identical too; only the file and the entry fields differ (`command` is one string; no `args` array).",
-  "_two_matcher_groups_on_purpose": "Codex matches SessionStart on `source` with values startup|resume|clear|compact. Whether its matcher accepts regex alternation (\"compact|clear\") is NOT verified in the docs, so this sample uses two single-value groups — certainly valid, and it costs three lines.",
-  "_not_covered": "The Stop guard is absent on purpose: Codex documents blocking via exit code 2 + stderr, and the output shape our stop-status-guard.mjs prints (decision/reason) is NOT verified for Codex. Shipping it would be a guess. The two hooks below are the verified ones.",
-  "_context_limit": "Codex truncates injected context at `additionalContextLimit` tokens (default 2500). The refresh order is a few hundred characters, so the default is ample.",
+  "description": "KAIF project hooks for Codex. The install/update task resolves script paths and merges these groups into .codex/hooks.json.",
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "compact",
+        "matcher": "compact|clear",
         "hooks": [
           {
             "type": "command",
             "command": "node .kaif/hooks/session-start-refresh.mjs",
-            "statusMessage": "KAIF: canon re-read order",
-            "timeout": 15
-          }
-        ]
-      },
-      {
-        "matcher": "clear",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node .kaif/hooks/session-start-refresh.mjs",
-            "statusMessage": "KAIF: canon re-read order",
-            "timeout": 15
+            "timeout": 15,
+            "statusMessage": "KAIF: session-start-refresh"
           }
         ]
       }
@@ -22586,8 +22842,123 @@ the relevant script and a sample next to these.
           {
             "type": "command",
             "command": "node .kaif/hooks/prompt-refresh-timer.mjs",
-            "statusMessage": "KAIF: refresh timer",
-            "timeout": 15
+            "timeout": 15,
+            "statusMessage": "KAIF: prompt-refresh-timer"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/prompt-resume-word.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: prompt-resume-word"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/clock-now.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: clock-now"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/knowledge-moment.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: knowledge-moment"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/clock-now.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: clock-now"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/subagent-preamble.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: subagent-preamble"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/knowledge-moment.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: knowledge-moment"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/test-after-code.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: test-after-code"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/stop-status-guard.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: stop-status-guard"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/stop-farewell-capture.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: stop-farewell-capture"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/test-after-code.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: test-after-code"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 3,
+            "statusMessage": "KAIF: codex-context"
           }
         ]
       }
@@ -23309,7 +23680,15 @@ try {
   let event = null;
   try { event = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}'); } catch { /* unreadable stdin — nothing to do */ }
   const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
-  const c = kimi ? captureKimi(event) : capture(event);
+  let c;
+  const root = projectRoot(String(event?.cwd || process.cwd()));
+  const sid = event?.session_id;
+  const handoff = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(sid || '') &&
+    join(root, '.kaif', 'codex-runtime', sid, 'handoff');
+  if (handoff && existsSync(handoff) && event.hook_event_name === 'Stop' && !event.agent_id) {
+    const text = event.last_assistant_message?.trim();
+    if (text) c = { root, text, closureId: sid, farewellWritten: true };
+  } else c = kimi ? captureKimi(event) : capture(event);
   if (c) {
     const out = join(c.root, FAREWELL_FILE);
     writeFileSync(out + '.tmp', c.text + '\n', 'utf8');
@@ -23328,6 +23707,10 @@ try {
       closedSessionIds.push(event.session_id);
     }
     writeFileSync(memoryPath, JSON.stringify({ closureId: c.closureId, at: new Date().toISOString(), closedSessionIds }) + '\n');
+    if (handoff && c.closureId === sid) {
+      rmSync(handoff, { force: true });
+      rmSync(join(root, '.kaif', 'codex-runtime', sid, 'handover-start.json'), { force: true });
+    }
   }
 } catch { /* a hook must never take the session down with it */ }
 process.exit(0);
@@ -23425,7 +23808,7 @@ try {
   writeFileSync(cooldownPath, new Date().toISOString());
   const reason = `KAIF STATUS guard (fires once per session): ${observed}, but ${STATUS_FILE} was last ` +
     `touched ~${Math.round(statusAgeH)} h ago. Update ${statusPath} with the current state — or state explicitly ` +
-    `in the chat why nothing in it changed — then finish.`;
+    `in the chat why nothing in it changed. Then follow the active task's completion conditions.`;
   const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
   if (kimi) { console.error(reason); process.exit(2); }
   process.stdout.write(JSON.stringify({ decision: 'block', reason }));
@@ -23437,6 +23820,7 @@ process.exit(0);
 
 ``````js
 #!/usr/bin/env node
+// Codex event: SubagentStart.
 // subagent-preamble.mjs — the "a subagent enters the project first" hook (KAIF 2.10, epic PT, step PT2; origin tickets #166 · #168;
 // optional refresh-hooks module, deployed to .kaif/hooks/). Claude Code event: PreToolUse, matcher `Agent|Task` (the tool that launches a
 // subagent; `Task` is its name before Claude Code 2.1.63).
@@ -23460,7 +23844,7 @@ process.exit(0);
 // The preamble is English on purpose: the subagent reads it, not the owner (AGENT_GUIDE.md → languages are routed by audience).
 // [NOT-TESTED: acceptance tools/sandbox/probes/pt2-subagent-preamble.mjs written before this code]
 import { readFileSync, existsSync, mkdirSync, appendFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 export const MARKER = '[KAIF subagent preamble v1]';
 const RESUME_SKILL = join('.kaif', 'skills-canonical', 'resume', 'SKILL.md');
@@ -23522,7 +23906,18 @@ try {
     // A leading U+FEFF is dropped before the parse — twin of prompt-resume-word.mjs (Windows PowerShell 5.1 pipes put it there).
     input = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
   } catch { /* unreadable stdin — nothing to answer */ }
-  if (input && input.hook_event_name === 'PreToolUse') {
+  if (input?.hook_event_name === 'SubagentStart') {
+    let root = resolve(input.cwd || '.');
+    while (!existsSync(join(root, '.kaif', 'kaif.json'))) {
+      const up = dirname(root);
+      if (up === root) process.exit(0);
+      root = up;
+    }
+    const docs = readingList(root);
+    if (docs.length) process.stdout.write(JSON.stringify({
+      hookSpecificOutput: { hookEventName: 'SubagentStart', additionalContext: preamble(docs) },
+    }));
+  } else if (input && input.hook_event_name === 'PreToolUse') {
     // origin #194 (2.10): the project the agent system names first — the event's cwd may be a subfolder or a sibling working folder,
     // and the witness below was written into a `.kaif/` of that folder
     const root = process.env.CLAUDE_PROJECT_DIR || (typeof input.cwd === 'string' && input.cwd ? input.cwd : process.cwd());
@@ -23711,6 +24106,15 @@ export function handle(ev, st, root, rules, now, { kimi = false } = {}) {
   }
   if (name !== 'PostToolUse') return { out: null, state: s };
   const say = (text) => ({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } });
+  if (tool === 'apply_patch' && typeof ev.tool_input?.command === 'string') {
+    let result = { state: s, out: null };
+    for (const match of ev.tool_input.command.matchAll(/^\*\*\* (?:Add File: |Update File: |Move to: )(.+)$/gm)) {
+      const file = resolve(ev.cwd || root, match[1].trim());
+      const next = handle({ ...ev, tool_name: 'Edit', tool_input: { file_path: file } }, result.state, root, rules, now);
+      result = { state: next.state, out: next.out || result.out };
+    }
+    return result;
+  }
   if (WRITE_TOOLS.has(tool)) {
     // Kimi's Write / Edit name the file `path`, relative to the session folder (live wire of 2026-11-21: {"path":"src/app.mjs",…};
     // bugs/146 of the origin) — without it a Kimi write was never a debt and the stop never asked for a run
@@ -27087,6 +27491,7 @@ NN_DONE_x.md`) плюс раздел статуса. Справочные док
 
 ``````json
 {
+  "strict-code-review": "«в текущем чате работаем со строгим ревью кода», «включи строгое ревью кода до конца чата», «в этой сессии каждый коммит кода отдавай независимому судье», «работаем по KUMM — после каждого куска кода — свежий ревьюер и повтор до чистого раунда»",
   "resume": "«resume», «резюм», «резюме», «продолжи», «продолжим», «возобнови», «на чём мы остановились», «что дальше по работе»",
   "pause": "«пауза», «сделаем паузу», «припаркуйся», «прервёмся ненадолго»",
   "end-chat-soft": "«потихоньку потом закроешь чат», «доделай и закругляйся», «закончим чат», «завершаем чат», «передай эстафету», «сверни сессию», «сохрани прогресс», «зафиксируй статус», «заверши сессию»",

@@ -9,6 +9,17 @@ lacking them.
 
 ## What ships here
 
+### Codex installation and update
+
+Both project tasks include `wire-codex-hooks` when Codex is selected. Execute
+`node .kaif/kaif-core.mjs wire-hooks --codex`, then checkpoint the item. Existing project
+handlers are preserved. Review the project registrations in Codex Settings > Hooks. In a
+new chat use `node .kaif/hooks/context-window.mjs --alive` to check observed execution.
+Use `--measure` for current-thread usage. At 75/80/85/90/95 percent of the reported window
+the actions are warning, logical cut, soft closure, expedited soft closure and forced closure.
+Autonomous continuation uses the thread-scoped arm/disarm commands in the autoloop skill.
+The [Codex hook contract](https://learn.chatgpt.com/docs/hooks) defines Stop continuation.
+
 | Script | Event (Claude Code) | Predicate (anti-noise) | Repeats? | Action |
 |---|---|---|---|---|
 | `session-start-refresh.mjs` | `SessionStart`, matcher `compact\|clear` | none — compaction is itself rare | one order per compaction or clear | injects the ORDER to re-read the re-read core + stamp the witness |
@@ -142,12 +153,12 @@ Contracts below were read in each vendor's live documentation on **2026-08-07**.
 older than a few weeks as a hypothesis and re-read the vendor doc before relying on it — hook
 APIs were still moving through beta across the industry when this table was written. The end-of-turn cells of Codex, Copilot and Grok
 Build were re-read on **2026-09-29** from the vendors' own GitHub repositories, pinned by commit (their documentation sites were not
-reachable from that session): each of them can now return the agent to work from its end-of-turn event — the samples do not wire it yet.
+reachable from that session). The Codex registrations were updated for KAIF 2.10.
 
 | System | Sample | Canon after compaction | Hourly timer | STATUS guard |
 |---|---|---|---|---|
 | **Claude Code** | `settings-fragment.json` | ✅ | ✅ | ✅ |
-| **OpenAI Codex** | `sample-codex-hooks.json` | ✅ same field names, matcher on `source` | ✅ | ❌ not wired — `Stop` returns `{"decision":"block","reason"}` (2026-09-29); continuation cap not found |
+| **OpenAI Codex** | `sample-codex-hooks.json` | ✅ SessionStart | ✅ UserPromptSubmit | ✅ Stop, project registrations from install/update |
 | **Kimi Code** | `kimi-config-fragment.toml` — full KAIF set | ✅ pending mark → next `UserPromptSubmit` | ✅ plain stdout | ✅ exit 2 on `Stop`, once per session |
 | **Cursor** | `sample-cursor-hooks.json` | ✅ `additional_context` | ❌ `beforeSubmitPrompt` cannot inject agent context | ❌ `stop` auto-submits a followup prompt instead |
 | **Google Antigravity** | `sample-antigravity-hooks.json` | ❌ no session/compaction event exists | ✅ `PreInvocation` → `injectSteps` | ❌ field names match, blocking value not verified |
@@ -158,13 +169,11 @@ reachable from that session): each of them can now return the agent to work from
 | **Cline** | *(not supported)* | ❌ | ❌ | ❌ hooks are SDK plugins (TS/JS objects), not config-invoked commands |
 | **Zoo Code** | *(markdown ritual)* | — | — | — no hook mechanism |
 
-**The fourth hook — `prompt-resume-word.mjs` (2.7, epic RS) — is wired for Claude Code only.** It
-needs the prompt TEXT in the event (`prompt`), and only the Claude Code contract was read to carry
-it; the Codex, Cursor, Copilot and Antigravity samples do not wire it — whether their per-prompt
-event carries the text was not read in the vendor documentation: **prompt field not verified**.
-Wire it yourself only after reading that contract.
+**The resume-word hook** reads `prompt` on UserPromptSubmit in Claude Code and Codex. The Cursor,
+Copilot and Antigravity samples omit it (prompt field not verified for those three clients).
 
-**The clock hook — `clock-now.mjs` (2.10, epic PT) — is wired for Claude Code only.** A model has no clock, so a moment it writes
+**The clock hook — `clock-now.mjs` (2.10, epic PT).** In Codex it supplies the time on prompt and asks
+for an explicit timestamp on a patch that introduces a placeholder. In Claude Code a moment written
 from memory drifts with the amount of work done. The agent writes a PLACEHOLDER where a moment goes — the word `NOW`, `NOW-ISO`,
 `DATE` or `TIME` between white square brackets (U+27E6 and U+27E7) — and the hook fills it in the tool input before the write runs:
 `NOW` → `2026-10-23 14:41 +03:00`, `NOW-ISO` → `2026-10-23T14:41:10+03:00`, `DATE` → `2026-10-23`, `TIME` → `14:41`, the machine's
@@ -180,7 +189,7 @@ carries `updatedInput` and no `permissionDecision`: "allow" would skip the owner
 rule stands as written: take the moment with a `date` probe in the same call. The other systems' samples do not wire it — their
 input-rewrite contract was not read.
 
-**The subagent hook — `subagent-preamble.mjs` (2.10, epic PT) — is wired for Claude Code only.** A subagent starts with an empty
+**The subagent hook — `subagent-preamble.mjs` (2.10, epic PT).** Codex receives the canon through SubagentStart. In Claude Code a subagent starts with an empty
 context and only the brief the main agent wrote; a brief that forgets the canon sends it to work blind. The hook puts a marked
 preamble in front of the task of every `Agent` launch (`Task` before Claude Code 2.1.63): read IN FULL the documents of step 1 of
 `/resume` — the list is read from `.kaif/skills-canonical/resume/SKILL.md` by the step's number, so a skill in the owner's language works the
@@ -190,7 +199,7 @@ brief may lack: no subagents of its own, no commit, no push. The rest of the bri
 rewritten task reach 48 of 48 subagents without one. Each firing appends one JSON line to `.kaif/subagent-preamble.jsonl` (ignored —
 session state). Without the hook the brief rule stands as written.
 
-**The farewell hook — `stop-farewell-capture.mjs` (2.10, epic PT, origin #181) — is wired for Claude Code only.** The closing rituals end
+**The farewell hook — `stop-farewell-capture.mjs` (2.10, epic PT, origin #181).** Codex closing skills mark the current thread with `--handoff`. The closing rituals end
 with a farewell written after the closing commit — the densest handover there is — and the owner used to copy it by hand into the next
 chat. On the stop of a turn that ran a closing ritual the hook replaces `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` at the project root
 with that turn's last message; `/resume` reads it first on the chat's first entry. Every stop of the closing turn writes and the last one
@@ -199,7 +208,7 @@ task's notification does not open a new turn: a closing turn that waited on a po
 replaces the interim line. `stop_hook_active` is not the test — it is already true on the first stop after the closure when a guard
 blocked earlier in the turn. `.kaif/farewell-capture.json` records which closure wrote last. Both files are session state (ignored). Without the hook the owner's paste under `resume` stands as before.
 
-**The context-window hook — `context-window.mjs` (2.10, epic PT, origin #188) — is wired for Claude Code and Kimi Code.** A field agent read a
+**The context-window hook — `context-window.mjs` (2.10, epic PT, origin #188).** Codex uses the five levels above. Claude Code uses the following defaults. A field agent read a
 warning at 70 % that already spoke of closing as the closure itself and stopped taking work with 30 % of the window left; another field
 owner set his own line. The KAIF owner set the steps (2.10, decision №161): at 75 % a warning that the end of the window is near, at
 80 % bring the work in hand to a logical cut, at 85 % start the soft closure, at 92 % finish the soft closure quickly — or start the forced
@@ -216,7 +225,7 @@ The Kimi adapter therefore measures on `UserPromptSubmit` and `PostToolUse`, kee
 than the latest `context.apply_compaction`; `PostCompact` rearms the steps. Automatic compaction uses `loop_control.reserved_context_size`,
 so its internal trigger need not equal the displayed percentage (Kimi Code configuration docs, `loop_control` and `token_counting`).
 
-**The knowledge hook — `knowledge-moment.mjs` (2.10, epic MM, origin #160 · #159 · #186) — is wired for Claude Code only.** A session
+**The knowledge hook — `knowledge-moment.mjs` (2.10, epic MM, origin #160 · #159 · #186).** Codex registers it for prompts and tool results. A session
 understood how a part works, or saw a map say otherwise, and the finding stayed in the chat. The hook speaks at the moments a memory is
 written — the owner's word, an error of prediction (a failed call), a recalled document that may now be wrong, the first touch of a
 component with notes — and on the SUM of plain work (twelve results), never on a timer: a field prototype's single ten-minute window
@@ -224,7 +233,7 @@ swallowed every novelty moment it was built for. It never blocks and never stops
 events, not understanding: the canon carries the rest — the `KNOWLEDGE:` line of the closing and loop rituals. A queued message — a
 subagent's hand-back — reaches it as a prompt and is recognised as not the owner's; whether the owner's own mid-turn word reaches it is not yet observed. Without the hook the `KNOWLEDGE:` line stands as written.
 
-**The testing hook — `test-after-code.mjs` (2.10, epic HC, origin #175 · #176) — is wired for Claude Code only.** Two field
+**The testing hook — `test-after-code.mjs` (2.10, epic HC, origin #175 · #176).** Codex records source files touched through apply_patch and checks outstanding debt on Stop. Two field
 deployments of one owner built it the same week: a session wrote code, checked its syntax and said "done", or asked the owner whether
 to test it. Every write of a file that changes the product becomes a test debt; only a RUN of its own kind clears it — a build, a
 linter, `--check`, `--help` never do, and the body of a heredoc is data; the stop of a turn with debt is refused once per debt with the

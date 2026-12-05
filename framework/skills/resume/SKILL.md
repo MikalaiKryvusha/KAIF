@@ -20,7 +20,9 @@ message, written by the `stop-farewell-capture.mjs` hook. Compare its date with 
 say «the farewell predates the last commit — STATUS.md leads» and trust `STATUS.md`. Carry its «show first / do first» items into
 Step 2. No file → go on; the owner may paste the farewell under `resume` as before (origin ticket #181).
 
-**Do this session's hooks run?** After your first read: `node .kaif/hooks/context-window.mjs --alive` (where the refresh-hooks module is
+**Do this session's hooks run?** In Codex, `--alive` checks the current thread's project monitor. On exit 1 report that its event has yet to be observed and point to Settings → Hooks. Verify skills separately through the client catalog. For other clients follow the interpretation below.
+
+After your first read: `node .kaif/hooks/context-window.mjs --alive` (where the refresh-hooks module is
 deployed). Exit 1 — the agent system ran none of the project's hooks in this session: say so to the owner as the FIRST line of your
 announcement — the project's hooks, skills and `CLAUDE.md` were not given to it — and name his action from the output (Claude Code: the
 window «Trust this folder in Claude Code?» → «Trust folder»). Until then no hook writes the farewell: the message that ends this chat —

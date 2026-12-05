@@ -14,7 +14,7 @@
 - Auto Compact live flip действует без reload/new session; ON разрешает vanilla auto paths и гасит KAIF context-window demands, OFF запрещает новые auto paths и восстанавливает closure контур.
 - Thresholds 0–100 с defaults 70/75/80/90 сохраняются, проецируются до OFF и не затирают остальной marker; ошибка оставляет auto ON.
 - AUTO STEER ON сохраняет accepted/race/rejected/media guarantees; OFF создаёт vanilla queue.
-- Quota, steer, attention и closure options видны в settings и управляют реальным поведением; multi-view sync и write failure rollback работают.
+- В Settings переключатели quota, steer, attention и closure меняют соответственно показ квоты, отправку follow-up, звуковое оповещение и требование закрытия. Второе открытое представление показывает новое значение; при ошибке записи оба представления показывают прежнее.
 
 ## Операционные шаги
 

@@ -258,6 +258,22 @@ try {
     process.stdout.write(kimi ? line : JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: line } }));
   } else if (event === 'PreToolUse') {
     const tool = String(input.tool_name || '');
+    if (tool === 'apply_patch' && typeof input.tool_input?.command === 'string') {
+      // Codex only accepts updatedInput with an explicit permission grant. Leave permission
+      // decisions to the client and ask for a retry when a new markdown timestamp needs filling.
+      for (const section of input.tool_input.command.split(/^\*\*\* (?:Add|Update) File: /m).slice(1)) {
+        const [file, ...lines] = section.split(/\r?\n/);
+        if (!isMarkdown(file)) continue;
+        const added = lines.filter(l => l.startsWith('+')).map(l => l.slice(1)).join('\n');
+        const old = lines.filter(l => l.startsWith('-')).map(l => l.slice(1)).join('\n');
+        if (fill(added, v, carriedWords(old), true) !== added) {
+          process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: event,
+            permissionDecision: 'deny', permissionDecisionReason: 'Fill the new timestamp before retrying this patch. Clock values: ' + JSON.stringify(v) } }));
+          break;
+        }
+      }
+      process.exit(0);
+    }
     // Kimi's Write / Edit name the file `path`, relative to the session folder (live wire of 2026-11-21: {"path":"src/app.mjs",…};
     // bugs/146 of the origin) — the readers below take `file_path`
     const ti = input.tool_input && typeof input.tool_input === 'object' && !input.tool_input.file_path && typeof input.tool_input.path === 'string'

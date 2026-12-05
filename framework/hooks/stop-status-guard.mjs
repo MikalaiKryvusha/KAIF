@@ -87,7 +87,7 @@ try {
   writeFileSync(cooldownPath, new Date().toISOString());
   const reason = `KAIF STATUS guard (fires once per session): ${observed}, but ${STATUS_FILE} was last ` +
     `touched ~${Math.round(statusAgeH)} h ago. Update ${statusPath} with the current state — or state explicitly ` +
-    `in the chat why nothing in it changed — then finish.`;
+    `in the chat why nothing in it changed. Then follow the active task's completion conditions.`;
   const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
   if (kimi) { console.error(reason); process.exit(2); }
   process.stdout.write(JSON.stringify({ decision: 'block', reason }));

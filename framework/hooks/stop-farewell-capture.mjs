@@ -364,7 +364,15 @@ try {
   let event = null;
   try { event = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}'); } catch { /* unreadable stdin — nothing to do */ }
   const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
-  const c = kimi ? captureKimi(event) : capture(event);
+  let c;
+  const root = projectRoot(String(event?.cwd || process.cwd()));
+  const sid = event?.session_id;
+  const handoff = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(sid || '') &&
+    join(root, '.kaif', 'codex-runtime', sid, 'handoff');
+  if (handoff && existsSync(handoff) && event.hook_event_name === 'Stop' && !event.agent_id) {
+    const text = event.last_assistant_message?.trim();
+    if (text) c = { root, text, closureId: sid, farewellWritten: true };
+  } else c = kimi ? captureKimi(event) : capture(event);
   if (c) {
     const out = join(c.root, FAREWELL_FILE);
     writeFileSync(out + '.tmp', c.text + '\n', 'utf8');
@@ -383,6 +391,10 @@ try {
       closedSessionIds.push(event.session_id);
     }
     writeFileSync(memoryPath, JSON.stringify({ closureId: c.closureId, at: new Date().toISOString(), closedSessionIds }) + '\n');
+    if (handoff && c.closureId === sid) {
+      rmSync(handoff, { force: true });
+      rmSync(join(root, '.kaif', 'codex-runtime', sid, 'handover-start.json'), { force: true });
+    }
   }
 } catch { /* a hook must never take the session down with it */ }
 process.exit(0);

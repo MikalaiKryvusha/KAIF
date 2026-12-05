@@ -64,7 +64,7 @@ const HOOK_FILES = ['session-start-refresh.mjs', 'prompt-refresh-timer.mjs', 'st
                     'context-window.mjs',     // 2.10, эпик PT (#188): окно контекста — предупреждение 80 %, мягкое закрытие с 85 %
                     'test-after-code.mjs',    // 2.10, эпик HC, HC8 (#175 · #176): написал код — прогони его; остановка с долгом отказана один раз
                     // 2.9, эпик WH (тикет #144): pretool-owner-word (2.8) и stop-owner-answer сняты словом владельца — их нет в поставке
-                    'settings-fragment.json', 'README.md',
+                    'codex-context.mjs', 'settings-fragment.json', 'README.md',
                     // фаза O5: образцы под остальные системы с ПОДТВЕРЖДЁННЫМ живым контрактом
                     'sample-codex-hooks.json', 'sample-cursor-hooks.json',
                     'sample-copilot-hooks.json', 'sample-antigravity-hooks.json',
@@ -585,7 +585,10 @@ for (const [sys, file, shape] of SAMPLES) {
   const json = readJson(join(S, '.kaif', 'hooks', file));
   ok(json !== null, `s14/O5 ${sys}: образец ${file} — валидный JSON`);
   const txt = sampleTxt(file);
-  ok(CLAUDE_ONLY.every((m) => !txt.includes(`.kaif/hooks/${m}`)),
+  if (sys === 'Codex') {
+    ok(['prompt-resume-word.mjs','knowledge-moment.mjs','codex-context.mjs','test-after-code.mjs'].every(m => txt.includes('.kaif/hooks/' + m)),
+      's14 Codex: вход, знания, монитор окна и проверка тестового долга подключены');
+  } else ok(CLAUDE_ONLY.every((m) => !txt.includes(`.kaif/hooks/${m}`)),
      `s14/O5 ${sys}: образец НЕ обещает хуки только Claude Code (${CLAUDE_ONLY.join(', ')})`);
   const calls = commandsOf(json).filter((c) => /\.kaif\/hooks\/[\w-]+\.mjs/.test(c));
   const bad = calls.filter((c) => { const e = emitsOf(c); return shape ? !(e.length === 1 && e[0] === shape) : e.length !== 0; });
@@ -643,7 +646,7 @@ const EVENT_CONTRACT = {
   // не попадал: охват брался по паттерну имени `sample-*.json`. Теперь судится каждый `*.json` модуля.
   // 2.10 MM2: PostToolUse · PostToolUseFailure — справка вендора code.claude.com/docs/en/hooks, сверка шага MM1 2026-11-06 (plans/138).
   'settings-fragment.json':        ['PostToolUse', 'PostToolUseFailure', 'PreToolUse', 'SessionStart', 'Stop', 'UserPromptSubmit'], // researches/19 §Claude Code (таблица событий); PreToolUse (2.8) ушло с хуком pretool-owner-word — 2.9 WH, тикет #144; вернулось с хуком часов — 2.10 PT1, контракт `updatedInput` — researches/41
-  'sample-codex-hooks.json':       ['SessionStart', 'UserPromptSubmit'],  // researches/19 §OpenAI Codex
+  'sample-codex-hooks.json':       ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'SubagentStart', 'Stop', 'Interrupt'],
   'sample-cursor-hooks.json':      ['sessionStart'],                      // researches/19 §Cursor
   'sample-copilot-hooks.json':     ['sessionStart'],                      // researches/19 §GitHub Copilot
   'sample-antigravity-hooks.json': ['PreInvocation'],                     // researches/19 §Google Antigravity
@@ -713,10 +716,11 @@ const PAIR_AXIS = ['settings-fragment.json', 'sample-codex-hooks.json'];
 // стоит под двумя; набор событий берётся словами из названного списка событий Claude Code, не любым словом в регистре PascalCase
 // (иначе «MultiEdit» в скобке стал бы событием)
 const CC_EVENTS = ['SessionStart', 'SessionEnd', 'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'PostToolUseFailure', 'Stop', 'SubagentStart', 'SubagentStop', 'PreCompact', 'Notification'];
-const headerEventsOf = (script) => {
+const headerEventsOf = (script, codex = false) => {
   try {
-    const line = (readFileSync(join(S, '.kaif', 'hooks', script), 'utf8').match(/Claude Code events?: ([^\n]+)/) || [])[1] || '';
-    return CC_EVENTS.filter((e) => new RegExp(`\\b${e}\\b`).test(line.replace(/\([^)]*\)/g, '')));
+    const source = readFileSync(join(S, '.kaif', 'hooks', script), 'utf8');
+    const line = (codex && source.match(/Codex events?: ([^\n]+)/)?.[1]) || source.match(/Claude Code events?: ([^\n]+)/)?.[1] || '';
+    return [...CC_EVENTS, 'Interrupt'].filter((e) => new RegExp(`\\b${e}\\b`).test(line.replace(/\([^)]*\)/g, '')));
   } catch { return []; }
 };
 const headerEventOf = (script) => headerEventsOf(script).join('|') || null;
@@ -742,12 +746,12 @@ const pairsOf = (json) => {
   walk(json);
   return acc;
 };
-const pairDiff = (json) => pairsOf(json).filter(([script, event]) => !headerEventsOf(script).includes(event))
+const pairDiff = (json, codex = false) => pairsOf(json).filter(([script, event]) => !headerEventsOf(script, codex).includes(event))
   .map(([script, event]) => `${script} стоит под ${event}, а его шапка называет ${headerEventOf(script)}`);
 for (const f of PAIR_AXIS) {
   const json = readJson(join(S, '.kaif', 'hooks', f));
   const pairs = json ? pairsOf(json) : [];
-  const bad = json ? pairDiff(json) : ['конфиг не читается'];
+  const bad = json ? pairDiff(json, f === 'sample-codex-hooks.json') : ['конфиг не читается'];
   ok(pairs.length > 0 && bad.length === 0, `s14 ось пар ${f}: каждый скрипт стоит под событием из своей шапки (${pairs.length} пар)`, bad.join(' · '));
 }
 {

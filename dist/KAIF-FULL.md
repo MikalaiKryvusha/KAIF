@@ -1,5 +1,5 @@
 <!-- GENERATED FILE — do not edit by hand. Built from framework/_intro.md + framework/* by tools/build-framework.mjs. Edit the sources and re-run the tool. -->
-# KAIF — Krinik AI Framework · the self-extracting core · v2.10
+# KAIF — Krinik AI Framework · the self-extracting core · v2.10-rc1
 
 > **You are reading an installer.** This document describes the KAIF framework **and** unpacks it into a
 > project. If you are an AI agent asked to *"unpack KAIF"* — your job is in **§8**. Read this document,
@@ -111,7 +111,7 @@ Unpacking produces this layout (all wrapper docs written in the owner's language
 │
 │  ── WIRING ──
 ├── .kaif/kaif.json     # deploy marker: version · released · origin · tracking · sphere · agents
-├── .kaif/skills-canonical/ # the canonical skills — 37 in all
+├── .kaif/skills-canonical/ # the canonical skills — 38 in all
 ├── package.json        # KAIF adds kaif:* handles here (respectfully; removed on uninstall)
 └── kaif-unpack.mjs     # the mechanical unpacker (transient: deleted after injection, with KAIF.md)
 ```
@@ -450,7 +450,7 @@ excepts does not hold). Orchestrated work (parallel evidence fan-out, adversaria
 cycles, per backlog item. **A brief to a subagent has five parts** (2.10): task context · bounds · role · report · the main agent's duty
 after — subagents counted before and after against the project owner's budget, the report a finding until verified — copy
 `.kaif/_subagent-brief-template.md`; where the subagent hook is wired (`.kaif/hooks/subagent-preamble.mjs`), it adds the canon reading
-and three bounds. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
+and three bounds. If the owner enables strict code review for this chat, announce the trigger and use `/strict-code-review` for each finished change. Otherwise follow the usual cadence. Whenever work is claimed complete (yours or another agent's), run a **`/fable-judge`** pass before presenting it as
 done — mandatory in the loops and in `/release`. **KAIF adds one obligation at step 5, and it is stated HERE rather than inside the
 loop's own text:** verification is not only *observed*, it is *produced*. New behaviour ships together with the artifact that checks it
 — test suite, checklist, fixture, guard — planned in the SAME step, never "later" (`TESTING_FRAMEWORK.md` → "The work produces its own
@@ -2887,7 +2887,7 @@ project's working language); **OTHER KAIF documents** — the project's local "h
 
 ## 6. The skill system
 
-Thirty-seven skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
+Thirty-eight skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
 mirrored into every declared agent system (§7.3). Groups:
 
 - **Session:** `resume` (read ALL canon documents, pick one main thing) · `pause` (soft-park the
@@ -2909,6 +2909,7 @@ mirrored into every declared agent system (§7.3). Groups:
   meta-plan with phases → operational plan of the NEXT phase only).
 - **Vision:** `revision` · `fix-vision` · `what-next` · `help-kaif` (reads THIS reference).
 - **Canon writing:** `derive-styleguide` (§13.4).
+- **Strict code review:** `strict-code-review` enables independent review of each finished code change for the current chat at the owner’s request. After fixes a fresh reviewer checks the revised diff until a round finds no confirmed defects.
 - **Code quality (2.1):** `code-revision` — the periodic reading revision of the codebase by the
   strongest model: zoned parallel reviewers armed with the project's paid-for failure classes
   (EXPERIENCE + bugs), verbatim quote per finding, adversarial skeptic with the default verdict
@@ -2955,7 +2956,7 @@ gates (§7.5) and self-cleans the installer.
 
 Declared via `--agents` (default: claude-code, codex, kimi-code, grok-build, cline, zoo-code). The canonical
 skill set lives in `.kaif/skills-canonical/`; mirrors derive from it mechanically (`sync` command;
-`update-verify` re-syncs automatically). Kimi Code reads native `AGENTS.md` and receives
+`update-verify` re-syncs automatically). The primary RC1 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge 16 project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
 `.kimi-code/skills/<name>/SKILL.md`: descriptions become folded YAML blocks (safe for `: ` and localized
 alias tails), invocations become `/skill:<name>`, resources use `${KIMI_SKILL_DIR}`, and references travel
 beside the skill. The Kimi-specific directory keeps its adapted text separate from Codex's `.agents/skills/`
@@ -3355,7 +3356,7 @@ in `farewell-capture.json` → `closedSessionIds`, so a completed closure ends l
 `stop-status-guard.mjs` (a dirty worktree or a commit within 3 h while `STATUS.md` went stale → one soft block per
 session, naming what it saw), `prompt-resume-word.mjs` (2.7, epic RS: the prompt's FIRST word is `resume` or its Russian shorthand — an imperative
 before it counts, the Russian noun as a heading with a colon does not (2.8) → the order to run `/resume` in full before the work;
-a leading "stop" → the order to stop in this turn (2.8, epic OW — an amplifier of "The owner's word mid-turn"); silent on every other message — Claude Code only,
+a leading "stop" → the order to stop in this turn (2.8, epic OW — an amplifier of "The owner's word mid-turn"); Codex and Claude Code receive the prompt text,
 other systems' prompt field not verified), `clock-now.mjs` (2.10, epic PT; origin tickets #170 · #172: one context line with the
 machine's local moment on every prompt, and on the owner's own prompt the presence mark `.kaif/owner-presence.json` that lifts the
 contour's quiet hours while fresh (#193); on `PreToolUse` of Write · Edit · MultiEdit a time placeholder — the word NOW, NOW-ISO, DATE
@@ -3404,7 +3405,7 @@ which merges the fragment into `.claude/settings.json` additively — the owner'
 the injection differs, so each script takes `--emit <shape>` and the SAMPLE names the shape
 explicitly — never auto-detection, because a hook must exit silently on anything unclear and a
 wrong guess would therefore fail invisibly. Four samples ship beside the reference one:
-`sample-codex-hooks.json` (identical field names — the scripts run unchanged),
+`sample-codex-hooks.json` (the project registrations merged by `wire-hooks --codex`),
 `sample-cursor-hooks.json`, `sample-copilot-hooks.json`, `sample-antigravity-hooks.json`. Grok
 Build needs none — it reads `.claude/settings.json` directly. Where a system's contract carries
 only one hook of three, the sample ships that one and says why in its own `_readme`; where a
@@ -3988,7 +3989,9 @@ message, written by the `stop-farewell-capture.mjs` hook. Compare its date with 
 say «the farewell predates the last commit — STATUS.md leads» and trust `STATUS.md`. Carry its «show first / do first» items into
 Step 2. No file → go on; the owner may paste the farewell under `resume` as before (origin ticket #181).
 
-**Do this session's hooks run?** After your first read: `node .kaif/hooks/context-window.mjs --alive` (where the refresh-hooks module is
+**Do this session's hooks run?** In Codex, `--alive` checks the current thread's project monitor. On exit 1 report that its event has yet to be observed and point to Settings → Hooks. Verify skills separately through the client catalog. For other clients follow the interpretation below.
+
+After your first read: `node .kaif/hooks/context-window.mjs --alive` (where the refresh-hooks module is
 deployed). Exit 1 — the agent system ran none of the project's hooks in this session: say so to the owner as the FIRST line of your
 announcement — the project's hooks, skills and `CLAUDE.md` were not given to it — and name his action from the output (Claude Code: the
 window «Trust this folder in Claude Code?» → «Trust folder»). Until then no hook writes the farewell: the message that ends this chat —
@@ -4155,6 +4158,13 @@ grind the pool of AUTONOMOUS tasks** one by one, until the pool is empty or a bl
 tasks — short chat reports so the human can glance in and see progress.
 
 ## 🔁 Self-invoke and self-restart (the agent starts itself)
+
+In Codex, arm this thread when entering the authorized loop with
+`node .kaif/hooks/codex-context.mjs --loop-on` (at the KAIF origin use `framework/hooks/`).
+The project's Stop hook returns the next continuation while armed. Run the same script with
+`--loop-off` at completion, at a genuine blocker, on an owner stop, or before handing over
+through a closing skill. An Interrupt also disarms the thread. Manual window measurements
+use `context-window.mjs --measure`; see the project's hook README for the five levels.
 
 The agent may and SHOULD invoke this skill **on its own initiative** (via the Skill tool), without
 waiting for an explicit command, when ALL conditions hold:
@@ -4508,6 +4518,11 @@ Long autonomous loops and context loss between sessions make the agent lose the 
 restores it quickly and forms a current backlog.
 
 ## What to do
+
+For `$refresh-context window` in Codex, run `node .kaif/hooks/context-window.mjs --measure`
+(at the KAIF origin use `framework/hooks/`). Report the measured tokens and percentage.
+Exit 1 means the measurement is below soft closure; exit 2 means no usable measurement.
+Finish this read-only request here.
 
 1. **Re-read strategy & map:**
    - `MASTER_PLAN.md` — the master plan and phases (where we're going).
@@ -6166,7 +6181,13 @@ closes) — never «the window feels full»; with hooks running, the context-win
 At the measured forced level, enter this skill instead of continuing ordinary work. A new owner message does not clear an unfinished
 closure while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish this forced handover. After entering this skill, run only the handover — never a new task, build, test suite or judge.
 
+For a window-triggered force closure in Codex, check `node .kaif/hooks/codex-context.mjs --measure-force`
+(origin: `framework/hooks/`). Exit 0 means the thread reached 95%. At 85% start soft closure and
+at 90% expedite it. An explicit urgent closure order from the owner still applies at any level.
+
 ## Step 1. The handover — only what must not be lost
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
 Update `STATUS.md`, tersely:
 
@@ -6212,6 +6233,10 @@ print it: the Stop hook `stop-farewell-capture.mjs` only repeats the write, and 
 
 ## What this skill refuses to skip
 
+In Codex, after saving STATUS and the farewell and just before sending the farewell, run
+`node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
+the autonomous loop and identifies this thread to the Stop farewell hook.
+
 - **The handover.** No closure without Step 1 — that is the one thing force mode exists to protect.
 - **The staging gate.** A sweeping add that grabs the owner's stray files is not faster, it is a
   leak; the gate's refusal is obeyed even in force mode.
@@ -6254,6 +6279,8 @@ Once the measured window reaches the closing level, do not take another task in 
 message does not clear that obligation while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish the forced handover.
 
 ## Phase A. The advance order — keep working to a natural cut
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
@@ -6393,6 +6420,10 @@ the five steps BEFORE the farewell, never after it — and if a place could not 
 place and its missing retraction command instead of answering `none`.
 
 ## Notes
+
+In Codex, after saving STATUS and the farewell and just before sending the farewell, run
+`node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
+the autonomous loop and identifies this thread to the Stop farewell hook.
 
 - The family in one line: **/pause — the chat continues later; /end-chat-soft — finish properly,
   then say goodbye; /end-chat-force — capture the essentials and say goodbye right now.**
@@ -7222,6 +7253,14 @@ touched since (content snapshots in `.kaif/deploy-manifest.json`), so it replace
 files itself, adds the new ones, never enters owner content (`GOAL.md`, `STATUS.md`, the knowledge
 directories, your project files), and hands you a short `KAIF_UPDATE_TASK.md` covering ONLY the genuinely
 diverged places. Your cognitive work is that task, not the migration.
+
+**When the owner names a candidate** such as `2.10-rc1`, select that exact tag's
+`https://raw.githubusercontent.com/<owner>/<repo>/v2.10-rc1/dist` from the project's origin.
+Read its manifest first and check that `version` equals the requested candidate. Use the same
+`--source` on rehearsal and deployment. After update-verify, read the installed version and
+include the tag and bundle SHA-256 in the field report. The ordinary release channel serves
+stable releases. Compare candidate numbers numerically within one release line; its final
+version is newer than every candidate. A request to install the final uses the stable channel.
 
 > ⚠️ This changes the framework wrapper. Confirm with the human before applying. Commit first so the
 > update is a clean, revertable diff.
@@ -8550,6 +8589,28 @@ cannot anchor in the parent is scope drift, caught before the diff.
 - Skip the plan because "the task is clear" — clear to THIS session; the plan is for the next one.
 ``````
 
+### `.kaif/skills-canonical/strict-code-review/SKILL.md`
+
+> **FILE: `.kaif/skills-canonical/strict-code-review/SKILL.md`** — replace the command placeholders (`<BUILD_COMMAND>`/`<COMMIT_COMMAND>`/`<TEST_HARNESS>`) with the project's real commands
+
+``````md
+---
+name: strict-code-review
+description: Enable strict recurring independent code review for the current chat when the owner explicitly asks for strict code review, a fresh judge for every code change or commit, or the KUMM review procedure for this session. A one-off diff review, an example trigger, and questions about the mode leave the current mode unchanged.
+---
+
+# Strict code review for this chat
+
+On activation, tell the owner immediately in their language which words triggered the skill and what they mean. For example, “Trigger recognized. I understood your request as starting strict periodic code review for the current work in this chat. Each finished code change gets an independent review, with another round after fixes.” If the request includes coding work, continue it in the same turn.
+
+Apply the mode to the current work and subsequent coding in this thread. Carry it in a same-thread context summary. A new chat starts with ordinary KAIF judging at completion of a substantial work item. When the owner asks to return to ordinary review, acknowledge the change and resume that cadence. A single request to review a diff applies to that diff alone.
+
+1. At each finished piece of code and before committing code, give a **fresh independent reviewer** the acceptance criteria, the exact diff and the affected files, including new files. Use the same clean verdict for the commit when the reviewed change is identical. Respect the project's concurrent-agent budget. Omit the author's rationale, earlier verdicts and suspected findings from the brief. Ask for the file and line, a failure scenario and an observable check for each finding.
+2. Verify each finding yourself against the code or a focused run. Fix confirmed defects and rerun their checks. Record why a refuted finding fails reproduction. Assess correctness first, then simplifications and missing checks.
+3. Give the revised diff to a fresh reviewer. Finish when a round yields zero confirmed defects. Cosmetic suggestions can be declined with a reason. If the same defect survives three fix rounds, enter the project's bug-research procedure. If no independent reviewer is available, report the outstanding review and keep the verdict pending.
+4. When a commit is part of the task, record the result in its message: `review: <R> rounds — <N> findings, fixed <K>, refuted <M>`. For a typo or comment-only edit record `review: skipped — <reason>`. If a verdict arrives after an already published commit, attach it using the project's authorized review-record procedure. Review mode alone grants no permission to commit, push or publish.
+``````
+
 ### `.kaif/skills-canonical/team-deployment/SKILL.md`
 
 > **FILE: `.kaif/skills-canonical/team-deployment/SKILL.md`** — replace the command placeholders (`<BUILD_COMMAND>`/`<COMMIT_COMMAND>`/`<TEST_HARNESS>`) with the project's real commands
@@ -9081,7 +9142,7 @@ document that states the current version writes only `MAJOR.MINOR`. On deploy th
 `.kaif/kaif.json`:
 
 ```json
-{ "framework": "KAIF", "version": "2.10", "released": "2026-11-22",
+{ "framework": "KAIF", "version": "2.10-rc1", "released": "2026-12-05",
   "origin": "https://github.com/MikalaiKryvusha/KAIF", "tracking": "origin",
   "sphere": "programming", "agent": "claude-code" }
 ```

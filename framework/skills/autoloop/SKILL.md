@@ -11,6 +11,13 @@ tasks — short chat reports so the human can glance in and see progress.
 
 ## 🔁 Self-invoke and self-restart (the agent starts itself)
 
+In Codex, arm this thread when entering the authorized loop with
+`node .kaif/hooks/codex-context.mjs --loop-on` (at the KAIF origin use `framework/hooks/`).
+The project's Stop hook returns the next continuation while armed. Run the same script with
+`--loop-off` at completion, at a genuine blocker, on an owner stop, or before handing over
+through a closing skill. An Interrupt also disarms the thread. Manual window measurements
+use `context-window.mjs --measure`; see the project's hook README for the five levels.
+
 The agent may and SHOULD invoke this skill **on its own initiative** (via the Skill tool), without
 waiting for an explicit command, when ALL conditions hold:
 - there are open tasks in the AUTONOMOUS pool (`STATUS.md` → "🤖 Autonomous backlog pool");

@@ -118,7 +118,10 @@ export function decide(ev, st, root, exists = existsSync, lookup = docsLookup(ro
     if (NOT_THE_OWNER.test(String(ev.prompt || ''))) return { line: null, state: s };
     s.weight = 0; return { line: LINES.owner, state: s };
   }
-  if (name === 'PostToolUseFailure') { s.weight = 0; return { line: LINES.failure, state: s }; }
+  if (name === 'PostToolUseFailure' || (name === 'PostToolUse' && (ev.tool_response?.isError === true ||
+      (Number.isInteger(ev.tool_response?.exit_code) && ev.tool_response.exit_code !== 0)))) {
+    s.weight = 0; return { line: LINES.failure, state: s };
+  }
   if (name !== 'PostToolUse') return { line: null, state: s };
   const tool = String(ev.tool_name || ''), file = pathOf(ev.tool_input);
   if (TOUCH_TOOLS.has(tool) && file) {

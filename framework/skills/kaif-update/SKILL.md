@@ -19,6 +19,14 @@ files itself, adds the new ones, never enters owner content (`GOAL.md`, `STATUS.
 directories, your project files), and hands you a short `KAIF_UPDATE_TASK.md` covering ONLY the genuinely
 diverged places. Your cognitive work is that task, not the migration.
 
+**When the owner names a candidate** such as `2.10-rc1`, select that exact tag's
+`https://raw.githubusercontent.com/<owner>/<repo>/v2.10-rc1/dist` from the project's origin.
+Read its manifest first and check that `version` equals the requested candidate. Use the same
+`--source` on rehearsal and deployment. After update-verify, read the installed version and
+include the tag and bundle SHA-256 in the field report. The ordinary release channel serves
+stable releases. Compare candidate numbers numerically within one release line; its final
+version is newer than every candidate. A request to install the final uses the stable channel.
+
 > ⚠️ This changes the framework wrapper. Confirm with the human before applying. Commit first so the
 > update is a clean, revertable diff.
 
