@@ -353,12 +353,12 @@ function versionParts(value) {
   const match = /^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-rc\.?([1-9]\d*))?$/i.exec(String(value || '0'));
   return match && [Number(match[1]), Number(match[2] || 0), Number(match[3] || 0), match[4] ? Number(match[4]) : Infinity];
 }
-function gt(a, b) {
+const gt = (a, b) => {
   const left = versionParts(a), right = versionParts(b);
   if (!left || !right) return false;
   const i = left.findIndex((part, index) => part !== right[index]);
   return i >= 0 && left[i] > right[i];
-}
+};
 
 function splitModules(content) {
   const lines = content.split('\n');
@@ -3652,6 +3652,8 @@ async function cmdInstall() {
     die(`--mode anonymous contradicts the deployed marker (tracking: ${legacyOld.tracking || 'origin'}) — a tracked deployment cannot be anonymized by install: its origin-tied skills are already on disk, and no command performs tracked → anonymous. Re-run without --mode to keep the deployment as it is; anonymity is a fresh-deployment choice.`);
   }
   const sameRelease = legacyOld && legacyOld.version === meta.version;
+  if (legacyOld && /-rc\d+$/i.test(meta.version) && gt(legacyOld.version, meta.version))
+    die(`Selected KAIF ${meta.version} is older than installed ${legacyOld.version}.`);
   if (legacyOld) refuseOnJournal();   // a crashed previous update/bootstrap stays LOUD until resumed
   // A legacy bootstrap must not silently WIDEN the deployment: the old default (all six
   // systems) handed a two-system project ~80 unrequested files (bug 14, a field project). Inherit the
@@ -4395,7 +4397,7 @@ function cmdCheck() {
           console.error(`⚠ KAIF signal with no readable delivery state: ${p} — ${ds.state === 'missing' ? 'no `**Delivered upstream:**` line (the field name is machine-read: it stays verbatim in English in any project language)' : ds.state === 'ambiguous' ? `"${ds.line.trim().slice(0, 120)}" says NOT YET and names an issue (${ds.evidence}) at once` : `"${ds.line.trim().slice(0, 120)}" is neither NOT YET nor an issue URL or #NN`}; delivered → write only \`**Delivered upstream:** <issue URL or #NN>\`; not sent → write \`**Delivered upstream:** NOT YET — <why>\` with no issue URL or #NN and run node .kaif/kaif-core.mjs report ${p}; resolved by the origin without an issue → write \`**Delivered upstream:** resolved in origin <version>\` (origin issue #65; 2.8)`);
         else if (ds.state === 'resolved') {
           // judge CH5 F4: «resolved» is silent only with substance behind it — a version, and not newer than this deployment
-          const rv = (ds.line.match(/resolved in (?:the )?origin\s+v?(\d+\.\d+)/i) || [])[1];
+          const rv = (ds.line.match(/resolved in (?:the )?origin\s+v?(\d+\.\d+(?:\.\d+)?(?:-rc\.?[1-9]\d*)?)\b/i) || [])[1];
           if (!rv) console.error(`⚠ KAIF signal resolved in origin with no version: ${p} — write \`**Delivered upstream:** resolved in origin <version>\` (the release that resolved it)`);
           else if (jm.version && gt(rv, String(jm.version))) console.error(`⚠ KAIF signal resolved in origin ${rv} — newer than this deployment (${jm.version}): the resolution has not reached this tree yet: ${p}`);
         }

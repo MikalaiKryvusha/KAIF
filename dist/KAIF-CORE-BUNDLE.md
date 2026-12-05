@@ -9,7 +9,7 @@
   "version": "2.10-rc1",
   "released": "2026-12-05",
   "build": {
-    "sourceTree": "b7b626ad58fef45f50fa1f7c0bf0c9ab530a66fbd3f2f43ee96e3789742be1cf",
+    "sourceTree": "796a65dc09732cea9b338fb8c85bc034246f133b2c2702193df764c6c49c9b57",
     "prerelease": "2.10"
   },
   "templateNotes": [
