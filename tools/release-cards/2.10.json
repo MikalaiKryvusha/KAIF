@@ -1,0 +1,23 @@
+{
+  "medallion": "assets/kaif-release-medallion.webp",
+  "en": {
+    "kicker": "New release",
+    "heading": "What’s new",
+    "adapted": "Adapted for",
+    "platforms": [
+      ["Codex", "VS Code · Windows"],
+      ["Kimi Code", "Experimental · WIP"]
+    ],
+    "highlights": ["Lean /resume", "Work-area knowledge", "38 project skills", "Context monitoring", "System-wide code review", "Hook setup", "Hook trust diagnostics", "Git worktree check"]
+  },
+  "ru": {
+    "kicker": "Новый релиз",
+    "heading": "Что нового",
+    "adapted": "Адаптация для",
+    "platforms": [
+      ["Codex", "VS Code · Windows"],
+      ["Kimi Code", "Экспериментальная · WIP"]
+    ],
+    "highlights": ["Компактный /resume", "Знания по направлениям", "38 навыков проекта", "Контроль контекста", "Системное ревью кода", "Подключение хуков", "Диагностика доверия", "Проверка Git-дерева"]
+  }
+}

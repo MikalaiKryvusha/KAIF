@@ -559,8 +559,8 @@ so the agent doesn't improvise.>`
 - **Ignore first, then the tool.** Any new tool, export, dump, key, or binary enters the project ONLY
   after its `.gitignore` line exists. A secret caught by a gate is a success of procedure; a secret
   caught by the owner is a failure of the framework.
-- **The owner's originals are inviolable.** A document from the owner is committed verbatim BEFORE any
-  edit (checklist step 18) — never "improve" an original that isn't safely in history yet.
+- **The owner's originals are inviolable.** Commit the original verbatim before editing it (checklist step 18).
+- **Verify the worktree at handoff.** After the final task commit, run `git status --porcelain=v1 --untracked-files=all`. Resolve task leftovers and check again. Preserve pre-existing owner files and report any remaining paths or their authorized disposition. An empty result means the worktree is clean even when the branch is ahead of its remote.
 - **One tool call — one action.** `git add`, `git commit`, `git push` — each its own tool call, never chained with `&&` or `;`:
   an auto-mode permission classifier refuses a chain it passes step by step; a chained commit command filled into a skill runs
   as its steps. Message in `-m`, text the shell mangles in a file (`-F`). A refused single action: no retry, no bypass — tell the owner.

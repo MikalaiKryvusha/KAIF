@@ -34,7 +34,7 @@ The project's history lives in the [releases](https://github.com/MikalaiKryvusha
 and in section 8.1.
 
 <p align="center">
-  <img src="assets/KAIF_2.10_GitHub_LOGO.webp" alt="KAIF 2.10 Confronted KAIF — a copper ouroboros around an eye in a triangle over radiating waves" width="560">
+  <img src="assets/kaif-2.10-release-en.webp" alt="KAIF 2.10 — Confronted KAIF. Release highlights include Codex and Kimi Code adaptations, compact entry and work-area knowledge." width="840">
 </p>
 
 <p align="center"><strong>Version 2.10 — Confronted KAIF</strong> · 2026-11-22</p>
@@ -609,7 +609,7 @@ KAIF — это агентный харнесс (обвязка): рабочее
 разделе 8.1.
 
 <p align="center">
-  <img src="assets/KAIF_2.10_GitHub_LOGO.webp" alt="KAIF 2.10 Confronted KAIF — медный уроборос вокруг глаза в треугольнике над расходящимися волнами" width="560">
+  <img src="assets/kaif-2.10-release-ru.webp" alt="KAIF 2.10 — Confronted KAIF. Адаптации для Codex и Kimi Code, компактный вход и знания по направлениям." width="840">
 </p>
 
 <p align="center"><strong>Версия 2.10 — Confronted KAIF</strong> · 22.11.2026</p>

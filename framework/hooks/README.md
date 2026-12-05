@@ -20,6 +20,74 @@ the actions are warning, logical cut, soft closure, expedited soft closure and f
 Autonomous continuation uses the thread-scoped arm/disarm commands in the autoloop skill.
 The [Codex hook contract](https://learn.chatgpt.com/docs/hooks) defines Stop continuation.
 
+On Windows, if a standalone `hooks/list` reports `untrusted` after approval in VS Code, send one
+`hooks/list` with both spellings of the same workspace in `cwds` (for example `d:\work\project`
+and `D:\work\project`). Compare the project registrations and their `currentHash` values. If the
+hashes agree and trust differs, open the smoke-test thread in the workspace with the approved drive
+letter spelling and run `--alive` there. Record the trust counts and the live `--alive` outcome
+individually. For a genuinely unapproved registration or a changed hash, review it in Codex
+Settings > Hooks. Approve hooks only through Codex.
+
+### Work-area knowledge
+
+When a project uses recurring work areas, register their notes or indexes and entry operations in
+`.kaif/kaif.json`. A notes file may have any project-relative name. For example:
+
+```json
+{
+  "workAreas": {
+    "qa": {
+      "notes": "docs/qa/knowledge.md",
+      "operations": [
+        { "tool": "Bash", "input": "\\bnpm run qa\\b" },
+        { "tool": "mcp__qa__run_case" }
+      ]
+    }
+  }
+}
+```
+
+Match the lifecycle event's `tool_name`. Codex `apply_patch` also matches the `Edit` and `Write`
+names used in hook matchers. The optional `input` regular expression tests the shell
+command or the JSON of another tool's arguments. Paths also match with forward slashes on Windows.
+For shell tools, specify an `input` regex for the work command. Register operations that start
+work in the area. Native file-edit tools can update a registered
+notes file while the area's work is held. When a patch also edits operational files, submit the
+notes update as its own patch. Keep shell-based notes editors outside the operation patterns.
+Link to the same notes from the external map's work entry, and use the internal map for component
+relationships and invariants. Put verified facts, run references and reusable commands in the notes.
+Component `NOTES.md` remains a valid choice when the project already uses it.
+
+Run `node .kaif/kaif-core.mjs wire-hooks --codex` for Codex or `node .kaif/kaif-core.mjs wire-hooks`
+for Claude Code and review the registrations in the client. A project with areas gets the checks on
+`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `SubagentStop` and `Stop`. A subagent's read belongs to
+its own context. In Codex, `PostCompact` also resets reads for spawned threads. Their open checks
+are visible at the parent session's handoff. Keep the tool coverage of each client in mind.
+
+- `node .kaif/hooks/work-area-knowledge.mjs list` prints the paths and the triggering operations.
+  `/resume` can show the index without loading every notes file.
+- Run `node .kaif/hooks/work-area-knowledge.mjs read qa` before the first matching call. The gate
+  prints the command with `--session` when necessary. Reading exposes the notes to the agent and
+  stamps their digest for this session. Long notes are displayed in bounded chunks. Follow each
+  printed continuation and confirm the last part to receive the read receipt. A changed note
+  or a compaction requires a fresh read.
+- After a call, record the result of the knowledge check before handing work back. Use `found qa`
+  with the new fact as it should appear in the notes. Add the fact and its evidence in the same turn,
+  then run `record qa` with that evidence reference. The gate checks the change, the new fact and
+  the cited reference. Use `repeat qa` with a reason when the work confirms what is already
+  recorded. After `found`, the next matching operation and normal handoff wait for documentation.
+- `pending` lists open checks, and `pending --current` limits the list to the current session and
+  its workers. Preserve the current list in `STATUS.md` if an urgent closure is required.
+  In Codex, an explicit stop leaves the open check in session state. Forced handoff with remaining
+  checks requires the printed area and notes paths to be in `STATUS.md`. Use `--defer-knowledge`
+  with the Codex force handoff command or `work-area-knowledge.mjs defer` in Claude Code. The next
+  session lists the carried debt with its original session ID. Close it before running another
+  operation in the same area, using the session ID shown by the gate. An unrelated area can be
+  worked on and handed back on its own.
+
+All commands accept the session ID through the client's environment or `--session <id>`. With an
+explicit ID, put `--session <id>` after the area name, or immediately after `pending` or `defer`.
+
 | Script | Event (Claude Code) | Predicate (anti-noise) | Repeats? | Action |
 |---|---|---|---|---|
 | `session-start-refresh.mjs` | `SessionStart`, matcher `compact\|clear` | none — compaction is itself rare | one order per compaction or clear | injects the ORDER to re-read the re-read core + stamp the witness |

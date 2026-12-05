@@ -8,7 +8,7 @@
 // «KAIF 2.4 — Teamed Up KAIF» (имя — слово владельца 2026-08-28 11:19 +03:00, решение №82),
 // НАБРАННАЯ механикой build-logo-title.mjs — тем же Franklin Gothic Medium, медью и фаской,
 // что на логотипах 2.2/2.3 (стиль снят пробами с плиты GitHub; его верность стережёт
-// `node tools/build-logo-title.mjs --check`).
+// `node tools/build-logo-title.mjs --legacy-check`).
 //
 // ГЕОМЕТРИЯ — ВСЯ композиция это плита 2.3, масштабированная ОДНИМ коэффициентом
 // s = W_арта_v2 / W_арта_2.3 (арт-зона плиты — bbox 1542x1571+679+164; арт v2 — 3609 шириной):
@@ -228,7 +228,7 @@ function check() {
   }
 
   if (bad) { console.error(`\n❌ --check КРАСНЫЙ: расхождений ${bad}`); process.exit(1); }
-  console.log('\n✅ --check зелёный. Стиль подписи отдельно стережёт build-logo-title --check; красоту судит владелец.');
+  console.log('\n✅ --check зелёный. Стиль подписи отдельно стережёт build-logo-title --legacy-check; красоту судит владелец.');
 }
 
 if (process.argv.includes('--check')) check();

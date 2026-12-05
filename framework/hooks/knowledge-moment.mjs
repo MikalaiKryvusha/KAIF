@@ -110,7 +110,7 @@ export function docsLookup(root, read = (p) => (existsSync(p) ? readFileSync(p, 
 }
 
 // The decision — pure: (event, the session's state, root, exists, lookup) → { line | null, state }.
-export function decide(ev, st, root, exists = existsSync, lookup = docsLookup(root)) {
+export function decide(ev, st, root, exists = existsSync, lookup = docsLookup(root), registered = false) {
   const s = { weight: st.weight || 0, notes: Array.isArray(st.notes) ? st.notes.slice() : [], code: Array.isArray(st.code) ? st.code.slice() : [],
     pendingLines: Array.isArray(st.pendingLines) ? st.pendingLines.slice() : [] };
   const name = ev.hook_event_name;
@@ -123,6 +123,7 @@ export function decide(ev, st, root, exists = existsSync, lookup = docsLookup(ro
     s.weight = 0; return { line: LINES.failure, state: s };
   }
   if (name !== 'PostToolUse') return { line: null, state: s };
+  if (registered) return { line: null, state: s };
   const tool = String(ev.tool_name || ''), file = pathOf(ev.tool_input);
   if (TOUCH_TOOLS.has(tool) && file) {
     const rel = relative(root, resolve(root, file)).split(sep).join('/');
@@ -215,7 +216,13 @@ try {
   if (kimi && !existsSync(join(root, '.kaif', 'kaif.json'))) process.exit(0);
   const id = String(ev.session_id || 'no-session');
   const all = readState(root);
-  let { line, state } = decide(ev, all[id] || {}, root);
+  let registered = false;
+  if (!kimi && ev.hook_event_name === 'PostToolUse' && process.argv.length <= 2 &&
+      existsSync(new URL('./work-area-knowledge.mjs', import.meta.url))) {
+    try { registered = (await import('./work-area-knowledge.mjs')).registeredOperation(root, ev); }
+    catch { /* the component hints can still run when no valid area was registered */ }
+  }
+  let { line, state } = decide(ev, all[id] || {}, root, undefined, undefined, registered);
   if (kimi && ev.hook_event_name !== 'UserPromptSubmit' && line) {
     state.pendingLines = [...(state.pendingLines || []), line];
     line = null;

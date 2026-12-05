@@ -1905,10 +1905,11 @@ if (existsSync(distDir)) {
       try {
         const { execFileSync } = await import('node:child_process');
         const git = (args) => execFileSync('git', args, { cwd: ROOT, stdio: 'pipe' }).toString().trim();
-        // the newest release tag that is not THIS commit's own — a rebuild of the tagged release would compare it with itself (the twin
-        // of the sectionsNew fix, court UP6 F14)
+        // Compare migration declarations against the previous stable release. A candidate from
+        // the current release line already contains the new headings and cannot validate the old ones.
         const ownTags = new Set(git(['tag', '--points-at', 'HEAD']).split('\n').map((s) => s.trim()).filter(Boolean));
-        const prev = git(['tag', '--list', 'v*', '--sort=-v:refname']).split('\n').map((s) => s.trim()).filter((t) => t && !ownTags.has(t))[0];
+        const prev = git(['tag', '--list', 'v*', '--sort=-v:refname']).split('\n').map((s) => s.trim())
+          .find((t) => /^v\d+\.\d+(?:\.\d+)?$/.test(t) && !ownTags.has(t));
         if (!prev) console.log('ℹ гард 5f (исчезнувшие заголовки): SKIPPED — в репозитории нет тега релиза, сверять не с чем');
         else {
           const oldMap = JSON.parse(git(['show', `${prev}:dist/kaif-module-map.json`]));

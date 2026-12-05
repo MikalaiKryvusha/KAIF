@@ -42,3 +42,6 @@ doesn't violate the structure.>`
 > Keep this map honest: when you add, move or rename a file/directory, or LEARN that the tree or the table
 > says otherwise than the disk, fix them in the same turn. The *internal* logic (abstractions, data/interaction flows) belongs in
 > `PROJECT_ARCHITECTURE_INTERNAL_MAP.md`.
+>
+> Where the project registers work areas, link the relevant entry points to the area's notes or index.
+> Record the operation trigger in `workAreas` so the navigation and the hook lead to the same source.

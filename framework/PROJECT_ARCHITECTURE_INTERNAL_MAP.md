@@ -46,3 +46,6 @@ if the code/text runs.>`
 > Keep this in sync with the real logic: when you LEARN how a part works, or see it differ from this map, and
 > when you introduce, retire or rewire an abstraction — the line here changes in the same turn. File/directory placement belongs in
 > `PROJECT_STRUCTURE_EXTERNAL_MAP.md`.
+>
+> Explain the interactions and invariants of each mapped work area here. Link to the project's
+> registered notes for verified operating details, reusable commands and run evidence.

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-format="landscape">
+<meta charset="utf-8">
+<title>KAIF</title>
+<style>
+  * { box-sizing: border-box }
+  html, body { margin: 0; overflow: hidden }
+  body { color: #fff0df; font-family: 'Segoe UI', sans-serif }
+  main { position: absolute; border: 1px solid #865537 }
+  h1, h2, p { margin: 0 }
+  .brand { position: absolute; text-align: center }
+  .kicker { color: #f0ad79; font-weight: 650; letter-spacing: .22em; text-transform: uppercase }
+  .emblem { display: block; object-fit: contain }
+  .title h1 { line-height: .96; letter-spacing: -.075em; font-weight: 740; color: #ffdab1 }
+  .edition { color: #eab28c; font-weight: 560; letter-spacing: -.04em }
+  .details { position: absolute }
+  .adaptations { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; text-align: left }
+  .panel { border: 1px solid #a36943; border-left: 4px solid #e8a470; background: linear-gradient(118deg, #442719, #1a100b 88%) }
+  .panel.secondary { border-color: #785638; border-left-color: #a57c5e; background: linear-gradient(118deg, #2d2016, #19110c 88%) }
+  .adapted { color: #edbb96; font-weight: 530 }
+  .agent { font-weight: 700; line-height: .94; letter-spacing: -.068em }
+  .support { color: #e8cdb5; font-weight: 590 }
+  .headlines { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 18px; list-style: none; padding: 0; color: #efd4bb; text-align: left; font-weight: 620 }
+  .headlines li { padding-left: 23px; position: relative }
+  .headlines li::before { content: ''; position: absolute; left: 3px; top: .48em; width: 8px; height: 8px; background: #e49a67; transform: rotate(45deg) }
+  .origin { color: #ffd1ab; font-family: Consolas, monospace }
+
+  [data-format=landscape] body { width: 1600px; height: 900px; background: radial-gradient(ellipse at 34% 39%, #402d20 0%, #211711 46%, #130d0a 91%) }
+  [data-format=landscape] main { inset: 34px 42px }
+  [data-format=landscape] .brand { inset: 42px auto 48px 43px; width: 618px }
+  [data-format=landscape] .kicker { font-size: 24px }
+  [data-format=landscape] .emblem { width: 506px; height: 506px; margin: -5px auto 0 }
+  [data-format=landscape] .title { margin-top: -22px }
+  [data-format=landscape] .title h1 { font-size: 108px }
+  [data-format=landscape] .edition { margin-top: 12px; font-size: 44px }
+  [data-format=landscape] .details { inset: 86px 54px 84px 690px; border-left: 1px solid #6f4831; padding-left: 62px }
+  [data-format=landscape] .details h2 { font-size: 62px; letter-spacing: -.055em; line-height: .98; color: #ffdfbf }
+  [data-format=landscape] .adaptations { margin-top: 41px }
+  [data-format=landscape] .panel { height: 151px; padding: 18px 20px }
+  [data-format=landscape] .adapted { font-size: 25px }
+  [data-format=landscape] .agent { margin: 3px 0 11px; font-size: 53px }
+  [data-format=landscape] .support { font-size: 20px }
+  [data-format=landscape] .headlines { border-top: 1px solid #916143; padding-top: 31px; margin: 31px 0 0; row-gap: 16px; font-size: 24px; line-height: 1.15 }
+  [data-format=landscape] .origin { margin-top: 45px; font-size: 27px }
+
+  [data-format=story] body { width: 1080px; height: 1920px; background: radial-gradient(ellipse at 50% 33%, #392719 0%, #211711 44%, #120d0b 100%) }
+  [data-format=story] main { inset: 182px 54px 190px }
+  [data-format=story] .brand { inset: 0 0 auto }
+  [data-format=story] .kicker { margin: 57px 0 0; font-size: 30px }
+  [data-format=story] .emblem { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); width: 748px; height: 704px }
+  [data-format=story] .title { position: absolute; top: 761px; width: 100% }
+  [data-format=story] .title h1 { font-size: 138px }
+  [data-format=story] .edition { margin-top: 9px; font-size: 54px }
+  [data-format=story] .details { inset: 1023px 52px auto; text-align: center }
+  [data-format=story] .details h2 { display: none }
+  [data-format=story] .panel { height: 180px; padding: 17px 23px 20px }
+  [data-format=story] .adapted { font-size: 27px }
+  [data-format=story] .agent { margin: 4px 0 13px; font-size: 63px }
+  [data-format=story] .support { font-size: 24px }
+  [data-format=story] .headlines { border-top: 1px solid #8a5434; padding-top: 19px; margin: 26px 0 0; row-gap: 8px; font-size: 28px; line-height: 1.23 }
+  [data-format=story] .origin { margin-top: 30px; font-size: 30px }
+</style>
+<main>
+  <div class="brand">
+    <p class="kicker" data-text="kicker"></p>
+    <img class="emblem" alt="KAIF">
+    <div class="title"><h1 data-text="title"></h1><p class="edition" data-text="edition"></p></div>
+  </div>
+  <div class="details">
+    <h2 data-text="heading"></h2>
+    <div class="adaptations"></div>
+    <ul class="headlines"></ul>
+    <p class="origin" data-text="origin"></p>
+  </div>
+</main>

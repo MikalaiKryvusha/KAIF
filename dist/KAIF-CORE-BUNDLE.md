@@ -1,15 +1,15 @@
 <!-- GENERATED FILE — the KAIF installer bundle. Built by tools/build-framework.mjs; fetched and parsed by KAIF-CORE.mjs. Never edit or deploy by hand. -->
-# KAIF-CORE-BUNDLE · v2.10-rc1 (2026-12-05)
+# KAIF-CORE-BUNDLE · v2.10-rc2 (2026-12-05)
 
 > **FILE: `kaif-bundle-manifest.json`** — bundle metadata (data for KAIF-CORE, never written to disk)
 
 ``````json
 {
   "framework": "KAIF",
-  "version": "2.10-rc1",
+  "version": "2.10-rc2",
   "released": "2026-12-05",
   "build": {
-    "sourceTree": "796a65dc09732cea9b338fb8c85bc034246f133b2c2702193df764c6c49c9b57",
+    "sourceTree": "5d01587df9607f86ec92da693f15bbda4ba1447b8d8826ee3fcce12df3b1c2e1",
     "prerelease": "2.10"
   },
   "templateNotes": [
@@ -414,7 +414,7 @@
       "# Портрет голоса владельца KAIF — публичный слепок правил",
       "# Ядро голоса и мышления владельца KAIF — публичный слепок"
     ],
-    "url": "https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.10-rc1/AUTHOR_STYLOMETRY.md"
+    "url": "https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.10-rc2/AUTHOR_STYLOMETRY.md"
   },
   "sources": {
     ".kaif/_explain-page-template.html": "framework/templates/_explain-page-template.html",
@@ -444,6 +444,7 @@
     ".kaif/hooks/stop-status-guard.mjs": "framework/hooks/stop-status-guard.mjs",
     ".kaif/hooks/subagent-preamble.mjs": "framework/hooks/subagent-preamble.mjs",
     ".kaif/hooks/test-after-code.mjs": "framework/hooks/test-after-code.mjs",
+    ".kaif/hooks/work-area-knowledge.mjs": "framework/hooks/work-area-knowledge.mjs",
     ".kaif/INTERACTIVE_CONTOUR_SPEC.md": "framework/templates/_interactive-contour-spec.md",
     ".kaif/KAIF_REFERENCE.md": "framework/KAIF_REFERENCE.md",
     ".kaif/skills-canonical/autoloop/SKILL.md": "framework/skills/autoloop/SKILL.md",
@@ -619,7 +620,8 @@
     "prev": "v2.9",
     "files": {
       ".kaif/hooks/README.md": [
-        "### Codex installation and update"
+        "### Codex installation and update",
+        "### Work-area knowledge"
       ],
       ".kaif/KAIF_REFERENCE.md": [
         "### `TESTING_FRAMEWORK.md` → Red is a claim too — earn it like green"
@@ -1196,8 +1198,8 @@ so the agent doesn't improvise.>`
 - **Ignore first, then the tool.** Any new tool, export, dump, key, or binary enters the project ONLY
   after its `.gitignore` line exists. A secret caught by a gate is a success of procedure; a secret
   caught by the owner is a failure of the framework.
-- **The owner's originals are inviolable.** A document from the owner is committed verbatim BEFORE any
-  edit (checklist step 18) — never "improve" an original that isn't safely in history yet.
+- **The owner's originals are inviolable.** Commit the original verbatim before editing it (checklist step 18).
+- **Verify the worktree at handoff.** After the final task commit, run `git status --porcelain=v1 --untracked-files=all`. Resolve task leftovers and check again. Preserve pre-existing owner files and report any remaining paths or their authorized disposition. An empty result means the worktree is clean even when the branch is ahead of its remote.
 - **One tool call — one action.** `git add`, `git commit`, `git push` — each its own tool call, never chained with `&&` or `;`:
   an auto-mode permission classifier refuses a chain it passes step by step; a chained commit command filled into a skill runs
   as its steps. Message in `-m`, text the shell mangles in a file (`-F`). A refused single action: no retry, no bypass — tell the owner.
@@ -3072,6 +3074,9 @@ doesn't violate the structure.>`
 > Keep this map honest: when you add, move or rename a file/directory, or LEARN that the tree or the table
 > says otherwise than the disk, fix them in the same turn. The *internal* logic (abstractions, data/interaction flows) belongs in
 > `PROJECT_ARCHITECTURE_INTERNAL_MAP.md`.
+>
+> Where the project registers work areas, link the relevant entry points to the area's notes or index.
+> Record the operation trigger in `workAreas` so the navigation and the hook lead to the same source.
 ``````
 
 > **FILE: `PROJECT_ARCHITECTURE_INTERNAL_MAP.md`** — project root — the internal map, adapted to the sphere
@@ -3125,6 +3130,9 @@ if the code/text runs.>`
 > Keep this in sync with the real logic: when you LEARN how a part works, or see it differ from this map, and
 > when you introduce, retire or rewire an abstraction — the line here changes in the same turn. File/directory placement belongs in
 > `PROJECT_STRUCTURE_EXTERNAL_MAP.md`.
+>
+> Explain the interactions and invariants of each mapped work area here. Link to the project's
+> registered notes for verified operating details, reusable commands and run evidence.
 ``````
 
 > **FILE: `KAIF_FRAMEWORK.md`** — project root — write AFTER a successful injection (see §10)
@@ -3663,7 +3671,7 @@ old source and the new one and compare both with the disk; the deployment's hand
 without `--source` refuses, and an anonymous deployment is never rendered an origin-tied skill install would not write there) · `adopt-current` (after a MANUAL migration: re-adopt
 reality so the mechanical road stays alive) · `sync` (re-mirror skills) · `modules` (print the
 machinery's module cut) · `stale-claims` (since 2.8, epic SC: re-run the scan for lines asserting an older version, READ-ONLY —
-`--from <v> --to <v>`, the default is the last update receipt; exit 1 only when the walk failed or no interval is known) · `checkpoint` · `update-verify` · `check` (the deployed tree against its manifest and the marker — a tree with neither the bundle nor the deploy manifest is refused: is KAIF deployed here? So are a bundle that cannot be read (absent, without FILE blocks or its manifest block, a language pack's triggers in bad JSON) and a deploy manifest unreadable as JSON — restore it from git. A deployed file, agent artifact or the marker MISSING or empty, a broken marker schema (§12.1), a two-headed document or an unpaired anchor block (§10.2) and a deployed artifact git-ignored by a line KAIF wrote itself (the next update anchors it to the root) are failures, summed up in one closing `INCOMPLETE: N artifacts missing` line with exit 1; warnings, never a failure: a deployed artifact git-ignored by the project's own rule, named with its `.gitignore` line and the `!<file>` cure (since 2.9, origin issue #130; the install summary prints the same scan), a delivered hook not wired, a retired hook still wired in `.claude/settings.json` or in the personal `settings.local.json`, and a settings file unreadable (since 2.9, epics SW and WH — §14), mirror drift of the skill copies other agent systems read (three named, the rest counted; `sync` cures it), Kimi skills without git (Kimi discovers project skills only under the nearest `.git` ancestor; `git init` is named), a sphere with no library under `.kaif/spheres/`, a step of the closing or release skill that is still an instruction slot of the template — «`<Run the project build …>`» (since 2.9, origin issue #141: the ritual ran no build for 18 days), and the /resume list — a re-read core document the deployed `/resume` does not name as a Step 1 bullet, or a bullet naming a file missing on disk (since 2.7, epic TR); since 2.7, epic SD — origin issue #65 — also the axis "undelivered signal", an allowlist: on tracking: origin a numbered `bugs/KAIF/NN_*.md` ticket is silent only when its `Delivered upstream:` line names an issue — a `…/issues/N` URL or `#NN` — and does not say NOT YET; NOT YET is named with the ready `report` command, a missing, translated or unreadable line, or NOT YET beside an issue, as "no readable delivery state" with both legal forms, and the third form, `resolved in origin <version>`, is silent only with a version no newer than the deployment; a warning, read by the same function as `report`; since 2.8, epic CH — origin issue #78 — the same axis reads the field reports `reports/KAIF_UPDATES/*_KAIF_<X.Y>_{UPDATE,INSTALL}_REPORT.md` of 2.8 and later; older ones were local by the canon of their time) · (since 2.7, epic FR — origin issue #68 — also the axis "constitution keeps the obligations of its template": with a `TEAM_CONSTITUTION.md` in the root and the skill's template on disk, every bold anchor of § 2's numbered items and every one of the nine `## N.` headings must survive generation — headings matched by NUMBER, rules by anchor, and a document where not one anchor matches is translated, so the axis counts and says so; losses are named one by one, a warning never a failure, and `<!-- constitution-ok: <why> -->` beside the item is the declared exemption) · (since 2.7, epic CB — origin issues #43/#45/#71 — the size budgets of the re-read core are judged by the project's OWN lines: a disk module whose (signature, sha256) pair is in the deployment's `moduleShas` ARRIVED and is not counted, so a 1655-line `AGENT_GUIDE.md` with 300 arrived lines is judged at 1355; the warning carries `own lines N of budget ~M` and the ADDRESS the overflow moves to, taken per document from `DOC_BUDGETS` — the chronicle for `STATUS.md`, the chronicle · `researches/` · a house-rules file for the rest; three fallbacks name themselves in the line instead of going silent — no module cut for the file, a file translated WHOLESALE (not one template signature survives, so a by-signature cut is impossible by construction) and an OWNER-SEEDED document whose shipped skeleton the project wrote over, all three counting every line as the project's own; `--gate-budgets` turns the advice into a DOOR — exit 1 after every other axis has spoken, one `<document>: own lines N of budget M → <address>` line each, while the bare `check` keeps the warning and exit 0 so no update road fails on a long document; the closing ritual `/end-chat-soft` runs the flag. The same epic judges the SKILL LANGUAGE MIX by the share of foreign-script prose tokens instead of a single occurrence of a script — fenced blocks and inline code spans are not prose, a body with not one token in the owner's script is ENGLISH as before, and a body that keeps the owner's script while at or above the named threshold of its tokens are foreign is a MIX, named with its percentage: a fully English skill carrying three stray localized words used to be invisible to both counts) · (since 2.8, epic CK — origin issues #84 #85 #99 — the budget door is a RATCHET over `.kaif/budget-baseline.json`, rewritten on every run and committed with the closing (since 2.9, epic UT — criterion 18 — except while an update task is open: the door then writes nothing and says to run the door LAST, after `update-verify`): the first run of a version records the debt above budget and passes, afterwards a document above budget passes only while its own lines shrink, and growth, a standstill or a new overflow stop the closing — an unreadable base stops too: restore it from git; a document the owner declared his verbatim ARCHIVE (`archives`, §12.1) is judged by its digest, its own size is information; the warning of a file translated wholesale names the shipped template's length (`templateLines` of the deploy manifest) and the room it leaves; the move-out address names `HOUSE_RULES.md` with the command that creates it, and `STATUS.md` gets it as a second address for standing rules and reference tables; the count of English skills speaks only where the marker declares `i18n: translated`, the MIX line stays unconditional; and every `check` prints the ENTRY COST as reference — the re-read core, plus `HOUSE_RULES.md` where it exists, plus since 2.10 (epic HC, origin #179) every other document the deployed `/resume` names as a bullet (by name; `EXPERIENCE.md` is grepped and stays out) and the skill file itself, in thousands of tokens and as a share of a 1M-token model window, at two named rates of characters per token, never a stop; a document over 25k tokens — more than one Read call of Claude Code returns — gets an ENTRY COST warning line of its own) · `version` · `report
+`--from <v> --to <v>`, the default is the last update receipt; exit 1 only when the walk failed or no interval is known) · `checkpoint` · `update-verify` · `check` (the deployed tree against its manifest and the marker — a tree with neither the bundle nor the deploy manifest is refused: is KAIF deployed here? So are a bundle that cannot be read (absent, without FILE blocks or its manifest block, a language pack's triggers in bad JSON) and a deploy manifest unreadable as JSON — restore it from git. A deployed file, agent artifact or the marker MISSING or empty, a broken marker schema (§12.1), a two-headed document or an unpaired anchor block (§10.2) and a deployed artifact git-ignored by a line KAIF wrote itself (the next update anchors it to the root) are failures, summed up in one closing `INCOMPLETE: N artifacts missing` line with exit 1; warnings, never a failure: a deployed artifact git-ignored by the project's own rule, named with its `.gitignore` line and the `!<file>` cure (since 2.9, origin issue #130; the install summary prints the same scan), a delivered hook not wired, a retired hook still wired in `.claude/settings.json` or in the personal `settings.local.json`, and a settings file unreadable (since 2.9, epics SW and WH — §14), mirror drift of the skill copies other agent systems read (three named, the rest counted; `sync` cures it), a linked skill mirror managed by its link target (three shown, the rest counted, choose a local mirror or manage the target explicitly), Kimi skills without git (Kimi discovers project skills only under the nearest `.git` ancestor; `git init` is named), a sphere with no library under `.kaif/spheres/`, a step of the closing or release skill that is still an instruction slot of the template — «`<Run the project build …>`» (since 2.9, origin issue #141: the ritual ran no build for 18 days), and the /resume list — a re-read core document the deployed `/resume` does not name as a Step 1 bullet, or a bullet naming a file missing on disk (since 2.7, epic TR); since 2.7, epic SD — origin issue #65 — also the axis "undelivered signal", an allowlist: on tracking: origin a numbered `bugs/KAIF/NN_*.md` ticket is silent only when its `Delivered upstream:` line names an issue — a `…/issues/N` URL or `#NN` — and does not say NOT YET; NOT YET is named with the ready `report` command, a missing, translated or unreadable line, or NOT YET beside an issue, as "no readable delivery state" with both legal forms, and the third form, `resolved in origin <version>`, is silent only with a version no newer than the deployment; a warning, read by the same function as `report`; since 2.8, epic CH — origin issue #78 — the same axis reads the field reports `reports/KAIF_UPDATES/*_KAIF_<X.Y>_{UPDATE,INSTALL}_REPORT.md` of 2.8 and later; older ones were local by the canon of their time) · (since 2.7, epic FR — origin issue #68 — also the axis "constitution keeps the obligations of its template": with a `TEAM_CONSTITUTION.md` in the root and the skill's template on disk, every bold anchor of § 2's numbered items and every one of the nine `## N.` headings must survive generation — headings matched by NUMBER, rules by anchor, and a document where not one anchor matches is translated, so the axis counts and says so; losses are named one by one, a warning never a failure, and `<!-- constitution-ok: <why> -->` beside the item is the declared exemption) · (since 2.7, epic CB — origin issues #43/#45/#71 — the size budgets of the re-read core are judged by the project's OWN lines: a disk module whose (signature, sha256) pair is in the deployment's `moduleShas` ARRIVED and is not counted, so a 1655-line `AGENT_GUIDE.md` with 300 arrived lines is judged at 1355; the warning carries `own lines N of budget ~M` and the ADDRESS the overflow moves to, taken per document from `DOC_BUDGETS` — the chronicle for `STATUS.md`, the chronicle · `researches/` · a house-rules file for the rest; three fallbacks name themselves in the line instead of going silent — no module cut for the file, a file translated WHOLESALE (not one template signature survives, so a by-signature cut is impossible by construction) and an OWNER-SEEDED document whose shipped skeleton the project wrote over, all three counting every line as the project's own; `--gate-budgets` turns the advice into a DOOR — exit 1 after every other axis has spoken, one `<document>: own lines N of budget M → <address>` line each, while the bare `check` keeps the warning and exit 0 so no update road fails on a long document; the closing ritual `/end-chat-soft` runs the flag. The same epic judges the SKILL LANGUAGE MIX by the share of foreign-script prose tokens instead of a single occurrence of a script — fenced blocks and inline code spans are not prose, a body with not one token in the owner's script is ENGLISH as before, and a body that keeps the owner's script while at or above the named threshold of its tokens are foreign is a MIX, named with its percentage: a fully English skill carrying three stray localized words used to be invisible to both counts) · (since 2.8, epic CK — origin issues #84 #85 #99 — the budget door is a RATCHET over `.kaif/budget-baseline.json`, rewritten on every run and committed with the closing (since 2.9, epic UT — criterion 18 — except while an update task is open: the door then writes nothing and says to run the door LAST, after `update-verify`): the first run of a version records the debt above budget and passes, afterwards a document above budget passes only while its own lines shrink, and growth, a standstill or a new overflow stop the closing — an unreadable base stops too: restore it from git; a document the owner declared his verbatim ARCHIVE (`archives`, §12.1) is judged by its digest, its own size is information; the warning of a file translated wholesale names the shipped template's length (`templateLines` of the deploy manifest) and the room it leaves; the move-out address names `HOUSE_RULES.md` with the command that creates it, and `STATUS.md` gets it as a second address for standing rules and reference tables; the count of English skills speaks only where the marker declares `i18n: translated`, the MIX line stays unconditional; and every `check` prints the ENTRY COST as reference — the re-read core, plus `HOUSE_RULES.md` where it exists, plus since 2.10 (epic HC, origin #179) every other document the deployed `/resume` names as a bullet (by name; `EXPERIENCE.md` is grepped and stays out) and the skill file itself, in thousands of tokens and as a share of a 1M-token model window, at two named rates of characters per token, never a stop; a document over 25k tokens — more than one Read call of Claude Code returns — gets an ENTRY COST warning line of its own) · `version` · `report
 <ticket>` (2.5, epic SG: deliver a `bugs/KAIF/` ticket — since 2.8, epic CH, also an update's field report — to the origin through `gh` under the KAIF
 owner's standing authorization — origin issue #15 — with an authorship trailer, and write the
 issue URL into its `Delivered upstream:` line; refusals named: `tracking: anonymous`, no `gh`,
@@ -4060,6 +4068,8 @@ freshly built stand, while the owner's world is accumulated.
 
 The by-name warning about a re-read core document missing from `/resume` Step 1 (KAIF 2.7, epic TR, origin issue #59): a field
 ritual opened 5 of the 9 core documents, and nothing said a word.
+
+To compact an existing project's `/resume` entry (2.10, origin issue #213), record the `entry cost` line from `node .kaif/kaif-core.mjs check` before editing. Keep the nine Step 1 documents, standing rules in `HOUSE_RULES.md`, the live handover in `STATUS.md` and the topic search in `EXPERIENCE.md`. Move old status entries into `PROJECT_HISTORY.md`. Move tool catalogs, detailed maps, rationale and verbatim provenance into linked references and add pointers to the context router. Preserve local rules, working commands, hook conditions and quoted owner wording. Compare the extracted quote inventory and operative rules before and after the move. Choose English agent-facing prose only where the project uses it. Leave original owner text in its original language. Run the same `check` on the same project again, record the before/after estimates and open a fresh chat to verify the farewell fallback and the owner queue.
 
 ### `AGENT_GUIDE.md` → Context refresh — the re-read rule and its witness
 
@@ -5226,6 +5236,8 @@ at 90% expedite it. An explicit urgent closure order from the owner still applie
 
 In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
+When work areas are registered, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` and copy the full lines for open checks into `STATUS.md`. Include their next action.
+
 Update `STATUS.md`, tersely:
 
 - **What was done in this chat** — the facts a stranger cannot recover from git alone.
@@ -5247,6 +5259,8 @@ Uncommitted work-in-progress that cannot land safely: name it in the handover (f
 move) instead of finishing it — naming survives, rushing corrupts.
 
 ## Step 2. Commit and push
+
+In Claude Code, after recording open checks in `STATUS.md`, run `node .kaif/hooks/work-area-knowledge.mjs defer` with the session ID shown by the hook. Do this before the Git handoff commands.
 
 Commit through the project's staging gate and push:
 
@@ -5273,6 +5287,7 @@ print it: the Stop hook `stop-farewell-capture.mjs` only repeats the write, and 
 In Codex, after saving STATUS and the farewell and just before sending the farewell, run
 `node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
 the autonomous loop and identifies this thread to the Stop farewell hook.
+For open work-area checks already recorded in `STATUS.md`, add `--defer-knowledge` to that command.
 
 - **The handover.** No closure without Step 1 — that is the one thing force mode exists to protect.
 - **The staging gate.** A sweeping add that grabs the owner's stray files is not faster, it is a
@@ -5316,6 +5331,8 @@ message does not clear that obligation while the window remains above the level.
 ## Phase A. The advance order — keep working to a natural cut
 
 In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
+
+When the project registers work areas, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` before saving the handover. Close each current-session check through its notes or a reasoned repeat, using the hook's session ID if requested.
 
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
@@ -7044,7 +7061,7 @@ version is newer than every candidate. A request to install the final uses the s
 
 ## Procedure
 
-1. **Pre-flight.** Working tree clean (commit/stash first). Read `.kaif/kaif.json`: if `tracking` is
+1. **Pre-flight.** Run `git status --porcelain=v1 --untracked-files=all` and `git diff --cached --name-status`. Record existing changes, including staged owner work. Preserve unrelated owner work and obtain authorization before moving it. Read `.kaif/kaif.json`: if `tracking` is
    `fork`, confirm the human really wants to pull from the official origin.
 
 2. **Predict the pass BEFORE touching the tree** (both moves are cheap; the field proved both).
@@ -7126,9 +7143,7 @@ version is newer than every candidate. A request to install the final uses the s
 6. **Verify & self-clean:** `node .kaif/kaif-core.mjs update-verify` — it greps the checkpoints and
    removes the transient installer files.
 
-7. **Report & commit.** Summarize in the chat: replaced/added/kept counts, what you merged by hand,
-   anything left for the human (the durable record is the field report from step 5). Commit
-   `chore: update KAIF to X.Y`.
+7. **Commit & report.** Verify `git diff --cached --name-status` before committing. Commit only the reviewed update paths. If unrelated owner changes are staged, use an explicit path list with `git commit --only` for disjoint update paths and verify the resulting commit. If a staged owner path overlaps an update path, preserve its staging and split in an isolated copy or obtain an agreed disposition before a combined commit. Run `git status --porcelain=v1 --untracked-files=all` after the commit and before reporting completion. Resolve update leftovers and repeat the check. Report pre-existing owner files that remain or where the owner authorized preserving them, together with the counts and hand merges from the field report.
 
 ## Notes
 - The guiding word is **respectful**: the project must stay whole and working at every step; owner
@@ -9133,35 +9148,17 @@ description: Resume work where the last session left off — read the key projec
 
 # /resume — pick up where we left off
 
-A new session starts with empty context. This skill rebuilds the picture fast and gets to the work the owner asked for.
-
-> **The word at the top of the message is the order; the task under it waits.** A message that
-> opens with `resume` (or its Russian shorthand) and continues with a task runs THIS skill first, in full — the task
-> is read only after the Step-2 announcement (`AGENT_GUIDE.md` → "A leading skill word is an
-> order"; the mechanical half is the `prompt-resume-word.mjs` hook of the refresh-hooks module).
+If the message opens with `resume` or its Russian alias, finish the ritual and announce Step 2 before working on the rest of the message. See `AGENT_GUIDE.md` → "A leading skill word is an order".
 
 ## Step 0. The chat's FIRST `/resume` — read the previous chat's farewell
 
-Only on the first `/resume` of this chat (never on an hourly refresh, never on a second `/resume`): if
-`FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` exists at the project root, read it before the canon — the closing chat's own last
-message, written by the `stop-farewell-capture.mjs` hook. Compare its date with the newest commit (`git log -1 --format=%ci`): older →
-say «the farewell predates the last commit — STATUS.md leads» and trust `STATUS.md`. Carry its «show first / do first» items into
-Step 2. No file → go on; the owner may paste the farewell under `resume` as before (origin ticket #181).
+At the first `/resume` of the chat, read `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` if present. Compare its date with `git log -1 --format=%ci`. If older, say “the farewell predates the last commit — STATUS.md leads” and use `STATUS.md`. Carry fresh “show first / do first” items into Step 2. If the file is absent, continue. The owner may supply it under `resume`.
 
-**Do this session's hooks run?** In Codex, `--alive` checks the current thread's project monitor. On exit 1 report that its event has yet to be observed and point to Settings → Hooks. Verify skills separately through the client catalog. For other clients follow the interpretation below.
-
-After your first read: `node .kaif/hooks/context-window.mjs --alive` (where the refresh-hooks module is
-deployed). Exit 1 — the agent system ran none of the project's hooks in this session: say so to the owner as the FIRST line of your
-announcement — the project's hooks, skills and `CLAUDE.md` were not given to it — and name his action from the output (Claude Code: the
-window «Trust this folder in Claude Code?» → «Trust folder»). Until then no hook writes the farewell: the message that ends this chat —
-a closing ritual's farewell, or a report that sends the owner to reload or to a new chat — you write into
-`FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` yourself first, then print it. Exit 2 — nothing to judge, go on. Wired is not running: a source session ran a
-whole day with wired hooks that never ran (KAIF 2.10).
+If refresh hooks are installed, run `node .kaif/hooks/context-window.mjs --alive`. On code 1, start the announcement with the client-specific result and the action named by the command. In Codex this means there is no observed event for the thread yet. Point to Settings → Hooks and verify skills in the client catalog when relevant. In Claude Code report that the project hooks, skills and `CLAUDE.md` were withheld and name the folder-trust action from the output. If hooks cannot capture this chat's farewell, write the closing or reload message into `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` yourself first, then print it. Code 2 means continue without a hook verdict.
 
 ## Step 1. Read ALL the canon documents of the KAIF framework (in parallel)
 
-**Read every canon document — the full set, not a slice.** A session that skips one resumes with a
-hole exactly there; owners kept having to re-order the full pass by hand:
+Read the nine re-read core documents below in full.
 
 - `STATUS.md` — current state, what's in progress, the "where to continue" checklist
 - `AGENT_GUIDE.md` — the rules for working on this project (the canon)
@@ -9172,25 +9169,11 @@ hole exactly there; owners kept having to re-order the full pass by hand:
 - `GOAL.md` — the owner's vision
 - `MASTER_PLAN.md` — the long-term plan and phases
 - `PROJECT_STRUCTURE_EXTERNAL_MAP.md` — external map: modules, files, data flow
-- `PROJECT_ARCHITECTURE_INTERNAL_MAP.md` — internal map: abstractions and interactions
-- `KAIF_FRAMEWORK.md` — the deployment record: which KAIF is deployed here and how
-- **If the project has one:** `HOUSE_RULES.md` — the owner's standing rules and the systems, stands, routes and tools of this project (tier 4 — read at entry, not part of the re-read core; the condition comes first, so `check` does not demand the file)
-- `EXPERIENCE.md` — recall relevant lessons (grep by the task's tags) so you don't repeat a known dead end
+- **If the project has one:** `HOUSE_RULES.md` — standing rules and routes
 
-If relevant to open questions:
-- `bugs/` — `ls bugs/`, open the non-`DONE` bugs
+Search `EXPERIENCE.md` by the task's tags and read the matching passages. Use the context router for `PROJECT_ARCHITECTURE_INTERNAL_MAP.md`, `KAIF_FRAMEWORK.md`, `PROJECT_HISTORY.md`, open bugs and other detailed references when the task needs them. Keep all nine bullets in this section. `node .kaif/kaif-core.mjs check` names a missing one.
 
-> `PROJECT_HISTORY.md` (the chronicle) is deliberately NOT in this set — it is the project's past,
-> not its now. Open it on demand when you need the archaeology of a decision or an old phase.
-
-> **This list is guarded.** `node .kaif/kaif-core.mjs check` warns BY NAME when one of the nine
-> re-read core documents (`AGENT_GUIDE.md` → Document taxonomy, tier 1) is missing from the bullets
-> above — a field `/resume` once opened 5 of 9 and nothing said a word (KAIF 2.7, epic TR). Put the
-> bullet back; never silence the line.
-
-> **Boundary with the context router** (`AGENT_GUIDE.md`): the router's "read only the relevant
-> slice" governs tasks INSIDE a session; `/resume` is the session's ENTRY point — the one full pass
-> here is exactly what makes the lazy slices safe afterwards. Never "optimize" one with the other.
+When `.kaif/kaif.json` declares `workAreas`, run `node .kaif/hooks/work-area-knowledge.mjs list` for the index of directions, notes and entry operations. Use the external map to navigate. Read the selected area's notes before its first operation and update the same source during the work.
 
 The full pass IS a context refresh (`AGENT_GUIDE.md` → Context refresh): on completing it, rewrite
 `.kaif/refresh-marker.json` (trigger `ritual:/resume`); the Step-2 announcement doubles as the
@@ -9198,26 +9181,15 @@ quote-acceptance when it cites at least one concrete line from the read — quot
 
 ## Step 1b. Run the owner's queue — a command with an exit condition, not a wish
 
-Before choosing the session's direction, run the queue command of the project's interactive
-contour (the one `/owner-reviews` built — e.g. `node tools/review.mjs --queue --list`, no browser)
-and read what it prints: every waiting document shows its age and whether the owner has EVER seen
-it (contract I40–I42). The step is not complete while a waiting document reads `NEVER SHOWN`: raise
-it — the page, or a pointed question in chat with the fact recorded by `--mark-shown` — or write one
-line here saying why not (a dead document → fix its status, and it leaves the queue). Printing the
-queue is not delivering the question. The owner's word (field issue #47, a question printed by
-~40 sessions for 48 days and never once shown): "questions to the owner come in priority number
-ONE". A project without the contour runs the same step by hand: `ls interviews/` plus the status
-line of every waiting document — and the same exit condition.
+Run the project's owner queue listing, for example `node tools/review.mjs --queue --list`, before choosing a direction. Read each waiting item's age and visibility. For every `NEVER SHOWN` item, open the page or ask in chat and record `--mark-shown`, or state the reason for leaving it in one line. Correct obsolete statuses. A project without the contour checks the waiting files in `interviews/` by hand, with the same exit condition.
 
 ## Step 2. Synthesize — choose the one main thing
 
 Pick a single direction for this session. Priority (descending):
 
-0. **The owner's debt** — his decisions awaiting application (the first section of the queue command of step 1b) and the bugs
-   he flagged come before everything below (`BUG_FIXING_FRAMEWORK.md` → "The owner's debt comes first"; KAIF 2.8, origin issue #86).
-1. **Open bugs with real symptoms** — if `STATUS.md` lists an open bug with reproducible symptoms, it's
-   priority #1. Work by `BUG_FIXING_FRAMEWORK.md`.
-2. **Next item from the `STATUS.md` "where to continue" checklist** — if bugs are clear.
+0. **The owner's debt** — decisions awaiting application from Step 1b and bugs the owner flagged.
+1. **Open bugs with reproducible symptoms** from `STATUS.md`, using `BUG_FIXING_FRAMEWORK.md`.
+2. **The fresh farewell's explicit next task**, or the next item from the `STATUS.md` "where to continue" checklist.
 3. **Next phase from `MASTER_PLAN.md`** — if the checklist is empty/done.
 
 Before starting, **say the creed and the prayer aloud in the chat** (`AGENT_GUIDE.md`, the blocks
@@ -9225,9 +9197,7 @@ between `KAIF:CREED` / `KAIF:PRAYER` markers — in full, no paraphrase), then *
 one paragraph**: what you read and the current status; what you picked as the main thing and why;
 what you're about to do right now.
 
-**The owner's message sets the scope** (KAIF 2.9; the KAIF owner's word on a session that answered "how much is left?"
-and then started the next item of the plan by itself: the skill told it wrong — decision #143). Read what he wrote under
-the word, then:
+**The owner's message sets the scope**. Read what the owner wrote under the word, then:
 
 - **a question** ("how much is left?", "where are we?", "what is X?") → answer it in the announcement and END the turn:
   the direction you picked is OFFERED as the next step, never taken — no work was asked for;
@@ -9237,15 +9207,7 @@ the word, then:
 
 ## Step 3. Work
 
-Do the work the scope gave — the owner's task, or with a bare `resume` the direction you picked. Along the way:
-- Write short updates in the chat (what you're doing, what you found, where you're digging).
-- Follow `AGENT_GUIDE.md` (code style, the bug framework, the test harness).
-- If it's a bug — keep a log in the relevant `bugs/` file.
-
-## Notes
-
-- Verify the environment before relying on it (build toolchain, devices, services) — see `HOUSE_RULES.md` → "Stands, environments and devices".
-- Don't re-derive what the docs already state; trust `STATUS.md` and the plans, then verify by doing.
+Use the context router for the task, verify the environment against the project rules, follow `AGENT_GUIDE.md`, share short progress updates and record bug work in `bugs/`.
 ``````
 
 > **FILE: `.kaif/skills-canonical/revision/SKILL.md`** — replace the command placeholders with the project's real commands
@@ -9311,6 +9273,7 @@ On activation, tell the owner immediately in their language which words triggere
 Apply the mode to the current work and subsequent coding in this thread. Carry it in a same-thread context summary. A new chat starts with ordinary KAIF judging at completion of a substantial work item. When the owner asks to return to ordinary review, acknowledge the change and resume that cadence. A single request to review a diff applies to that diff alone.
 
 1. At each finished piece of code and before committing code, give a **fresh independent reviewer** the acceptance criteria, the exact diff and the affected files, including new files. Use the same clean verdict for the commit when the reviewed change is identical. Respect the project's concurrent-agent budget. Omit the author's rationale, earlier verdicts and suspected findings from the brief. Ask for the file and line, a failure scenario and an observable check for each finding.
+   Review the change in the context of the whole project. Follow the project maps into the actual entry points, callers, data and state lifecycles, and affected workflows. Judge whether the change solves the task effectively, fits the project's existing contracts and preserves the behavior those workflows rely on. Use a representative end-to-end path to support the verdict and tie findings to the new diff.
 2. Verify each finding yourself against the code or a focused run. Fix confirmed defects and rerun their checks. Record why a refuted finding fails reproduction. Assess correctness first, then simplifications and missing checks.
 3. Give the revised diff to a fresh reviewer. Finish when a round yields zero confirmed defects. Cosmetic suggestions can be declined with a reason. If the same defect survives three fix rounds, enter the project's bug-research procedure. If no independent reviewer is available, report the outstanding review and keep the verdict pending.
 4. When a commit is part of the task, record the result in its message: `review: <R> rounds — <N> findings, fixed <K>, refuted <M>`. For a typo or comment-only edit record `review: skipped — <reason>`. If a verdict arrives after an already published commit, attach it using the project's authorized review-record procedure. Review mode alone grants no permission to commit, push or publish.
@@ -20666,10 +20629,16 @@ async function main() {
   if (mode === '--loop-off' || ev.hook_event_name === 'Interrupt' ||
       (ev.hook_event_name === 'UserPromptSubmit' && /^(?:stop|\u0441\u0442\u043e\u043f|\u043f\u0430\u0443\u0437\u0430|\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0441\u044c)(?:\s|[.!?,]|$)/iu.test(String(ev.prompt || '').trim()))) {
     mkdirSync(dir, { recursive: true });
-    writeFileSync(paused, 'paused\n');
+    writeFileSync(paused, mode === '--loop-off' ? 'disarmed\n' : 'owner-stop\n');
     rmSync(loop, { force: true }); return 0;
   }
-  if (ev.hook_event_name === 'UserPromptSubmit' || mode === '--loop-on') rmSync(paused, { force: true });
+  if (ev.hook_event_name === 'UserPromptSubmit' || mode === '--loop-on') {
+    rmSync(paused, { force: true });
+  }
+  if (ev.hook_event_name === 'UserPromptSubmit' && !/^\s*<(?:task-notification|system-reminder|agent-message)\b/i.test(String(ev.prompt || ''))) {
+    rmSync(handoverStart, { force: true });
+    rmSync(join(dir, 'handoff'), { force: true });
+  }
   if (mode === '--begin-handoff') {
     mkdirSync(dir, { recursive: true });
     if (!existsSync(handoverStart)) writeFileSync(handoverStart, JSON.stringify(handoverFiles.map(stamp)));
@@ -20681,6 +20650,15 @@ async function main() {
     for (const [i, file] of handoverFiles.entries()) {
       if (stamp(file) === before[i] || !readFileSync(join(root, file), 'utf8').trim())
         throw new Error('This closure still needs to save ' + file);
+    }
+    if (existsSync(new URL('./work-area-knowledge.mjs', import.meta.url))) {
+      const { pendingKnowledge, deferKnowledge } = await import('./work-area-knowledge.mjs');
+      const pending = pendingKnowledge(root, id);
+      if (pending.length) {
+        if (!process.argv.includes('--defer-knowledge'))
+          throw new Error('Resolve the pending work-area knowledge before handoff. For force closure only, record the pending entries from work-area-knowledge.mjs pending in STATUS.md and use --defer-knowledge.');
+        deferKnowledge(root, id);
+      }
     }
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'handoff'), new Date().toISOString());
@@ -22099,7 +22077,7 @@ export function docsLookup(root, read = (p) => (existsSync(p) ? readFileSync(p, 
 }
 
 // The decision — pure: (event, the session's state, root, exists, lookup) → { line | null, state }.
-export function decide(ev, st, root, exists = existsSync, lookup = docsLookup(root)) {
+export function decide(ev, st, root, exists = existsSync, lookup = docsLookup(root), registered = false) {
   const s = { weight: st.weight || 0, notes: Array.isArray(st.notes) ? st.notes.slice() : [], code: Array.isArray(st.code) ? st.code.slice() : [],
     pendingLines: Array.isArray(st.pendingLines) ? st.pendingLines.slice() : [] };
   const name = ev.hook_event_name;
@@ -22112,6 +22090,7 @@ export function decide(ev, st, root, exists = existsSync, lookup = docsLookup(ro
     s.weight = 0; return { line: LINES.failure, state: s };
   }
   if (name !== 'PostToolUse') return { line: null, state: s };
+  if (registered) return { line: null, state: s };
   const tool = String(ev.tool_name || ''), file = pathOf(ev.tool_input);
   if (TOUCH_TOOLS.has(tool) && file) {
     const rel = relative(root, resolve(root, file)).split(sep).join('/');
@@ -22204,7 +22183,13 @@ try {
   if (kimi && !existsSync(join(root, '.kaif', 'kaif.json'))) process.exit(0);
   const id = String(ev.session_id || 'no-session');
   const all = readState(root);
-  let { line, state } = decide(ev, all[id] || {}, root);
+  let registered = false;
+  if (!kimi && ev.hook_event_name === 'PostToolUse' && process.argv.length <= 2 &&
+      existsSync(new URL('./work-area-knowledge.mjs', import.meta.url))) {
+    try { registered = (await import('./work-area-knowledge.mjs')).registeredOperation(root, ev); }
+    catch { /* the component hints can still run when no valid area was registered */ }
+  }
+  let { line, state } = decide(ev, all[id] || {}, root, undefined, undefined, registered);
   if (kimi && ev.hook_event_name !== 'UserPromptSubmit' && line) {
     state.pendingLines = [...(state.pendingLines || []), line];
     line = null;
@@ -22542,6 +22527,74 @@ Use `--measure` for current-thread usage. At 75/80/85/90/95 percent of the repor
 the actions are warning, logical cut, soft closure, expedited soft closure and forced closure.
 Autonomous continuation uses the thread-scoped arm/disarm commands in the autoloop skill.
 The [Codex hook contract](https://learn.chatgpt.com/docs/hooks) defines Stop continuation.
+
+On Windows, if a standalone `hooks/list` reports `untrusted` after approval in VS Code, send one
+`hooks/list` with both spellings of the same workspace in `cwds` (for example `d:\work\project`
+and `D:\work\project`). Compare the project registrations and their `currentHash` values. If the
+hashes agree and trust differs, open the smoke-test thread in the workspace with the approved drive
+letter spelling and run `--alive` there. Record the trust counts and the live `--alive` outcome
+individually. For a genuinely unapproved registration or a changed hash, review it in Codex
+Settings > Hooks. Approve hooks only through Codex.
+
+### Work-area knowledge
+
+When a project uses recurring work areas, register their notes or indexes and entry operations in
+`.kaif/kaif.json`. A notes file may have any project-relative name. For example:
+
+```json
+{
+  "workAreas": {
+    "qa": {
+      "notes": "docs/qa/knowledge.md",
+      "operations": [
+        { "tool": "Bash", "input": "\\bnpm run qa\\b" },
+        { "tool": "mcp__qa__run_case" }
+      ]
+    }
+  }
+}
+```
+
+Match the lifecycle event's `tool_name`. Codex `apply_patch` also matches the `Edit` and `Write`
+names used in hook matchers. The optional `input` regular expression tests the shell
+command or the JSON of another tool's arguments. Paths also match with forward slashes on Windows.
+For shell tools, specify an `input` regex for the work command. Register operations that start
+work in the area. Native file-edit tools can update a registered
+notes file while the area's work is held. When a patch also edits operational files, submit the
+notes update as its own patch. Keep shell-based notes editors outside the operation patterns.
+Link to the same notes from the external map's work entry, and use the internal map for component
+relationships and invariants. Put verified facts, run references and reusable commands in the notes.
+Component `NOTES.md` remains a valid choice when the project already uses it.
+
+Run `node .kaif/kaif-core.mjs wire-hooks --codex` for Codex or `node .kaif/kaif-core.mjs wire-hooks`
+for Claude Code and review the registrations in the client. A project with areas gets the checks on
+`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `SubagentStop` and `Stop`. A subagent's read belongs to
+its own context. In Codex, `PostCompact` also resets reads for spawned threads. Their open checks
+are visible at the parent session's handoff. Keep the tool coverage of each client in mind.
+
+- `node .kaif/hooks/work-area-knowledge.mjs list` prints the paths and the triggering operations.
+  `/resume` can show the index without loading every notes file.
+- Run `node .kaif/hooks/work-area-knowledge.mjs read qa` before the first matching call. The gate
+  prints the command with `--session` when necessary. Reading exposes the notes to the agent and
+  stamps their digest for this session. Long notes are displayed in bounded chunks. Follow each
+  printed continuation and confirm the last part to receive the read receipt. A changed note
+  or a compaction requires a fresh read.
+- After a call, record the result of the knowledge check before handing work back. Use `found qa`
+  with the new fact as it should appear in the notes. Add the fact and its evidence in the same turn,
+  then run `record qa` with that evidence reference. The gate checks the change, the new fact and
+  the cited reference. Use `repeat qa` with a reason when the work confirms what is already
+  recorded. After `found`, the next matching operation and normal handoff wait for documentation.
+- `pending` lists open checks, and `pending --current` limits the list to the current session and
+  its workers. Preserve the current list in `STATUS.md` if an urgent closure is required.
+  In Codex, an explicit stop leaves the open check in session state. Forced handoff with remaining
+  checks requires the printed area and notes paths to be in `STATUS.md`. Use `--defer-knowledge`
+  with the Codex force handoff command or `work-area-knowledge.mjs defer` in Claude Code. The next
+  session lists the carried debt with its original session ID. Close it before running another
+  operation in the same area, using the session ID shown by the gate. An unrelated area can be
+  worked on and handed back on its own.
+
+All commands accept the session ID through the client's environment or `--session <id>`. With an
+explicit ID, put `--session <id>` after the area name, or immediately after `pending` or `defer`.
 
 | Script | Event (Claude Code) | Predicate (anti-noise) | Repeats? | Action |
 |---|---|---|---|---|
@@ -23689,6 +23742,10 @@ try {
     const text = event.last_assistant_message?.trim();
     if (text) c = { root, text, closureId: sid, farewellWritten: true };
   } else c = kimi ? captureKimi(event) : capture(event);
+  if (c && sid && !kimi && existsSync(new URL('./work-area-knowledge.mjs', import.meta.url))) {
+    const { knowledgeDeferred, pendingKnowledge } = await import('./work-area-knowledge.mjs');
+    if (pendingKnowledge(c.root, sid).length && !knowledgeDeferred(c.root, sid)) c = null;
+  }
   if (c) {
     const out = join(c.root, FAREWELL_FILE);
     writeFileSync(out + '.tmp', c.text + '\n', 'utf8');
@@ -23874,6 +23931,7 @@ export function preamble(list) {
   return `${MARKER} Before the task below, enter this project the way its main agent does: read IN FULL, from the project root, `
     + `in this order: ${list.join(' · ')}. This is the ENTRY read of /resume, not a task inside a session: the context router's "read `
     + `only the slice you need" does not apply to it — read every document named here. `
+    + `If EXPERIENCE.md exists, search it by topic and read the matching passages. `
     + `Open your report with one line quoted from that canon that bears on your task — the witness that `
     + `you read it. Bounds that hold even if the task does not repeat them: do not launch subagents of your own; do not commit and do not `
     + `push; the main agent verifies your result before it relays it. Then do the task.\n---\n`;
@@ -24257,6 +24315,384 @@ try {
   }
 } catch { /* a hook never breaks the session */ }
 process.exit(0);
+``````
+
+> **FILE: `.kaif/hooks/work-area-knowledge.mjs`** — refresh-hooks module — verbatim; wired by the install/update task (`kaif-core wire-hooks`, Claude Code), "hooks": "off" opts out (.kaif/hooks/README.md)
+
+``````js
+#!/usr/bin/env node
+// [NOT-TESTED: work-area read and documentation gates, origin #214]
+import { createHash, randomBytes } from 'node:crypto';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const marker = '.kaif/kaif.json';
+const script = '.kaif/hooks/work-area-knowledge.mjs';
+const stateDir = '.kaif/work-area-knowledge';
+const areaName = /^[a-z][a-z0-9_-]*$/;
+const codexId = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
+const readChunkLength = 3000;
+const digest = value => createHash('sha256').update(value).digest('hex');
+const isRecord = value => value && typeof value === 'object' && !Array.isArray(value);
+const readConfig = root => JSON.parse(readFileSync(join(root, marker), 'utf8').replace(/^\uFEFF/, ''));
+const isInside = (root, path) => {
+  const rel = relative(root, path);
+  return rel && rel !== '..' && !rel.startsWith('..' + sep) && !isAbsolute(rel);
+};
+
+function projectRoot(cwd) {
+  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
+    if (existsSync(join(dir, marker))) return dir;
+    if (dir === dirname(dir)) return null;
+  }
+}
+
+function loadAreas(root, config, onInvalid = error => { throw error; }) {
+  const registry = config.workAreas ?? {};
+  if (!isRecord(registry)) throw new Error('workAreas must be an object');
+  const areas = new Map();
+  for (const [id, entry] of Object.entries(registry)) {
+    try {
+      if (!areaName.test(id) || !isRecord(entry) || typeof entry.notes !== 'string' || isAbsolute(entry.notes) ||
+          !isInside(root, resolve(root, entry.notes)) || !Array.isArray(entry.operations) || !entry.operations.length)
+        throw new Error('expected a project-relative notes path and at least one operation');
+      const operations = entry.operations.map(operation => {
+        if (!isRecord(operation) || typeof operation.tool !== 'string' || !operation.tool.trim() ||
+            (operation.input !== undefined && typeof operation.input !== 'string'))
+          throw new Error('expected a tool name and an optional input regex');
+        if (['Bash', 'PowerShell'].includes(operation.tool) && !operation.input?.trim())
+          throw new Error('shell operations require an input regex for the actual command');
+        return { tool: operation.tool, input: operation.input === undefined ? null : new RegExp(operation.input, 'u') };
+      });
+      areas.set(id, { notes: entry.notes, operations });
+    } catch (error) { onInvalid(new Error(`Invalid work area ${id}: ${error.message}`)); }
+  }
+  return areas;
+}
+
+function notesOf(root, area) {
+  const path = resolve(root, area.notes);
+  if (!existsSync(path)) throw new Error(`Create the work area's notes at ${area.notes}`);
+  if (!isInside(realpathSync(root), realpathSync(path))) throw new Error(`Notes path leaves the project: ${area.notes}`);
+  const content = readFileSync(path, 'utf8');
+  if (!content.trim()) throw new Error(`Fill the work area's notes at ${area.notes}`);
+  return { content, hash: digest(area.notes + '\0' + content) };
+}
+
+const parentSession = session => session.split(':', 1)[0];
+const sessionFolder = (root, session) => join(root, stateDir, digest(parentSession(session)));
+const handoffFolder = root => join(root, stateDir, 'handoffs');
+const handoffRecord = (root, session) => join(handoffFolder(root), digest(parentSession(session)) + '.json');
+
+function readSession(file) {
+  const entries = new Map();
+  let session, deferred = false;
+  if (existsSync(file)) for (const line of readFileSync(file, 'utf8').trimEnd().split('\n')) {
+    if (!line) continue;
+    const event = JSON.parse(line);
+    session = event.session;
+    if (event.kind === 'defer' || event.kind === 'resume') { deferred = event.kind === 'defer'; continue; }
+    if (event.kind === 'reset') {
+      for (const state of entries.values()) { delete state.read; delete state.progress; }
+      continue;
+    }
+    const state = entries.get(event.area) || {};
+    if (event.kind === 'reading') { delete state.read; state.progress = event; }
+    if (event.kind === 'read') { state.read = event.hash; delete state.progress; }
+    if (event.kind === 'checked') (state.checked ??= new Map()).set(event.toolId, event.notes);
+    if (event.kind === 'work') state.pending ??= { notes: event.notes };
+    if (event.kind === 'found') state.pending = {
+      notes: state.pending?.notes ?? event.notes,
+      base: state.pending?.base ?? event.hash,
+      before: state.pending?.before ?? event.before,
+      findings: [...new Set([...(state.pending?.findings || []), event.text])],
+    };
+    if (event.kind === 'done') delete state.pending;
+    entries.set(event.area, state);
+  }
+  return { entries, session, deferred };
+}
+
+function sessionState(root, session) {
+  if (!session) throw new Error('The hook session ID is required. Use the --session value shown by the gate.');
+  const folder = sessionFolder(root, session);
+  const file = join(folder, digest(session) + '.jsonl');
+  return { ...readSession(file), session, write(event) {
+    mkdirSync(folder, { recursive: true });
+    appendFileSync(file, JSON.stringify({ ...event, session }) + '\n', 'utf8');
+  } };
+}
+
+const reportedSession = event => event.agent_id ? `${event.session_id}:${event.agent_id}` : event.session_id;
+
+function pendingAreas(areas, state) {
+  return [...areas].flatMap(([id, area]) => {
+    const pending = state.entries.get(id)?.pending;
+    return pending ? [{ id, area: { ...area, notes: pending.notes || area.notes }, pending, session: state.session }] : [];
+  });
+}
+
+function pendingForSession(root, areas, session) {
+  if (!session || session.includes(':')) return pendingAreas(areas, sessionState(root, session));
+  const folder = sessionFolder(root, session);
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder).filter(name => /^[\da-f]{64}\.jsonl$/.test(name))
+    .flatMap(name => pendingAreas(areas, readSession(join(folder, name))));
+}
+
+function inheritedKnowledge(root, areas, session) {
+  const folder = handoffFolder(root);
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder).filter(file => /^[\da-f]{64}\.json$/.test(file)).flatMap(file => {
+    const owner = JSON.parse(readFileSync(join(folder, file), 'utf8').replace(/^\uFEFF/, ''));
+    if (typeof owner !== 'string' || owner === parentSession(session)) return [];
+    return pendingForSession(root, areas, owner);
+  });
+}
+
+const allPendingKnowledge = (root, areas, session) => [...pendingForSession(root, areas, session), ...inheritedKnowledge(root, areas, session)];
+const pendingLine = ({ id, area, pending, session }) =>
+  `${id} → ${area.notes} · ${pending.findings?.join(' | ') || 'knowledge check pending'} · session ${encodeURIComponent(session)}`;
+
+export function pendingKnowledge(root, session) {
+  if (!session || !existsSync(join(root, marker))) return [];
+  const config = readConfig(root);
+  if (config.hooks === 'off' || !config.workAreas || !Object.keys(config.workAreas).length) return [];
+  return pendingForSession(root, loadAreas(root, config, () => {}), session);
+}
+
+export function knowledgeDeferred(root, session) {
+  return Boolean(session && sessionState(root, session).deferred);
+}
+
+export function deferKnowledge(root, session) {
+  const pending = pendingKnowledge(root, session);
+  if (!pending.length) return;
+  const status = readFileSync(join(root, 'STATUS.md'), 'utf8');
+  if (!pending.every(entry => status.includes(pendingLine(entry))))
+    throw new Error('Record each entry from work-area-knowledge.mjs pending in STATUS.md before force closure');
+  if (pending.some(item => parentSession(item.session) === parentSession(session))) {
+    mkdirSync(handoffFolder(root), { recursive: true });
+    const file = handoffRecord(root, session);
+    const temporary = `${file}.${process.pid}.tmp`;
+    try {
+      writeFileSync(temporary, JSON.stringify(parentSession(session)));
+      renameSync(temporary, file);
+    } finally { rmSync(temporary, { force: true }); }
+  }
+  sessionState(root, session).write({ kind: 'defer' });
+}
+
+function matchingAreas(areas, event) {
+  const input = event.tool_input || {};
+  const shell = ['Bash', 'PowerShell'].includes(event.tool_name) && typeof input.command === 'string';
+  const body = shell ? input.command : JSON.stringify(input);
+  const normalPaths = shell ? body.replaceAll('\\', '/') :
+    JSON.stringify(input, (_, value) => typeof value === 'string' ? value.replaceAll('\\', '/') : value);
+  // The documented reader and close commands must remain callable from the guarded shell.
+  if (shell && /^\s*node\s+(?:"[^"\r\n]+\/work-area-knowledge\.mjs"|\.kaif\/hooks\/work-area-knowledge\.mjs)\s+(?:list|pending|defer|read|found|record|repeat)(?:\s+(?:"[^"\r\n]*"|'[^'\r\n]*'|[^"'\s;&|]+))*\s*$/u.test(body)) return [];
+  if (shell && /^\s*node\s+(?:"[^"\r\n]+\/codex-context\.mjs"|(?:\.kaif|framework)\/hooks\/codex-context\.mjs)\s+(?:--begin-handoff|--handoff(?:\s+--defer-knowledge)?|--measure(?:-force)?|--loop-off)\s*$/u.test(body)) return [];
+  const toolNames = event.tool_name === 'apply_patch' ? ['apply_patch', 'Edit', 'Write'] : [event.tool_name];
+  return [...areas].filter(([, area]) => area.operations.some(op => toolNames.includes(op.tool) &&
+    (!op.input || op.input.test(body) || (normalPaths !== body && op.input.test(normalPaths)))));
+}
+
+export function registeredOperation(root, event) {
+  if (!event.session_id || !event.tool_use_id || !existsSync(join(root, marker))) return false;
+  const config = readConfig(root);
+  if (config.hooks === 'off') return false;
+  const areas = loadAreas(root, config, () => {});
+  const state = sessionState(root, reportedSession(event));
+  return matchingAreas(areas, event).some(([id, area]) => state.entries.get(id)?.checked?.get(event.tool_use_id) === area.notes);
+}
+
+function documentationEdit(root, areas, event, session) {
+  const tool = event.tool_name;
+  const input = event.tool_input || {};
+  let edited;
+  if (tool === 'apply_patch' && typeof input.command === 'string') {
+    if (/^\*\*\* (?:Delete File|Move to):/m.test(input.command)) return false;
+    edited = [...input.command.matchAll(/^\*\*\* (?:Add|Update) File: (.+)$/gm)].map(match => match[1].trim());
+  } else if (['Edit', 'Write', 'MultiEdit'].includes(tool) && typeof input.file_path === 'string') edited = [input.file_path];
+  else return false;
+  const documents = [...areas.values()].map(area => resolve(root, area.notes));
+  for (const { area } of allPendingKnowledge(root, areas, session)) documents.push(resolve(root, area.notes));
+  documents.push(resolve(root, 'STATUS.md'), resolve(root, 'FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md'));
+  return edited.length > 0 && edited.every(path => documents.some(doc => relative(doc, resolve(event.cwd || root, path)) === ''));
+}
+
+function runCommand(root, areas, args) {
+  const [action, id, flag, value, ...words] = args;
+  if (action === 'list') {
+    for (const [name, area] of areas) {
+      const when = area.operations.map(op => op.input ? `${op.tool} ${op.input}` : op.tool).join(', ');
+      console.log(`${name} → ${area.notes} · read before ${when}`);
+    }
+    return;
+  }
+  if (action === 'pending') {
+    if (!areas.size) return;
+    const session = id === '--session' ? decodeURIComponent(flag || '') : process.env.CODEX_THREAD_ID || process.env.CLAUDE_CODE_SESSION_ID;
+    const pending = args.includes('--current') ? pendingForSession(root, areas, session) : allPendingKnowledge(root, areas, session);
+    for (const entry of pending) console.log(pendingLine(entry));
+    if (pending.length) process.exitCode = 1;
+    return;
+  }
+  if (action === 'defer') {
+    const session = id === '--session' ? decodeURIComponent(flag || '') : process.env.CODEX_THREAD_ID || process.env.CLAUDE_CODE_SESSION_ID;
+    if (areas.size && !session) throw new Error('Use the --session value shown by the work-area gate');
+    deferKnowledge(root, session);
+    return;
+  }
+  const area = areas.get(id);
+  if (!area || !['read', 'found', 'record', 'repeat'].includes(action))
+    throw new Error('Usage: work-area-knowledge.mjs list | <read|found|record|repeat> <area> [--session <id>] [description or evidence]');
+  const session = flag === '--session' ? decodeURIComponent(value || '') : process.env.CODEX_THREAD_ID || process.env.CLAUDE_CODE_SESSION_ID;
+  const text = (flag === '--session' ? words : args.slice(2)).join(' ').trim();
+  const state = sessionState(root, session);
+  const active = state.entries.get(id);
+  const pendingNotes = active?.pending?.notes;
+  const target = action === 'record' || action === 'repeat' ? { ...area, notes: pendingNotes || area.notes } : area;
+  const notes = notesOf(root, target);
+  if (action === 'read') {
+    const characters = [...notes.content];
+    const progress = active?.progress;
+    if (text && (progress?.token !== text || progress.hash !== notes.hash))
+      throw new Error(`Start reading ${area.notes} again without a continuation token`);
+    const offset = text ? progress.offset : 0;
+    if (text && offset === characters.length) {
+      state.write({ kind: 'read', area: id, hash: notes.hash });
+      console.log(`Recorded the complete read of ${area.notes}.`);
+      return;
+    }
+    const chunk = characters.slice(offset, offset + readChunkLength).join('');
+    process.stdout.write(chunk + (chunk.endsWith('\n') ? '' : '\n'));
+    if (characters.length > readChunkLength) {
+      const next = Math.min(offset + readChunkLength, characters.length);
+      const token = randomBytes(9).toString('hex');
+      state.write({ kind: 'reading', area: id, hash: notes.hash, offset: next, token });
+      console.log(`${next === characters.length ? 'Confirm' : 'Continue'} reading: node "${join(root, script).split(sep).join('/')}" read ${id} --session "${encodeURIComponent(session)}" ${token}`);
+    } else state.write({ kind: 'read', area: id, hash: notes.hash });
+    return;
+  }
+  if (!text) throw new Error(`${action} requires a description, evidence reference or reason`);
+  if (action === 'found') {
+    if (pendingNotes && pendingNotes !== area.notes) throw new Error(`Close the work-area check for ${pendingNotes} first`);
+    if (active?.read !== notes.hash) throw new Error(`Read ${area.notes} in the current session first`);
+    if (notes.content.includes(text)) throw new Error(`That wording is already in ${area.notes}. Describe the new fact or record a reasoned repeat.`);
+    state.write({ kind: 'found', area: id, notes: area.notes, hash: notes.hash, text, ...(active.pending?.before === undefined ? { before: notes.content } : {}) });
+    console.log(`Record this finding in ${area.notes} with its evidence, then run record for ${id}.`);
+    return;
+  }
+  if (!active?.pending) throw new Error(`${id} has no outstanding knowledge check in this session`);
+  const findings = active.pending.findings || [];
+  if (action === 'repeat' && findings.length) throw new Error(`Document the declared findings in ${target.notes} before completion`);
+  if (action === 'record' && (!findings.length || notes.hash === active.pending.base ||
+      !findings.every(fact => notes.content.includes(fact)) ||
+      notes.content.split(text).length <= (active.pending.before || '').split(text).length))
+    throw new Error(`Declare new facts with found, then add them and their evidence reference to ${target.notes}`);
+  state.write({ kind: 'done', area: id, action, hash: notes.hash, text });
+  if (existsSync(handoffRecord(root, session)) && !pendingForSession(root, areas, parentSession(session)).length)
+    rmSync(handoffRecord(root, session), { force: true });
+  console.log(`Knowledge check closed for ${id}.`);
+}
+
+function hookOutput(root, areas, event) {
+  if (!areas.size || !event.session_id) return null;
+  const session = reportedSession(event);
+  const state = sessionState(root, session);
+  const phase = event.hook_event_name;
+  if (phase === 'UserPromptSubmit') {
+    if (state.deferred && !/^\s*<(?:task-notification|system-reminder|agent-message)\b/i.test(String(event.prompt || '')))
+      state.write({ kind: 'resume' });
+    return null;
+  }
+  if (phase === 'SessionStart' || phase === 'PostCompact') {
+    if (phase === 'PostCompact' || ['compact', 'clear'].includes(event.source)) state.write({ kind: 'reset' });
+    return null;
+  }
+  const command = (action, area, owner = session) => `node "${join(root, script).split(sep).join('/')}" ${action} ${area} --session "${encodeURIComponent(owner)}"`;
+  const closeHint = (id, area, pending, owner = session) => {
+    const record = `Update ${area.notes} and run ${command('record', id, owner)} "<evidence reference>".`;
+    if (pending.findings?.length) return `${id}: ${pending.findings.join(' | ')} — ${record}`;
+    return `${id}: For a new fact run ${command('found', id, owner)} "<fact>", then update ${area.notes} and record the evidence. For a repeat run ${command('repeat', id, owner)} "<reason>".`;
+  };
+  if (phase === 'Stop' || phase === 'SubagentStop') {
+    if (codexId.test(session)) {
+      const runtime = join(root, '.kaif', 'codex-runtime', session);
+      const paused = join(runtime, 'paused');
+      if (existsSync(paused) && readFileSync(paused, 'utf8').trim() === 'owner-stop') return null;
+    }
+    if (state.deferred) return null;
+    const outstanding = phase === 'SubagentStop' ? pendingAreas(areas, state) : pendingForSession(root, areas, session);
+    const debt = outstanding.map(({ id, area, pending, session: owner }) => closeHint(id, area, pending, owner));
+    return debt.length ? { decision: 'block', reason: `Close the work-area knowledge check before handing back work. ${debt.join('\n')}` } : null;
+  }
+  if (phase !== 'PreToolUse' && phase !== 'PostToolUse') return null;
+  const matching = matchingAreas(areas, event);
+  const registerCheck = () => {
+    if (phase === 'PreToolUse' && event.tool_use_id) for (const [id, area] of matching)
+      state.write({ kind: 'checked', area: id, toolId: event.tool_use_id, notes: area.notes });
+  };
+  if (documentationEdit(root, areas, event, session)) { registerCheck(); return null; }
+  const commandInput = event.tool_input?.command;
+  const runtime = join(root, '.kaif', 'codex-runtime', session);
+  const handingOver = state.deferred || (codexId.test(session) && existsSync(join(runtime, 'handover-start.json')) && !existsSync(join(runtime, 'handoff')));
+  if (handingOver &&
+      ['Bash', 'PowerShell'].includes(event.tool_name) && typeof commandInput === 'string' &&
+      /^\s*(?:git\s+(?:status|diff|log|add|commit|push)(?:\s+[^\r\n;&|]*)?|node\s+tools\/commit\.mjs\s+[^\r\n;&|]+)\s*$/u.test(commandInput)) return null;
+  if (phase === 'PreToolUse' && matching.length && state.deferred) state.write({ kind: 'resume' });
+  const inherited = phase === 'PreToolUse' && matching.length ? inheritedKnowledge(root, areas, session) : [];
+  for (const [id, area] of matching) {
+    const active = state.entries.get(id);
+    if (phase === 'PostToolUse') {
+      if (!active?.pending) state.write({ kind: 'work', area: id, notes: active?.checked?.get(event.tool_use_id) || area.notes });
+      continue;
+    }
+    let reason;
+    const carried = inherited.find(item => item.id === id);
+    if (carried) reason = closeHint(id, area, carried.pending, carried.session);
+    else if (active?.pending && (active.pending.findings?.length || active.pending.notes !== area.notes))
+      reason = closeHint(id, { ...area, notes: active.pending.notes || area.notes }, active.pending);
+    else {
+      let notes;
+      try { notes = notesOf(root, area); } catch (error) { reason = `${error.message}. Then run ${command('read', id)}.`; }
+      if (notes && active?.read !== notes.hash) reason = `Read the current notes for ${id} before using ${event.tool_name}: ${command('read', id)}`;
+    }
+    if (reason) return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } };
+  }
+  registerCheck();
+  return null;
+}
+
+function main(args, launcherRoot) {
+  try {
+    const event = args.length ? null : JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
+    const installedRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+    const root = launcherRoot || (process.env.CLAUDE_PROJECT_DIR && projectRoot(process.env.CLAUDE_PROJECT_DIR)) ||
+      (existsSync(join(installedRoot, marker)) && installedRoot) || projectRoot(process.cwd()) || (event?.cwd && projectRoot(event.cwd));
+    if (!root && args.length) throw new Error('No KAIF project marker found in the working directory');
+    if (root) {
+      const config = readConfig(root);
+      if (args.length) runCommand(root, args[0] === 'list' ? loadAreas(root, config) : loadAreas(root, config, () => {}), args);
+      else if (config.hooks !== 'off') {
+        const errors = [];
+        const areas = loadAreas(root, config, error => errors.push(error.message));
+        const reply = hookOutput(root, areas, event);
+        if (reply || errors.length) console.log(JSON.stringify({ ...reply, ...(errors.length ? { systemMessage: errors.join('\n') } : {}) }));
+      }
+    }
+  } catch (error) {
+    if (args.length) {
+      console.error(error.message);
+      process.exitCode = 1;
+    } else console.log(JSON.stringify({ systemMessage: `KAIF work-area knowledge: ${error.message}` }));
+  }
+}
+
+export const runHook = root => main([], root);
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) main(process.argv.slice(2));
 ``````
 
 > **FILE: `.kaif/_owner-voice-template.md`** — the owner-voice portrait skeleton — optional; /owner-voice copies it to AUTHOR_STYLOMETRY.md and fills the copy
