@@ -96,6 +96,15 @@
 
 ## Записи
 
+### EXP-0223 · 2026-12-05 · ❌ · #codex #context-window #session
+класс: claim-before-evidence
+
+**Ситуация:** в Codex команда `context-window.mjs --alive` отчиталась за Kimi-сессию восьмидневной давности. Реальный журнал Codex дал 89 709 из 258 400, совпав с индикатором VS Code после округления.
+**Repro:** из Codex в истоке вызвать `node framework/hooks/context-window.mjs --alive` и сопоставить указанный клиент и ID с текущим CODEX_THREAD_ID.
+**Trigger:** несколько клиентов ведут параллельные чаты в одной папке → связывай ответ с идентификатором текущего клиента и чата.
+**Not for:** отдельного отчёта, явно запрошенного о прошлой сессии по её ID.
+**Механизировано:** `tools/sandbox/probes/codex-window.mjs` проверяет ID чата, отказ на чужом журнале и отсутствие ложной живости до события своего хука. Исходный дефект — в `testcases/reports/2026-12-05_codex_readiness.md`, повторные проверки — в `testcases/reports/2026-12-05_codex_hooks.md`.
+
 ### EXP-0222 · 2026-11-22 · ❌→❌ · #kimi #context-window #closure
 класс: context-lost-between-sessions
 **Ситуация:** Kimi получил приказ форс-закрытия на 92 %, агент вызвал навык, но продолжил обычную работу после нового входа и дошёл до compaction.

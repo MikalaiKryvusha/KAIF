@@ -79,7 +79,7 @@ Target `chat.store.ts` уже направляет running Enter в hardened `st
 6. Живая приёмка выполняется в Second Side Bar: оба toggles, гонка steer, queue fallback, квоты, computed RGB, hover/popup и WebP-снимки.
 7. Репозиторий не переименовывается и релиз не публикуется без отдельного авторизованного действия; README после релиза сохраняет EN → RU → CH и upstream credits.
 
-## 5. Открытые технические ограничения (не вопросы владельцу)
+## 5. Технические ограничения Kimi и границы проверки
 
 - In-flight Auto Compact cancellation проверяется тестом; запрещено обещать его до наблюдения.
 - Reference custom providers, multi-account и auth facade user-info не входят без отдельного слова; Accounts служит только образцом sound modal.

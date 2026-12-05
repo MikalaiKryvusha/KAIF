@@ -253,5 +253,10 @@
     "questions": 1,
     "parsedOptions": 2,
     "candidateLines": 2
+  },
+  "interviews/interview_052_codex_release_kimi_gate.md": {
+    "questions": 1,
+    "parsedOptions": 2,
+    "candidateLines": 2
   }
 }

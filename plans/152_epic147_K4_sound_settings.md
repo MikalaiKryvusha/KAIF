@@ -26,7 +26,7 @@
 - [ ] **K4.5 Menu entry.** Добавить Sound settings в шестерёнку и корректный focus/close path.
 - [ ] **K4.6 Runtime dispatch.** Существующий attention contour читает настройки, выбирает звук/громкость и не дублирует replay/stale events.
 - [ ] **K4.7 Fail-open.** rejected audio/play promise и unavailable asset не прерывают chat; ошибка видна в diagnostics без спама.
-- [ ] **K4.8 Tests/report/judge.** Schema/bridge/modal/dispatch/replay/volume tests, затем живой звук по слову владельца; обновить K5 план.
+- [ ] **K4.8 Tests/report/judge.** Schema/bridge/modal/dispatch/replay/volume tests. Согласовать с владельцем время живой пробы звука и обновить план K5.
 
 ## Верификация
 
@@ -34,4 +34,4 @@
 
 ## Риски
 
-Невозможность автоматически судить тембр; слишком широкий event list; autoplay restrictions. Лечение — preview и приёмка владельцем, только observed events, явный user gesture для preview.
+Тембр оценивает владелец при прослушивании preview. Чтобы в список не попали недостижимые события, для каждого требуется наблюдаемый вызов. Preview запускается нажатием пользователя с учётом ограничений autoplay.

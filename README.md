@@ -190,7 +190,7 @@ below.
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/layers-en-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/layers-en-light.svg">
-    <img src="assets/layers-en-light.svg" width="880" alt="What a deployed KAIF consists of, in four layers: Commands (37 repeatable rituals you invoke by name) — you work here; State and knowledge, and Rules of work (plain markdown, versioned with the project) — the agent maintains these; Machinery (.kaif/, checksum verification, update by file provenance, 6 agent systems, 10 languages) — installed and updated mechanically.">
+    <img src="assets/layers-en-light.svg" width="880" alt="What a deployed KAIF consists of, in four layers: Commands (38 repeatable rituals you invoke by name) — you work here; State and knowledge, and Rules of work (plain markdown, versioned with the project) — the agent maintains these; Machinery (.kaif/, checksum verification, update by file provenance, 6 agent systems, 10 languages) — installed and updated mechanically.">
   </picture>
 </p>
 
@@ -271,7 +271,7 @@ Table 2 — Knowledge directories
    are appended at deploy time; the skill bodies stay English.
 2. Skills are generated for six agent systems at once — Claude Code, Codex, Kimi Code, Grok Build, Cline,
    Zoo Code — plus the universal `AGENTS.md`; the canonical copies live in `.kaif/skills-canonical/`.
-3. Thirty-seven skills are deployed.
+3. Thirty-eight skills are deployed.
 
 Table 3 — The skills
 
@@ -303,6 +303,7 @@ Table 3 — The skills
 | `/revision` | Re-derive `MASTER_PLAN.md` from `GOAL.md` and the current state. |
 | `/derive-styleguide` | Derive the owner's style guide from THEIR OWN sample — approved once, then machine-lintable rules guard it. |
 | `/code-revision` | A periodic reading revision of the codebase by the strongest model: parallel reviewers armed with the project's own paid-for failure classes; every finding needs a verbatim quote and survives an adversarial skeptic — or dies. The run leaves audit reports in `reports/KAIF_AUDIT/`, grouped by finding family, each finding a contract a weaker model can execute. |
+| `/strict-code-review` | Enables strict review for the current chat at the owner’s request. A fresh reviewer checks each finished code change and checks again after fixes until a round finds no confirmed defects. |
 | **`/fable-method`** | The execution loop: classify → define done → evidence → act → verify → report. *(vendored from [fable-method](https://github.com/Sahir619/fable-method), MIT)* |
 | **`/fable-loop`** | Orchestrated run: parallel evidence, surgical execution, adversarial verifiers. |
 | **`/fable-judge`** | Adversarial verification of any "done" claim: VERIFIED / CAVEATS / REFUTED. |
@@ -450,7 +451,9 @@ The canonical skill set lives in `.kaif/skills-canonical/`. Each selected system
 Claude Code (`.claude/skills/`) · Codex (`.agents/skills/`) · Kimi Code (`.kimi-code/skills/`, `/skill:<name>`) ·
 Grok Build (`.grok/skills/`) · Cline (`.cline/skills/`) · Zoo Code (`.roo/commands/`) — plus the universal
 `AGENTS.md`; Cursor/Copilot/Windsurf ride the fallback.
-Kimi copies carry valid folded YAML descriptions, complete localized trigger text and portable
+On the RC1 pilot, Codex reads project skills from `.agents/skills/` and invokes them with `$<name>`. Install and update tasks merge 16 registrations into `.codex/hooks.json`. Review the registrations in Codex Settings → Hooks before checking delivery in a fresh chat.
+
+The paused Kimi adapter’s copies carry valid folded YAML descriptions, complete localized trigger text and portable
 `${KIMI_SKILL_DIR}` resources. Their optional hooks are connected by `wire-hooks --kimi` through one
 user-level dispatcher, with a backup and `kimi doctor config` validation; a new or reloaded session
 then runs each project's own hook scripts from any subfolder.
@@ -503,7 +506,7 @@ Table 5 — Versions
 | v2.7 | Audited KAIF | 2026-09-18 | The agent's records become checkable: the owner's word is a quote and the agent's word is signed, a question to the owner is asked after a search through his prior answers, "test" means a functional run and every executed run leaves a report, the owner's text is written by his voice portrait, the owner's page keeps his answer, a falsehood is corrected where it stands, a lesson repeated twice goes red, and the size budget of the documents the agent re-reads at the start of a session counts the lines the project wrote. |
 | v2.8 | Noble KAIF | 2026-09-26 | KAIF becomes lighter and hears the owner: the agent answers the owner's word while it works and keeps working, the owner's answered decisions come before the plan, the owner's question page saves answers one at a time, the update loses nothing silently, the scanners see the project as git sees it, the canon keeps every rule and hands the stories behind its rules to the reference `KAIF_REFERENCE.md`, and a tester's bug report gets a required shape, with "not reproduced" written only after a hunt of at least three variants. |
 | v2.9 | Distilled KAIF | 2026-10-16 | A new version's delivery is wired and accepted at once: the install and update tasks wire the reminders themselves, the rule changes of a release are accepted without an interview; the agent answers a message the owner writes while it works in the chat at once and goes on with the work it started. The update names the places of the project that refer to removed skills and hooks, brings the pointers of the other agent systems up to date and, in an update across several versions, marks the project's own edits. The owner's question page behaves as he expects; a question to the owner is short; to a question under the word `resume` the agent answers and starts no work beyond it; the attribution linter keeps the owner's private files out of a shared commit; for git one command does one action. |
-| v2.10 | Confronted KAIF | 2026-11-22 | Kimi Code becomes a native target: `AGENTS.md`, all 37 adapted skills with references and valid localized YAML, one user-level hook dispatcher, a detached voice call before a permission wait, and live context stages at 75/80/85 % before compaction. The machine writes time, subagents enter through the canon, discoveries and test debt leave durable state, and a closing or quota-dead chat leaves a farewell. Owner pages keep one question path open at a time, preserve separate answers and locks for same-name documents, render images and use the configured soft voice. Unfinished earlier scope moves to 2.11. |
+| v2.10-rc1 | Confronted KAIF | Pilot | Codex for VS Code on Windows is the primary target. Install and update tasks register 16 project hooks. The pilot checks skill discovery, hook delivery and handover in a fresh Codex chat. Kimi Code integration is paused (WIP). |
 
 ### 8.2. Repository layout
 
@@ -517,7 +520,7 @@ KAIF.jpg                              the logo
 framework/                            the canonical universal templates (the payload)
   _intro.md                           the narrative of the full core
   installer/                          KAIF-CORE.mjs (the machinery) · KAIF-LOADER.mjs · the thin core's narrative
-  skills/                             37 skill templates (one directory per skill)
+  skills/                             38 skill templates (one directory per skill)
   spheres/                            sphere libraries: programming · science · design · business · _template · _index
   adapters/                           11 agent-system adapters (six skill-target systems + fallback and archived ones)
   templates/_owner-voice-template.md  the owner-voice portrait skeleton (ships to .kaif/)
@@ -561,8 +564,8 @@ artifacts are never hand-edited.
    verified by field reports, not by the polygon.
 4. Discipline is enforced by documents and rituals; without the optional tool modules and hooks
    there is no runtime enforcement — an agent that skips `/resume` works without the canon.
-5. The delivery holds 14 documents + 7 READMEs + 37 skills + 1 unpacker = 59 embedded files;
-   195 bundle blocks; 846 modules.
+5. The delivery holds 14 documents + 7 READMEs + 38 skills + 1 unpacker = 60 embedded files;
+   198 bundle blocks; 849 modules.
 
 ## License
 
@@ -756,7 +759,7 @@ origin, ни упоминаний автора (привязанные к origin
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/layers-ru-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/layers-ru-light.svg">
-    <img src="assets/layers-ru-light.svg" width="880" alt="Из чего состоит развёрнутый KAIF, четыре слоя: Команды (37 повторяемых ритуалов — вызов по имени) — этим слоем пользуетесь вы; Состояние и знание и Правила работы (обычный markdown, версионируется вместе с проектом) — их ведёт агент; Механика (.kaif/, сверка контрольных сумм, обновление по происхождению файла, 6 систем, 10 языков) — ставится и обновляется механически.">
+    <img src="assets/layers-ru-light.svg" width="880" alt="Из чего состоит развёрнутый KAIF, четыре слоя: Команды (38 повторяемых ритуалов — вызов по имени) — этим слоем пользуетесь вы; Состояние и знание и Правила работы (обычный markdown, версионируется вместе с проектом) — их ведёт агент; Механика (.kaif/, сверка контрольных сумм, обновление по происхождению файла, 6 систем, 10 языков) — ставится и обновляется механически.">
   </picture>
 </p>
 
@@ -838,7 +841,7 @@ origin, ни упоминаний автора (привязанные к origin
    тела навыков остаются английскими.
 2. Навыки генерируются сразу для шести агентских систем — Claude Code, Codex, Kimi Code, Grok Build, Cline,
    Zoo Code — плюс универсальный `AGENTS.md`; канонические копии живут в `.kaif/skills-canonical/`.
-3. Разворачиваются тридцать семь навыков.
+3. Разворачиваются тридцать восемь навыков.
 
 Таблица 3 — Навыки
 
@@ -870,6 +873,7 @@ origin, ни упоминаний автора (привязанные к origin
 | `/revision` | Перевывести `MASTER_PLAN.md` из `GOAL.md` и текущего состояния. |
 | `/derive-styleguide` | Вывести стайлгайд владельца из ЕГО ЖЕ образца — утверждён однажды, дальше его стерегут машинные правила. |
 | `/code-revision` | Периодическая читающая ревизия кодовой базы сильнейшей моделью: параллельные ревьюеры, вооружённые оплаченными классами провалов самого проекта; каждой находке — дословная цитата, и каждая переживает адверсарного скептика — или умирает. Прогон оставляет аудит-отчёты в `reports/KAIF_AUDIT/`, сгруппированные по семействам находок, где каждая находка — контракт, исполнимый более слабой моделью. |
+| `/strict-code-review` | По просьбе владельца включает строгое ревью до конца текущего чата. Каждый законченный кусок кода проверяет независимый рецензент. После исправлений новый рецензент проверяет изменения до раунда без подтверждённых дефектов. |
 | **`/fable-method`** | Цикл исполнения: классифицируй → «готово» → свидетельства → действуй → проверь → доложи. *(вендорено из [fable-method](https://github.com/Sahir619/fable-method), MIT)* |
 | **`/fable-loop`** | Оркестрованный прогон: параллельные свидетельства, хирургическое исполнение, адверсарные верификаторы. |
 | **`/fable-judge`** | Адверсарная проверка любого «готово»: VERIFIED / CAVEATS / REFUTED. |
@@ -1019,7 +1023,9 @@ origin и удаление делают свои навыки — попроси
 Claude Code (`.claude/skills/`) · Codex (`.agents/skills/`) · Kimi Code (`.kimi-code/skills/`, `/skill:<name>`) ·
 Grok Build (`.grok/skills/`) · Cline (`.cline/skills/`) · Zoo Code (`.roo/commands/`) — плюс универсальный
 `AGENTS.md`; Cursor, Copilot и Windsurf работают через него.
-Копии Kimi несут корректные многострочные YAML-описания, полный текст локализованных триггеров и
+На пилоте RC1 Codex читает навыки из `.agents/skills/` и вызывает их через `$<имя>`. Задания установки и обновления добавляют 16 регистраций в `.codex/hooks.json`. Перед проверкой доставки событий в новом чате просмотрите регистрации в настройках хуков Codex.
+
+Копии навыков приостановленного адаптера Kimi несут корректные многострочные YAML-описания, полный текст локализованных триггеров и
 переносимые ресурсы `${KIMI_SKILL_DIR}`. Опциональные хуки подключаются командой `wire-hooks --kimi`
 через один пользовательский диспетчер, с резервной копией и проверкой `kimi doctor config`; новая или
 перезагруженная сессия запускает собственные скрипты каждого проекта из любой подпапки.
@@ -1071,7 +1077,7 @@ zh-Hans, es, hi, ar, pt, fr, de, ja — и дописывает каждому �
 | v2.7 | Audited KAIF | 18.09.2026 | Записи агента становятся проверяемыми: слово владельца цитируется, слово агента подписывается; вопрос владельцу задаётся после поиска по его прежним ответам; «тест» — это функциональный прогон, и каждый прогон оставляет отчёт; текст владельца пишется по портрету его голоса; страница владельца сохраняет его ответ; ложь исправляется там, где оставлена; урок, повторившийся дважды, краснеет; бюджет документов, которые агент перечитывает в начале сессии, считается по строкам, которые написал сам проект. |
 | v2.8 | Noble KAIF | 26.09.2026 | KAIF становится легче и слышит владельца: агент отвечает на слово владельца, пока работает, и работает дальше; отвеченные решения владельца идут раньше плана; страница вопросов владельца записывает ответы по одному; обновление ничего не теряет молча; сканеры видят проект так, как его видит git; канон держит каждое правило, истории правил переехали в пояснительную записку `KAIF_REFERENCE.md`; баг-репорт тестировщика получил обязательную форму, и «не воспроизвелось» пишется только после охоты за шагами. |
 | v2.9 | Distilled KAIF | 16.10.2026 | Поставка новой версии подключается и принимается сразу: задания установки и обновления сами подключают напоминания, правила новой версии принимаются без интервью; на сообщение владельца, написанное посреди работы, агент сразу отвечает в чате и продолжает начатую работу. Обновление называет места проекта, которые ссылаются на удалённые навыки и хуки, обновляет указатели других агентских систем и при обновлении через несколько версий помечает собственные правки проекта. Страница вопросов ведёт себя так, как ждёт владелец; вопрос владельцу короткий; на вопрос под словом `resume` агент отвечает и работу сверх ответа не начинает; линтер авторства не уносит личные файлы владельца в общий коммит; для git одна команда делает одно действие. |
-| v2.10 | Confronted KAIF | 22.11.2026 | Kimi Code становится родной целевой системой: `AGENTS.md`, все 37 адаптированных навыков с reference-файлами и корректным локализованным YAML, один пользовательский диспетчер хуков, фоновый голосовой зов перед ожиданием разрешения и живые ступени 75/80/85 % до сжатия контекста. Время пишут часы машины, субагенты входят через канон, находки и тестовый долг остаются в состоянии проекта, а закрытый или умерший по квоте чат оставляет прощание. Страницы владельца держат один путь вопросов, разделяют ответы и замки одноимённых документов, показывают картинки и используют настроенный мягкий голос. Незавершённый прежний скоуп переходит в 2.11. |
+| v2.10-rc1 | Confronted KAIF | Пилот | Основная система — Codex для VS Code на Windows. Задания установки и обновления подключают 16 проектных обработчиков. На пилоте проверяются обнаружение навыков, доставка событий и передача работы в свежий чат Codex. Работы над адаптером Kimi Code приостановлены (WIP). |
 
 ### 8.2. Структура репозитория
 
@@ -1085,7 +1091,7 @@ KAIF.jpg                              логотип
 framework/                            канонические универсальные шаблоны (полезная нагрузка)
   _intro.md                           нарратив полного ядра
   installer/                          KAIF-CORE.mjs (машинерия) · KAIF-LOADER.mjs · нарратив тонкого ядра
-  skills/                             37 шаблонов навыков (по директории на навык)
+  skills/                             38 шаблонов навыков (по директории на навык)
   spheres/                            библиотеки сфер: programming · science · design · business · _template · _index
   adapters/                           11 адаптеров агентских систем (шесть целевых для навыков + фолбэки и архивные)
   templates/_owner-voice-template.md  скелет портрета голоса владельца (едет в .kaif/)
@@ -1129,8 +1135,8 @@ interviews/ homeworks/ reports/       (в каждой свой README)
    проверяется полевыми отчётами, не полигоном.
 4. Дисциплина держится на документах и ритуалах; без опциональных tool-модулей и хуков
    runtime-принуждения нет — агент, пропустивший `/resume`, работает без канона.
-5. В поставке 14 документов + 7 README + 37 навыков + 1 распаковщик = 59 встроенных файлов;
-   195 блоков бандла; 846 модулей.
+5. В поставке 14 документов + 7 README + 38 навыков + 1 распаковщик = 60 встроенных файлов;
+   198 блоков бандла; 849 модулей.
 
 ## Лицензия
 

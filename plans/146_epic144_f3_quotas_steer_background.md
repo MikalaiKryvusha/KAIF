@@ -19,7 +19,7 @@
 6. **Theme.** Body/root use `var(--vscode-sideBar-background, var(--vscode-editor-background))`; card/popover/input colors remain distinct. Computed empty background equals the sidebar (ΔRGB=0) in the dark Extension Host and the screenshot is offered for owner acceptance.
 7. **Verification and provenance.** New tests fail on the named pre-change behavior, then pass; VS Code typecheck, affected Vitest files, VSIX package/verify and isolated Extension Host smoke pass. Reference provenance is pinned to `gxgleo67/kimi-code-vscode-fork@4298cb7f0cbe25afc147bd7b2aaca8ae39b71390` (Apache-2.0); upstream `AGENTS.md` rules and `pnpm lint` outcomes are reported honestly.
 8. **Changesets.** Owner-confirmed English entries exist for the F2 engine change and the F3 user-facing extension changes; no commit contains unconfirmed changeset text.
-9. **Attention notifications (owner decision №174).** New approval, question and error events produce a short Web Audio signal and speechSynthesis message; identical messages are throttled for 5 seconds and session replay emits none. Notification failure never breaks chat.
+9. **Attention notifications (owner decision №174).** New approval, question and error events produce a short Web Audio signal and speechSynthesis message; identical messages are throttled for 5 seconds and session replay emits none. If audio playback or speech synthesis fails, the user can still read the event and continue the chat.
 
 ## Operational steps
 

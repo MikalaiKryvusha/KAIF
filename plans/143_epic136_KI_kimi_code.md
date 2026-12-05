@@ -3,7 +3,8 @@
 > **Создан:** 2026-11-21 (Kimi Code; owner's «гоу» after the sixth scope revision) · **rev. 2** 2026-11-21 16:55 +03:00 (session 104, Claude Opus 5.5; owner's
 > word 2026-11-21 16:35 +03:00: «иди в интернет в разведку … и потом план. как KAIF под KIMI адаптировать»). Written in English by rule №163.
 > **Родитель:** `plans/136` criteria 37–40 · `researches/50` (harness + K3.1 Pro recon — every step below cites it) · `researches/48` · №162.
-> **Статус:** 🟢 rev. 2 2026-11-21 16:55 +03:00 — recon done; KA0 ✅ (`21584dc`); D1–D4 answered 2026-11-21 17:07 +03:00 (№164); KA1 · KA3 ·
+> **Статус:** WIP, работа приостановлена 2026-12-05 без срока. Решение №179. Следующее исполнение KAIF — Codex, `plans/155`.
+> **Последний результат Kimi:** 🟢 rev. 2 2026-11-21 16:55 +03:00 — recon done; KA0 ✅ (`21584dc`); D1–D4 answered 2026-11-21 17:07 +03:00 (№164); KA1 · KA3 ·
 > D2 · D3 · D4 done 2026-11-21 17:19 +03:00 (guard 5zb red on `9263794` exactly 5; window mutants K1–K3 red on their cases; the owner's
 > `~/.kimi-code/config.toml` and new `tui.toml` written with a backup, `kimi doctor` OK; the D2 line in a Kimi install's `AGENTS.md` and in
 > the origin's new `AGENTS.md`); KA6 2026-11-21 17:28 +03:00 — a farewell on `StopFailure`, read right on the two real quota-dead sessions of the day
