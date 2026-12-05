@@ -24,7 +24,7 @@
   <a href="#1-general">General</a> · <a href="#2-installation">Installation</a> · <a href="#3-the-deployed-framework">Deployed framework</a> · <a href="#4-the-skills">Skills</a> · <a href="#5-working-on-a-project">Working</a> · <a href="#6-updating-forking-removing">Updating</a> · <a href="#8-reference">Reference</a>
 </p>
 
-**Krinik AI Framework (KAIF)** gives an AI agent a place to record how your project works, what it has verified, and where the next chat should start. The agent keeps that record in your repository alongside the code.
+**KAIF — Krinik AI Framework — a context-resilient, fundamental strategic-operational methodological framework for AI agents: resilience to context loss and discipline of autonomy.**
 
 KAIF 2.10 focuses on **Codex in VS Code on Windows**. Open a chat with `$resume` to read the project rules and pick up the previous handover. Work on a particular part of the project starts with the notes for that area.
 
@@ -457,7 +457,7 @@ Use it, copy it, modify it, ship it — including on the framework's own project
   <a href="#1-общие-сведения">Общие сведения</a> · <a href="#2-установка">Установка</a> · <a href="#3-устройство-развёрнутого-фреймворка">Устройство</a> · <a href="#4-навыки">Навыки</a> · <a href="#5-работа-над-проектом">Работа</a> · <a href="#6-обновление-форк-удаление">Обновление</a> · <a href="#8-справочные-сведения">Справка</a>
 </p>
 
-**Krinik AI Framework (KAIF)** помогает ИИ-агенту вести проект от одного чата к другому. Агент записывает в репозитории устройство проекта, принятые решения, результаты проверок и работу, которую предстоит продолжить.
+**КАИФ — Криник АИ Фреймворк — контекстоустойчивый фундаментальный стратегическо-операционный методологический фреймворк для ИИ-агентов: устойчивость к потере контекста и дисциплина автономности.**
 
 Основная система версии 2.10 — **Codex в VS Code на Windows**. Команда `$resume` возвращает агенту правила проекта и эстафету прошлого чата. Когда агент берётся за конкретную часть проекта, он обращается к заметкам по этому направлению.
 
