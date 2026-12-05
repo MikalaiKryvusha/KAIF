@@ -8,6 +8,8 @@
 
 ## The core idea
 
+Long projects continue across fresh chats. Project maps, work-area notes, `STATUS.md`, and the project history preserve what the agent needs. The agent leaves enough context to save the state and the next step before handing work to a new chat. Automatic compaction consumes tokens. An automatic compaction request before a saved handover is a failure of context control.
+
 > **If something takes a long time to build or fix, it is almost never because the task is too hard
 > or the library is broken. It is because the agent is DOING IT TOO COMPLEX — because it did NOT
 > UNDERSTAND THE TASK.**

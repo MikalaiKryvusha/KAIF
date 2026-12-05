@@ -684,23 +684,82 @@ if (oldBundle16 && oldCore16) {
   const T16 = join(ROOT, 's16-old-core'); mkdirSync(join(T16, '.kaif', 'install'), { recursive: true });
   writeFileSync(join(T16, '.kaif', 'install', 'KAIF-CORE-BUNDLE.md'), oldBundle16);
   writeFileSync(join(T16, '.kaif', 'kaif-core.mjs'), oldCore16);
-  must(run, T16, 'install');
+  must(run, T16, 'install --agents claude-code');
   appendFileSync(join(T16, LEGACY16, 'resume', 'SKILL.md'), `\n${marker16}\n`);
+  const legacyRefresh16 = join(T16, LEGACY16, 'refresh-context', 'SKILL.md');
+  const legacyRule16 = 'S16 local rule: re-read the full canon after every prompt above 75%.';
+  writeFileSync(legacyRefresh16, readFileSync(legacyRefresh16, 'utf8')
+    .replace('## What to do', `## What to do\n\n${legacyRule16}`));
   const mk16 = JSON.parse(read16(T16, '.kaif', 'kaif.json'));
-  mk16.agents = ['kimi-code'];
+  mk16.agents = ['kimi-code', 'claude-code'];
   writeJson16(join(T16, '.kaif', 'kaif.json'), mk16);
   r = run(T16, `update --source ${SRC16}`);
   ok(r.code === 0 && existsSync(join(T16, CANON16, 'resume', 'SKILL.md'))
      && !read16(T16, CANON16, 'resume', 'SKILL.md').includes(marker16)
      && read16(T16, LEGACY16, 'resume', 'SKILL.md').includes(marker16),
      'S16 контроль угрозы: прежнее ядро создало новый шаблонный канон, а локальная строка пока только в старом', r.out.slice(-700));
+  const task16 = read16(T16, 'KAIF_UPDATE_TASK.md');
+  const checklist16 = [...new Set([...task16.matchAll(/kaif-core\.mjs checkpoint ([a-z-]+)/g)].map((m) => m[1]))];
+  must(run, T16, 'project-name "S16 Sandbox"');
+  // Fill the fixture's instruction slots, the same adaptation exercised by S12 in s03.
+  const slots16 = /<(?:REPO_URL|LICENSE|BUILD_COMMAND|TEST_HARNESS|YOUR AGENT\/MODEL|YOUR AGENT'S noreply EMAIL)>/g;
+  for (const file of ['AGENT_GUIDE.md', ...['autoloop', 'dayloop', 'end-chat-soft', 'nightloop']
+    .map((name) => join(CANON16, name, 'SKILL.md'))]) {
+    const path = join(T16, file);
+    writeFileSync(path, readFileSync(path, 'utf8').replace(slots16, 'S16 fixture value'));
+  }
+  mkdirSync(join(T16, 'reports', 'KAIF_UPDATES'), { recursive: true });
+  writeFileSync(join(T16, 'reports', 'KAIF_UPDATES', 'SBX_KAIF_9.9_UPDATE_REPORT.md'),
+    '# Sandbox update run\n\n## Final state\nVERIFIED: fixture.\n');
+  must(run, T16, 'wire-hooks');
+  for (const id of checklist16) {
+    const extra = id === 'judge' ? ' --verdict "VERIFIED: sandbox route"' :
+      ['recheck', 'placeholders'].includes(id) ? ` --baseline ${OLD16}` : '';
+    must(run, T16, `checkpoint ${id}${extra}`);
+    if (['recheck', 'placeholders'].includes(id)) {
+      ok(read16(T16, CANON16, 'resume', 'SKILL.md').includes(marker16)
+        && read16(T16, LEGACY16, 'resume', 'SKILL.md').includes(marker16),
+      `S16 checkpoint ${id}: canonical migration precedes rewriting the old Claude mirror`);
+    }
+  }
+  const migratedReview16 = read16(T16, 'KAIF_UPDATE_TASK.md');
+  ok(migratedReview16.includes('## Review migrated skills')
+     && migratedReview16.includes('### .kaif/skills-canonical/refresh-context/SKILL.md')
+     && migratedReview16.includes(legacyRule16) && migratedReview16.includes('--refresh-due')
+     && migratedReview16.includes('<!-- KAIF-UPDATE-ROUTING -->'),
+     'S16 overlapping local and upstream rules are both visible after migration by the fresh core');
+  must(run, T16, 'checkpoint legacy-skill-review');
+  const beforeCheck16 = run(T16, 'check');
+  const beforeCount16 = beforeCheck16.out.match(/(\d+) agent artifacts present/)?.[1];
+  ok(beforeCheck16.code === 0 && !!beforeCount16, 'S16 live bundle sees the expected mirror roster', beforeCheck16.out.slice(-900));
+  const taskPath16 = join(T16, 'KAIF_UPDATE_TASK.md');
+  const completedTask16 = readFileSync(taskPath16, 'utf8');
+  const conflict16 = 'interviews/interview_001_update.md#q1';
+  appendFileSync(taskPath16, `\nKAIF-UPDATE-CONFLICT: ${conflict16}\n`);
   r = run(T16, `update-verify --baseline ${OLD16}`);
-  ok(read16(T16, CANON16, 'resume', 'SKILL.md').includes(marker16)
+  ok(r.code === 1 && r.out.includes(conflict16) && existsSync(taskPath16)
+     && existsSync(join(T16, '.kaif', 'install')),
+     'S16 update-verify refuses a recorded owner conflict and keeps the task and bundle available', r.out.slice(-1500));
+  // Model the completed review in this fixture: keep the original local skill edit, clear its pending marker.
+  writeFileSync(taskPath16, completedTask16);
+  r = run(T16, `update-verify --baseline ${OLD16}`);
+  ok(r.code === 0 && !existsSync(join(T16, '.kaif', 'install'))
+     && read16(T16, CANON16, 'resume', 'SKILL.md').includes(marker16)
      && read16(T16, '.kimi-code', 'skills', 'resume', 'SKILL.md').includes(marker16)
-     && !existsSync(join(T16, LEGACY16))
+     && read16(T16, LEGACY16, 'resume', 'SKILL.md').includes(marker16)
      && manifest16(T16).canonicalSkills === '.kaif/skills-canonical'
      && read16(T16, '.kaif', 'backup-2.9-9.9', LEGACY16, 'resume', 'SKILL.md').includes(marker16),
-     'S16 update-verify после прежнего ядра: локальная правка доехала в канон и Kimi, старый каталог снят после резервной копии', r.out.slice(-1000));
+     'S16 update-verify after the old core: the edit survived in the canon, Kimi and Claude; the bundle was cleaned', r.out.slice(-1500));
+  const resumeMirror16 = '.kimi-code/skills/resume/SKILL.md';
+  const inventory16 = manifest16(T16);
+  ok(Number(beforeCount16) === inventory16.agents.length
+     && inventory16.agents.includes(resumeMirror16) && !!inventory16.shas[resumeMirror16],
+     'S16 update-verify: the manifest retains the complete mirror roster and hashes after the bundle is cleaned');
+  renameSync(join(T16, resumeMirror16), join(T16, resumeMirror16 + '.held'));
+  r = run(T16, 'check');
+  ok(r.code === 1 && r.out.includes('MISSING or empty: ' + resumeMirror16),
+     'S16 check after cleanup: a missing mirror is named on the real outgoing-core route', r.out.slice(-1000));
+  renameSync(join(T16, resumeMirror16 + '.held'), join(T16, resumeMirror16));
 
   // Origin #209: the bootstrap uses the new core before the old Claude skill tree has been migrated.
   const project = join(ROOT, 's16-bootstrap-directory-link');

@@ -8,9 +8,10 @@ import { join, resolve } from 'node:path';
 
 const scripts = resolve(process.argv[2] || 'framework/hooks');
 const root = mkdtempSync(join(tmpdir(), 'kaif-codex-window-'));
-const id = randomUUID(), other = randomUUID();
+let id = randomUUID();
+const other = randomUUID();
 const dir = join(root, 'sessions', '2026', '12', '05');
-const path = join(dir, 'rollout-probe-' + id + '.jsonl');
+let path = join(dir, 'rollout-probe-' + id + '.jsonl');
 const env = { ...process.env, CODEX_THREAD_ID: id, CODEX_HOME: root, CLAUDE_CODE_SESSION_ID: '', KIMI_CODE_SESSION_ID: '' };
 const put = record => appendFileSync(path, JSON.stringify(record) + '\n');
 const sample = (used, win) => put({ type: 'event_msg', payload: { type: 'token_count', info: {
@@ -26,6 +27,16 @@ const event = (name, extra) => {
 };
 const manual = flag => run('context-window.mjs', [flag]);
 const loop = flag => assert.equal(run('codex-context.mjs', [flag]).status, 0);
+const refresh = (name, script, extra = {}) => run(script, [], {
+  session_id: id, cwd: root, transcript_path: path, hook_event_name: name, ...extra,
+}).stdout;
+const timer = () => refresh('UserPromptSubmit', 'prompt-refresh-timer.mjs');
+function nextThread() {
+  id = randomUUID();
+  env.CODEX_THREAD_ID = id;
+  path = join(dir, 'rollout-probe-' + id + '.jsonl');
+  put({ type: 'session_meta', payload: { id } });
+}
 try {
   mkdirSync(dir, { recursive: true });
   mkdirSync(join(root, '.kaif'));
@@ -39,9 +50,32 @@ try {
   put({ type: 'session_meta', payload: { id } });
   event('UserPromptSubmit', { agent_id: 'child' });
   assert.equal(manual('--alive').status, 1);
-  event('UserPromptSubmit');
+  const launcher = spawnSync(process.execPath, [
+    '-e', 'import(require("node:url").pathToFileURL(process.argv[1]).href)', join(scripts, 'codex-context.mjs'),
+  ], {
+    cwd: root, env, encoding: 'utf8',
+    input: JSON.stringify({ session_id: id, cwd: root, transcript_path: path, hook_event_name: 'UserPromptSubmit' }),
+  });
+  assert.equal(launcher.status, 0, launcher.stderr);
   assert.equal(manual('--alive').status, 0);
+  sample(74999, 100000);
+  assert.match(timer(), /no refresh witness/);
+  assert.deepEqual(event('PostToolUse'), {});
+  sample(75000, 100000);
+  assert.equal(timer(), '', 'timer sees the actual crossing before the sibling context hook runs');
+  assert.match(event('PostToolUse').hookSpecificOutput.additionalContext, /warning/);
+  put({ type: 'compacted', payload: {} });
+  assert.match(event('PostToolUse').systemMessage, /control failed/);
+  assert.equal(timer(), '', 'the first crossing is remembered after the sample disappears');
+  assert.equal(refresh('SessionStart', 'session-start-refresh.mjs', { source: 'compact' }), '');
+  assert.equal(run('codex-context.mjs', ['--refresh-due']).status, 1);
+  const next = spawnSync(process.execPath, [join(scripts, 'prompt-refresh-timer.mjs')], {
+    cwd: root, env: { ...env, CODEX_THREAD_ID: other }, encoding: 'utf8',
+    input: JSON.stringify({ session_id: other, cwd: root, hook_event_name: 'UserPromptSubmit' }),
+  });
+  assert.match(next.stdout, /no refresh witness/, 'a fresh thread gets its own refresh order');
   for (const win of [828400, 258401]) {
+    nextThread();
     for (const [step, action] of [[75,'warning'],[80,'logical cut'],[85,'Start $end-chat-soft'],[90,'Expedite'],[95,'$end-chat-force']]) {
       const threshold = Math.ceil(win * step / 100);
       sample(threshold - 1, win);
@@ -55,8 +89,40 @@ try {
     }
     put({ type: 'compacted', payload: {} });
     assert.equal(manual('--measure').status, 2);
-    assert.deepEqual(event('PostToolUse'), {});
+    assert.match(event('PostToolUse').systemMessage, /control failed/);
   }
+  nextThread();
+  sample(86000, 100000);
+  assert.match(event('PostToolUse').hookSpecificOutput.additionalContext, /end-chat-soft/);
+  const command = command => event('PreToolUse', { tool_name: 'PowerShell', tool_input: { command } });
+  assert.equal(command('npm run test:core').hookSpecificOutput.permissionDecision, 'deny');
+  assert.deepEqual(command('node .kaif/hooks/codex-context.mjs --begin-handoff'), {});
+  assert.deepEqual(command('Get-Content STATUS.md'), {});
+  put({ type: 'event_msg', payload: { type: 'context_compacted' } });
+  sample(28000, 100000);
+  const pending = { debt: { 'app.mjs': { kind: 'code', at: '2026-12-05T00:00:00.000Z' } } };
+  writeFileSync(join(root, '.kaif', 'test-debt.json'), JSON.stringify(pending));
+  assert.equal(refresh('Stop', 'test-after-code.mjs'), '', 'sibling Stop preserves the debt as soon as the transcript records compaction');
+  assert.match(event('PostToolUse').systemMessage, /control failed/);
+  assert.equal(event('Stop').continue, false);
+  assert.equal(run('codex-context.mjs', ['--measure-force']).status, 2);
+  nextThread();
+  assert.deepEqual(event('PreCompact', { trigger: 'manual' }), {});
+  assert.equal(event('PreCompact', { trigger: 'auto' }).continue, false);
+  assert.equal(event('PreCompact', { trigger: 'auto' }).continue, false, 'every automatic retry is vetoed');
+  assert.match(event('UserPromptSubmit', { prompt: 'Continue' }).reason, /control failed/);
+  assert.equal(event('Stop').continue, false);
+  nextThread();
+  writeFileSync(join(root, '.kaif', 'codex-runtime', id), 'This path cannot store diagnostics');
+  assert.equal(event('PreCompact', { trigger: 'auto' }).continue, false, 'a diagnostic write failure must preserve the veto');
+  nextThread();
+  sample(86000, 100000);
+  assert.match(event('PostToolUse', { model: 'short-window' }).hookSpecificOutput.additionalContext, /end-chat-soft/);
+  sample(86000, 200000);
+  assert.deepEqual(event('PostToolUse', { model: 'long-window' }), {});
+  assert.equal(run('codex-context.mjs', ['--measure-force']).status, 1, 'a larger model window is not a compaction');
+  assert.match(event('Stop').reason, /end-chat-soft/);
+  nextThread();
   sample(80000, 100000);
   const prompt = { session_id: id, cwd: root, transcript_path: path, hook_event_name: 'PostToolUse' };
   const overlap = await Promise.all([0, 1].map(() => new Promise((ok, fail) => {
@@ -64,39 +130,62 @@ try {
     child.stdin.end(JSON.stringify(prompt));
   })));
   assert.equal(overlap.filter(s => s.includes('logical cut')).length, 1);
-  put({ type: 'compacted', payload: {} });
+  nextThread();
   loop('--loop-on');
   assert.equal(event('Stop').decision, 'block');
   event('Interrupt');
   sample(95000, 100000);
-  assert.deepEqual(event('Stop'), {});
+  assert.equal(event('Stop').continue, false);
   assert.ok(event('UserPromptSubmit', { prompt: 'resume' }).hookSpecificOutput);
   assert.match(event('Stop').reason, /end-chat-force/);
   event('UserPromptSubmit', { prompt: 'stop' });
-  assert.deepEqual(event('Stop'), {});
+  assert.equal(event('Stop').continue, false);
   loop('--loop-on');
   loop('--loop-off');
-  assert.deepEqual(event('Stop'), {});
+  assert.match(event('Stop').reason, /end-chat-force/, 'disarming the loop does not cancel measured closure');
+  nextThread();
   const status = join(root, 'STATUS.md'), farewell = join(root, 'FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md');
   writeFileSync(status, 'Next step');
   writeFileSync(farewell, 'Prepared farewell');
+  const stop = { session_id: id, cwd: root, transcript_path: path, hook_event_name: 'Stop', last_assistant_message: 'Final farewell' };
+  const statePath = join(root, '.kaif', 'test-debt.json');
+  const debt = { 'src/app.mjs': { kind: 'code', at: '2026-12-05T00:00:00.000Z' } };
+  writeFileSync(statePath, JSON.stringify({ debt, lastStop: '' }));
+  sample(60000, 100000);
+  event('UserPromptSubmit', { prompt: 'stop: wait for me' });
+  loop('--loop-off');
+  event('UserPromptSubmit', { prompt: '<task-notification>Finished</task-notification>' });
+  assert.equal(run('test-after-code.mjs', [], stop).stdout, '', 'the owner stop is kept even with outstanding test debt');
+  sample(84000, 100000);
+  event('UserPromptSubmit', { prompt: 'Continue the work' });
+  assert.equal(JSON.parse(run('test-after-code.mjs', [], stop).stdout).decision, 'block', 'ordinary Stop still asks for the test');
+  writeFileSync(statePath, JSON.stringify({ debt, lastStop: '' }));
+  sample(90000, 100000);
+  assert.equal(run('test-after-code.mjs', [], stop).stdout, '', 'the first urgent Stop skips the test block before the context hook runs');
+  assert.deepEqual(JSON.parse(readFileSync(statePath, 'utf8')), { debt, lastStop: '' }, 'the next thread can still receive the test debt');
   loop('--loop-on');
   assert.equal(run('codex-context.mjs', ['--handoff']).status, 2);
   loop('--begin-handoff');
   assert.equal(run('codex-context.mjs', ['--handoff']).status, 2);
+  assert.match(event('Stop').reason, /handover is pending|Expedite/);
   writeFileSync(status, 'Verified next step');
   assert.equal(run('codex-context.mjs', ['--handoff']).status, 2);
   writeFileSync(farewell, 'Current farewell');
   loop('--handoff');
-  assert.deepEqual(event('Stop'), {});
-  const stop = { session_id: id, cwd: root, hook_event_name: 'Stop', last_assistant_message: 'Final farewell' };
+  assert.equal(event('Stop').continue, false);
+  assert.equal(run('test-after-code.mjs', [], stop).stdout, '', 'saved handoff wins before farewell capture');
   assert.equal(run('stop-farewell-capture.mjs', [], stop).status, 0);
   assert.equal(readFileSync(farewell, 'utf8').trim(), stop.last_assistant_message);
-  assert.deepEqual(event('Stop'), {});
+  assert.equal(event('Stop').continue, false);
   assert.equal(spawnSync('git', ['init','-q'], {cwd: root}).status, 0);
   utimesSync(status, new Date(0), new Date(0));
-  const guard = run('stop-status-guard.mjs', [], stop);
+  assert.equal(run('stop-status-guard.mjs', [], stop).stdout, '', 'completed handoff also wins over stale STATUS');
+  event('UserPromptSubmit', { prompt: 'One short follow-up' });
+  assert.equal(event('Stop').continue, false);
+  assert.equal(run('test-after-code.mjs', [], stop).stdout, '', 'a short follow-up cannot re-arm Stop in a closed thread');
+  const nextStop = { ...stop, session_id: other, transcript_path: undefined };
+  const guard = run('stop-status-guard.mjs', [], nextStop);
   assert.match(JSON.parse(guard.stdout).reason, /active task's completion conditions/);
-  assert.equal(run('stop-status-guard.mjs', [], stop).stdout, '');
+  assert.equal(run('stop-status-guard.mjs', [], nextStop).stdout, '');
   console.log('PASS: thread identity, missing usage, all five boundaries at two window sizes, replay, compaction, continuation, disarm, handover and STATUS reminder.');
 } finally { rmSync(root, { recursive: true, force: true }); }

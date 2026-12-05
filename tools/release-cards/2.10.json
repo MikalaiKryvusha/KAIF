@@ -8,7 +8,7 @@
       ["Codex", "VS Code · Windows"],
       ["Kimi Code", "Experimental · WIP"]
     ],
-    "highlights": ["Lean /resume", "Work-area knowledge", "38 project skills", "Context monitoring", "System-wide code review", "Hook setup", "Hook trust diagnostics", "Git worktree check"]
+    "highlights": ["Chat handover", "Work-area notes", "38 project skills", "Context-window control", "System-wide code review", "Local rule review", "Hook trust checks", "Git worktree check"]
   },
   "ru": {
     "kicker": "Новый релиз",
@@ -18,6 +18,6 @@
       ["Codex", "VS Code · Windows"],
       ["Kimi Code", "Экспериментальная · WIP"]
     ],
-    "highlights": ["Компактный /resume", "Знания по направлениям", "38 навыков проекта", "Контроль контекста", "Системное ревью кода", "Подключение хуков", "Диагностика доверия", "Проверка Git-дерева"]
+    "highlights": ["Эстафета чата", "Знания по направлениям", "38 навыков проекта", "Контроль окна", "Системное ревью кода", "Согласование правил", "Проверка доверия хуков", "Проверка рабочего дерева"]
   }
 }

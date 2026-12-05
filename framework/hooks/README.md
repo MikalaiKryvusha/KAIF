@@ -17,6 +17,16 @@ handlers are preserved. Review the project registrations in Codex Settings > Hoo
 new chat use `node .kaif/hooks/context-window.mjs --alive` to check observed execution.
 Use `--measure` for current-thread usage. At 75/80/85/90/95 percent of the reported window
 the actions are warning, logical cut, soft closure, expedited soft closure and forced closure.
+The first measured 75% ends automatic canon refresh for that thread, including after a later
+prompt or compaction. Explicit owner refresh commands continue to apply. During an expedited
+handover the test and STATUS guards leave the work to the closing skill. Pending tests stay in
+`.kaif/test-debt.json` and go in the handover. Once the handover is saved, the Stop guards let
+the current thread finish.
+At the closing threshold, `PreToolUse` makes room for the handover by refusing ordinary work
+until the closing ritual starts. During expedited closure the same guard lets through the
+handover operations. The auto-only `PreCompact` hook refuses a native automatic compaction
+request if it still arrives. It records an incident if no handover was saved. Treat any
+observed compaction before handover as a failed run and continue in a new chat.
 Autonomous continuation uses the thread-scoped arm/disarm commands in the autoloop skill.
 The [Codex hook contract](https://learn.chatgpt.com/docs/hooks) defines Stop continuation.
 
@@ -27,6 +37,8 @@ hashes agree and trust differs, open the smoke-test thread in the workspace with
 letter spelling and run `--alive` there. Record the trust counts and the live `--alive` outcome
 individually. For a genuinely unapproved registration or a changed hash, review it in Codex
 Settings > Hooks. Approve hooks only through Codex.
+When launching a fresh Codex CLI from inside another Codex thread, omit the outer
+`CODEX_THREAD_ID` in the child process environment so the child uses its own thread identity.
 
 ### Work-area knowledge
 

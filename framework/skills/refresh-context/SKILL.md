@@ -15,6 +15,14 @@ For `$refresh-context window` in Codex, run `node .kaif/hooks/context-window.mjs
 Exit 1 means the measurement is below soft closure; exit 2 means no usable measurement.
 Finish this read-only request here.
 
+For an automatic refresh in Codex, run `node .kaif/hooks/codex-context.mjs --refresh-due`
+(origin: `framework/hooks/`). Exit 1 means the thread already reached 75% or saved its
+handover. Skip the ritual and continue the current task. An explicit owner request still applies.
+
+For a focused refresh before the cutoff, name the task and the guidance it needs. Use the
+project maps to locate the matching sections and read those sections. Record the actual scope
+and quote the relevant line. Steps 1–2 below define the full core refresh.
+
 1. **Re-read strategy & map:**
    - `MASTER_PLAN.md` — the master plan and phases (where we're going).
    - `PROJECT_STRUCTURE_EXTERNAL_MAP.md` — the map of modules/files and data flows (how it's built).

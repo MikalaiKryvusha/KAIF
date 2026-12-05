@@ -97,6 +97,17 @@ version is newer than every candidate. A request to install the final uses the s
    `node .kaif/kaif-core.mjs check`, and finish with a `/fable-judge` pass over the update. Tick each
    item AND append its `KAIF-UPDATE: <id> done` checkpoint.
 
+   **Conflicting local rules.** Apply compatible changes. If a local KAIF rule or customization and
+   an incoming rule require different behavior in the same situation, keep the local behavior
+   pending the owner's decision. Collect all such places in one `/interview` document. For each,
+   show what the project does today, what the release brings, and what the owner will see with
+   either choice. Include the local and upstream sources. Present the document through the local
+   review tool. Record each unresolved question in `KAIF_UPDATE_TASK.md` on its own line as
+   `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>`. Keep the related checkpoint open.
+   Record the owner's choice, apply it, verify the resulting behavior, then remove that pending
+   line and continue. Keep the decision in the interview. A filled project field or a difference
+   in wording with the same effect calls for a compatible merge.
+
 5. **Field report — MANDATORY** (the framework's feedback loop; written even when the update went
    smoothly — deviations lead it, smooth is one line in the finale): the task's `field-report` item
    gives the skeleton — `reports/KAIF_UPDATES/<PROJECT>_KAIF_<to>_UPDATE_REPORT.md`, strictly EN,

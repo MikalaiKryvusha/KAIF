@@ -646,7 +646,7 @@ const EVENT_CONTRACT = {
   // не попадал: охват брался по паттерну имени `sample-*.json`. Теперь судится каждый `*.json` модуля.
   // 2.10 MM2: PostToolUse · PostToolUseFailure — справка вендора code.claude.com/docs/en/hooks, сверка шага MM1 2026-11-06 (plans/138).
   'settings-fragment.json':        ['PostToolUse', 'PostToolUseFailure', 'PreToolUse', 'SessionStart', 'Stop', 'UserPromptSubmit'], // researches/19 §Claude Code (таблица событий); PreToolUse (2.8) ушло с хуком pretool-owner-word — 2.9 WH, тикет #144; вернулось с хуком часов — 2.10 PT1, контракт `updatedInput` — researches/41
-  'sample-codex-hooks.json':       ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'SubagentStart', 'Stop', 'Interrupt'],
+  'sample-codex-hooks.json':       ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'SubagentStart', 'Stop', 'Interrupt', 'PreCompact'],
   'sample-cursor-hooks.json':      ['sessionStart'],                      // researches/19 §Cursor
   'sample-copilot-hooks.json':     ['sessionStart'],                      // researches/19 §GitHub Copilot
   'sample-antigravity-hooks.json': ['PreInvocation'],                     // researches/19 §Google Antigravity
@@ -712,6 +712,12 @@ for (const [f, from, to] of [['sample-cursor-hooks.json', 'sessionStart', 'Sessi
 // краснит ровно ассерт пар фрагмента — ось имён и текстовый ассерт «адресует все четыре» остаются зелёными.
 console.log('\n=== s14: каждый скрипт стоит под СВОИМ событием (bugs/118 F1) ===');
 const PAIR_AXIS = ['settings-fragment.json', 'sample-codex-hooks.json'];
+const deployCodexProbe = spawnSync(process.execPath,
+  [join(REPO, 'tools', 'sandbox', 'probes', 'codex-window.mjs'), join(S, '.kaif', 'hooks')],
+  { encoding: 'utf8' });
+ok(deployCodexProbe.status === 0 && deployCodexProbe.stdout.includes('PASS: thread identity'),
+   's14 Codex: deployed context hooks enforce closure, preserve handover and veto automatic compaction',
+   deployCodexProbe.stderr || deployCodexProbe.stdout);
 // 2.10 PT1: шапка скрипта называет ОДНО событие («Claude Code event: X») или НЕСКОЛЬКО («Claude Code events: X and Y (…)») — хук часов
 // стоит под двумя; набор событий берётся словами из названного списка событий Claude Code, не любым словом в регистре PascalCase
 // (иначе «MultiEdit» в скобке стал бы событием)

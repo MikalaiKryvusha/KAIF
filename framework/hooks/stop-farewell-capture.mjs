@@ -396,7 +396,7 @@ try {
     }
     writeFileSync(memoryPath, JSON.stringify({ closureId: c.closureId, at: new Date().toISOString(), closedSessionIds }) + '\n');
     if (handoff && c.closureId === sid) {
-      rmSync(handoff, { force: true });
+      renameSync(handoff, join(dirname(handoff), 'closed'));
       rmSync(join(root, '.kaif', 'codex-runtime', sid, 'handover-start.json'), { force: true });
     }
   }

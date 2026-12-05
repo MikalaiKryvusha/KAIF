@@ -60,6 +60,16 @@
             "statusMessage": "KAIF: clock-now"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'framework/hooks/codex-context.mjs')).href)\"",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -136,6 +146,19 @@
             "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'framework/hooks/subagent-preamble.mjs')).href)\"",
             "timeout": 15,
             "statusMessage": "KAIF: subagent-preamble"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);import(require('node:url').pathToFileURL(p.join(d,'framework/hooks/codex-context.mjs')).href)\"",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
           }
         ]
       }

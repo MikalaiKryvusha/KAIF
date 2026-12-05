@@ -24,20 +24,19 @@
   <a href="#1-general">General</a> · <a href="#2-installation">Installation</a> · <a href="#3-the-deployed-framework">Deployed framework</a> · <a href="#4-the-skills">Skills</a> · <a href="#5-working-on-a-project">Working</a> · <a href="#6-updating-forking-removing">Updating</a> · <a href="#8-reference">Reference</a>
 </p>
 
-**KAIF — Krinik AI Framework — a context-resilient, fundamental strategic-operational methodological framework for AI agents: resilience to context loss and discipline of autonomy.**
+**Krinik AI Framework (KAIF)** gives an AI agent a place to record how your project works, what it has verified, and where the next chat should start. The agent keeps that record in your repository alongside the code.
 
-KAIF is an agent harness — the working environment around the model that lets it carry a long
-task across tools, steps and sessions. In KAIF the harness is markdown: documents, rituals and
-guards that the agent reads and maintains.
+KAIF 2.10 focuses on **Codex in VS Code on Windows**. Open a chat with `$resume` to read the project rules and pick up the previous handover. Work on a particular part of the project starts with the notes for that area.
 
-The project's history lives in the [releases](https://github.com/MikalaiKryvusha/KAIF/releases)
-and in section 8.1.
+<a href="reports/RELEASE_NOTES_2.10.md">Release notes</a> · [Download releases](https://github.com/MikalaiKryvusha/KAIF/releases)
+
+The context monitor reserves time for a handover. The next chat starts from the project's records. Automatic compaction consumes tokens, and a request before the handover is a context-control incident.
 
 <p align="center">
-  <img src="assets/kaif-2.10-release-en.webp" alt="KAIF 2.10 — Confronted KAIF. Release highlights include Codex and Kimi Code adaptations, compact entry and work-area knowledge." width="840">
+  <img src="assets/kaif-2.10-release-en.webp" alt="KAIF 2.10 — Confronted KAIF. Codex, chat handover, work-area notes, and review of project-specific rules." width="840">
 </p>
 
-<p align="center"><strong>Version 2.10 — Confronted KAIF</strong> · 2026-11-22</p>
+<p align="center"><strong>Version 2.10 — Confronted KAIF</strong> · 2026-12-05</p>
 
 > KAIF has become a team. A team of AI agents, each taking on the role of an expert professional,
 > builds your project on the git worktree technology. In several VS Code windows at once, like a
@@ -61,27 +60,13 @@ and in section 8.1.
 
 ### 1.1. Basic provisions
 
-1. KAIF (Krinik AI Framework) is a methodological framework for AI agents: external memory and
-   discipline for a project, packed into markdown files that the agent reads and maintains.
-2. The framework is not code. It is a working process captured as files: key documents, directory
-   conventions, and repeatable slash-skills. It works with any language, any stack, and any
-   domain — programming, science, design, business.
-3. The industry has settled on a formula for this layer: Agent = Model + Harness. The models have
-   converged in quality, so the harness around the model now does most of the work. KAIF is an
-   outer harness assembled in markdown, and it moves between agent systems together with the
-   repository.
-4. The framework solves two chronic failures of AI agents. Context loss: without external memory,
-   every new session re-discovers the architecture, the decisions, and the half-finished work.
-   Drift: left autonomous, an agent either stalls or oversteps into decisions that are not its to
-   make.
-5. The human remains the visionary; the agent executes. Decisions that shape the product (brand,
-   UX, architecture, naming) are made by the owner through interview documents; everything cheap
-   to reverse is decided by the agent autonomously.
-6. Nothing raw is trusted. Execution follows the fable loop, everything created carries a
-   test-status marker (`[NOT-TESTED]` / `[TESTED: …]`), and an adversarial judge re-runs the
-   claims before work counts as done.
-7. The framework has a full lifecycle: deploy → update → fork → remove. Updates are mechanical and
-   respect every local change (section 6).
+1. KAIF gives the agent a working method and a project record. Markdown documents carry the rules, decisions, state, and knowledge that the agent needs between chats.
+2. The owner defines the goal in `GOAL.md`. The agent keeps the plan and project maps current and records what it learns during the work.
+3. Skills tell the agent how to start a chat, carry out a task, verify the result, ask for a decision, and finish the chat with a handover.
+4. An installation supplies project documents, skills, and optional lifecycle hooks. The documents travel with the repository and can be adapted to a language, a stack, and a field of work.
+5. The owner decides the product's goals, identity, and other choices that shape the project. The agent prepares those decisions and carries out the work.
+6. Every substantial change has observable acceptance criteria. The agent records what it ran and what it observed, and a review checks the evidence against the claim.
+7. KAIF supports installation, updates as the project evolves, forks, and removal.
 
 <p align="center">
   <picture>
@@ -93,87 +78,40 @@ and in section 8.1.
 
 ### 1.2. Terms
 
-- **Deployment** — a project into which the framework has been unpacked; recorded in
-  `.kaif/kaif.json`.
-- **Owner** — the human whose project it is; the visionary. The owner fills `GOAL.md`, answers
-  interviews, and gives verdicts on taste-class questions.
-- **Agent** — the AI system working in the project (Claude or any other); the executor.
-- **Skill** — a repeatable ritual the agent performs on command (`/resume`, `/release`, …); the
-  verbs of project work. The full set is given in Table 3.
-- **Sphere** — a domain library (programming, science, design, business) that adapts the
-  framework's discipline to the domain's terminology, evidence rules, and fraud table.
-- **Canon** — the binding documents of the deployment (Table 1); when canon and improvisation
-  disagree, canon wins.
+- **Deployment** — a project with KAIF installed. Its settings live in `.kaif/kaif.json`.
+- **Owner** — the person who defines the goal and makes decisions that shape the project.
+- **Agent** — the AI system that plans, carries out, and verifies work in the repository.
+- **Skill** — a named procedure the agent follows, such as `$resume` in Codex.
+- **Sphere** — a library of terms and verification practices for a field of work.
+- **Canon** — the project documents that set the rules for the agent's work.
 
 ### 1.3. Boundaries of application
 
-1. The framework is applied to cognitive projects driven by an AI agent under a human owner. It is
-   not applied as a runtime library: nothing executes inside the target product.
-2. Discipline is enforced by documents, rituals, and optional machine guards — not by the model's
-   memory. A deployment where the agent does not read the canon before tasks receives no benefit.
-3. The framework does not make the owner's decisions under any breadth of delegation: identity
-   (names, slogans, brand strings) and taste verdicts remain human-only.
+1. KAIF is used by the agent working on the repository. You can apply it to software and other projects that keep their work in files.
+2. The project keeps its own build, runtime, and test tools. KAIF documents how to use them and provides tools for its own installation and checks.
+3. The owner continues to make decisions about the product's identity, direction, and matters of taste.
 
 ## 2. Installation
 
 ### 2.1. Basic provisions
 
-1. The entry point is one file: **[`KAIF.md`](KAIF.md)** (15 KB). The agent reads it and executes
-   three bootstrap steps with forced checkpoints; the file fetches the installer machinery from
-   this repository, and the machinery deploys everything mechanically.
-2. The machinery unpacks the documents, generates the skills for six agent systems at once,
-   localizes the owner-facing documents, wires the auto-context pointers, validates itself against
-   a sha256 manifest, and self-cleans. The agent's only cognitive work is the short
-   `KAIF_ADAPTATION_TASK.md`: study the project, fill the maps, derive the plan.
-3. The agent reads `KAIF.md` of 15 KB. The full core weighs 700 KB, and the thin install takes its
-   reading off the agent's hands.
+1. Start with [`KAIF.md`](KAIF.md), the entry file for the installer. Online installation requires Node.js and access to the release assets.
+2. The installer verifies the release files against a SHA-256 manifest, then deploys project documents, canonical skills, and copies for the selected agent systems.
+3. The agent completes the adaptation task from your repository. It identifies the build and test commands, fills the maps, and records the next step.
 
 <a id="tested-en"></a>
 
 ### 2.2. Installation procedure
 
-1. Drop [`KAIF.md`](KAIF.md) into the project root.
-2. Tell the agent — in your own words. Any of these works, and each one says something different:
-
-   > *"Deploy KAIF from KAIF.md"* — the plain one. English payload, tracked to the origin.
-
-   > *"Deploy KAIF from KAIF.md, my working language is Russian"* — the documents you read and
-   > answer in come out in your language; the payload itself stays English.
-
-   > *"Deploy KAIF from KAIF.md, I have already written GOAL.md"* — the agent reads your goal
-   > and does not ask about it after the install.
-
-   > *"Deploy KAIF from KAIF.md in anonymous mode"* — no origin tracking, no author references.
-
-   The agent needs a working Node.js and network access to this repository.
-3. If the agent's harness asks to approve running the fetched installer — that is the
-   download-and-execute pattern being flagged, as it should be; approve it once. The installer
-   verifies every fetched artifact against `kaif-manifest.json` (sha256) before running.
-4. That is the whole of your part — from here KAIF installs itself. The install task has the
-   agent wire the reminders (the fresh-context hooks of section 3.4). The install summary names to
-   the agent the KAIF files your project's `.gitignore` hides (the first commit would leave them
-   out), each with the rule that hides it and the cure. If the project folder has no git, the summary
-   tells the agent to run `git init` and to commit your own files, exactly as they are, before the
-   KAIF files.
-5. Afterwards the agent asks about one thing only — the goal of your project, if you have not
-   written `GOAL.md` yourself before installing KAIF. `GOAL.md` is what tells your AI agent which
-   project it is working on and what you want to achieve in the end. That question is about how
-   to adapt KAIF to your project.
-
-<sub>An installation is tracked to the origin by default — that is what makes version checks,
-respectful updates and the field-report loop work out of the box. Want a deployment with no tie to
-the origin at all — tell the agent in step 2: *"Deploy KAIF from KAIF.md in anonymous mode"*. Such a
-deployment carries no origin tracking and no author references (origin-tied skills are skipped, the
-author's note is stripped mechanically, a final grep-gate refuses to finish while any identity leak
-remains) and it refuses to update over the network. No update ever converts a deployment between
-the two modes.</sub>
+1. Download [`KAIF.md`](https://github.com/MikalaiKryvusha/KAIF/releases/latest/download/KAIF.md) and put it in your project root.
+2. Open the project in Codex for VS Code on Windows. Ask the agent to *“Install KAIF from KAIF.md for Codex. My working language is English. Use GOAL.md if it exists.”* You can ask for Russian or for an anonymous deployment in the same prompt.
+3. Review any installer permission prompt from your agent system. When the task has wired the project hooks, approve them in **Codex Settings → Hooks**.
+4. Open a fresh chat in the same trusted project folder. Use `$resume` to start the project workflow. Ask the agent to run `node .kaif/hooks/context-window.mjs --alive` to verify that this chat received a hook event.
+5. Add your project goal to `GOAL.md` if you have one ready. The agent uses that file to prepare its plan and maps.
 
 ### 2.3. Offline installation
 
-Every release attaches **`KAIF-FULL.md`** — the classic self-contained core. It unpacks without
-network access; it is a declared subset of the full delivery — language packs, sphere libraries
-and the skills' reference templates arrive only with the online path. Prefer the thin path
-wherever the network exists.
+Download [`KAIF-FULL.md`](https://github.com/MikalaiKryvusha/KAIF/releases/latest/download/KAIF-FULL.md) and ask the agent to deploy it when network access is unavailable. The offline file supplies the core procedure and templates. Use the online bundle to install the full set of companion modules, language packs, and references.
 
 ## 3. The deployed framework
 
@@ -239,28 +177,13 @@ Table 2 — Knowledge directories
 
 ### 3.4. The machinery
 
-1. `.kaif/` holds the deployment marker (`kaif.json`), the machinery (`kaif-core.mjs`, backing the
-   `npm run kaif:*` handles), the sphere libraries, and shipped templates (for example, the
-   owner-voice portrait skeleton `_owner-voice-template.md`).
-2. Every deployed file is classified by provenance: template shas record what the template looked
-   like, disk shas record what the file looks like now. The update machinery (section 6) merges by
-   this classification, module by module.
-3. The update closes with `update-verify`: per-system skill copies are re-synced from the
-   canonical `.kaif/skills-canonical/`, placeholders are re-scanned, the deploy marker self-heals, and a
-   receipt is written to `.kaif/last-update.json`.
-4. `.kaif/hooks/` holds the **refresh-hooks** module for harnesses with lifecycle hooks: an order
-   to re-read the canon after a context compaction, a timer on the age of the refresh marker, a
-   soft `STATUS.md` guard once per session, and an order to run `/resume` when the owner's message
-   opens with the word `resume`. The install and update tasks wire the module with the
-   `wire-hooks` command; the owner opts out with the key `"hooks": "off"` in `.kaif/kaif.json`,
-   and a deployment without hooks does not redden any gate. When the owner writes a message while
-   the agent works, the agent answers it in the chat at once and goes on with the work it started.
-   The agent stops when the owner asks it to.
-5. The module also writes time from the machine clock, enters subagents through the project canon,
-   records knowledge and test debt, captures the closing farewell, and watches four context-window
-   stages. The general defaults are 75 % warning · 80 % logical cut · 85 % soft closure · 92 % forced
-   closure. Kimi Code uses 70/75/80/90 % of its own compaction point. A soft entry never satisfies
-   the forced stage; after forced closure starts, only the handover files and git commands pass.
+1. `.kaif/kaif.json` records the deployment. `.kaif/kaif-core.mjs` installs, checks, synchronizes, and updates it. The deploy manifest keeps the file inventory and the checksums used for verification.
+2. Canonical skills live under `.kaif/skills-canonical/`. Edit those files and run `node .kaif/kaif-core.mjs sync` to refresh the copies for your agent systems.
+3. Codex project hooks are registered in `.codex/hooks.json`. The installer and updater preserve your existing registrations. The project can opt out with `"hooks": "off"` in `.kaif/kaif.json`.
+4. The Codex context monitor uses the usage reported by the current chat. At 75 % it warns and ends automatic rereading for that thread, at 80 % it asks the agent to finish the current piece, and at 85 % it calls for a soft close. At 90 % the agent expedites the handover. At 95 % it switches to an urgent close.
+5. Normal work can trigger a reminder about test debt. During an urgent handover the agent transfers pending checks to the next chat. Once the handover is saved, the Stop guards let the chat finish.
+
+The closing guard reserves the required operations for handover. If Codex tries to compact automatically, the separate guard intercepts the request and reports any missing handover.
 
 ## 4. The skills
 
@@ -320,10 +243,9 @@ Table 3 — The skills
 
 ### 5.1. The session cycle
 
-A session begins with `/resume` (the agent reads the canon and picks the one main thing), proceeds
-through the work with verification, and ends with `/pause` (soft-park) or `/end-chat-soft` (full
-closure with a handoff). The state carries over in the files, not in the chat: the next session
-starts from an empty context and is productive immediately.
+In Codex, start with `$resume`. The agent reads the previous farewell, the core documents, and the index of registered work areas. The owner's request sets the scope. During the task the agent reads the notes for the area it is working in and records what changed in the same notes.
+
+Use `$pause` to park work in the current chat. Use `$end-chat-soft` to finish a chat and save the next step in `STATUS.md` and the farewell file. Open the next chat and start it with `$resume`.
 
 <p align="center">
   <picture>
@@ -335,35 +257,18 @@ starts from an empty context and is productive immediately.
 
 ### 5.2. Roles and interviews
 
-1. The owner is the visionary: fills `GOAL.md`, drops ideas into `ideas/`, answers interviews,
-   gives taste verdicts. The agent is the executor: everything else.
-2. Everything the agent wants FROM the owner (a fork, a review, an approval, an answer) lives
-   only in `interviews/`; questions are closed A/B/C/D with the recommendation first, and the
-   owner answers right in the document. An answer given on a rendered page, in the document, or in
-   chat carries equal force and is recorded with author and time.
-3. The owner's written voice is reproducible: `/owner-voice` takes a stylometric portrait from the
-   owner's own texts into `AUTHOR_STYLOMETRY.md` (an optional canon file in the project root), and
-   AI text in the owner's artifacts is then held to it.
-4. A question to the owner is short: one fork is one question, and the subject of the decision is
-   quoted inside it. The question page behaves as the owner expects: a second press on the chosen
-   option clears it, a paragraph wrapped over several lines is shown as one paragraph, and the
-   owner's answer takes line breaks.
+1. The owner sets the goal. The agent turns that goal into an implementation plan and verifies the result against what the owner asked for.
+2. For a decision, the agent gathers the relevant facts and presents a short scenario for each option. Answers are stored in the project's `interviews/` directory.
+3. Use `/owner-voice` to create a style portrait from the owner's writing for documents the owner will sign.
+4. The interactive review pages display questions and images and record the owner's answers. They help the agent carry a decision across chats.
 
 ### 5.3. Autonomy loops
 
-If the owner is away, the agent grinds the backlog autonomously: `/dayloop` (with progress pings),
-`/nightloop` (morning report), `/autoloop` (a long series), or `/guarded-loop` (under an external
-watchdog with a heartbeat file — a hung chat cannot silently kill the run). Every item ends with a
-mandatory judge pass; an owner's drive-by note is filed to the backlog, not a task switch.
+Use `$autoloop`, `$dayloop`, or `$nightloop` for approved work the agent can continue across several tasks. Each task has a verification step. Where an external watchdog is configured, `$guarded-loop` records progress for it. In Codex, the context monitor can direct the current chat to prepare the handover when its window approaches the limit.
 
 ### 5.4. Execution discipline
 
-Any non-trivial task runs the fable loop: classify the ask → define done → gather evidence →
-decide → act surgically → verify by observation → report outcome-first, with forced artifacts at
-decision points. When work is declared complete (the agent's own or anyone else's), `/fable-judge`
-re-runs the claims adversarially before the work counts as done. With git the agent keeps one rule
-— one command, one action: `git add`, the commit and the push are separate calls; the auto-mode
-permission classifier refuses a chain of commands joined with `&&`.
+For a substantial task, state what will count as done, gather evidence, apply the change, and run the relevant checks. Save the observation before reporting the result. The independent review repeats the load-bearing checks. When you enable `$strict-code-review`, it examines the changed behavior in the context of the whole project.
 
 <a id="guardrails-en"></a>
 
@@ -380,42 +285,20 @@ permission classifier refuses a chain of commands joined with `&&`.
 
 ### 5.6. Fresh context
 
-1. Rules read once at the start of a session melt as the context fills and is compacted: a long
-   session holds a retelling of the canon. So the agent re-reads the canon core on four triggers —
-   an hour of live work, the start of a heavy task, a compaction or a long pause, and the ritual
-   points (`/resume`, `/refresh-context`, every iteration of the loops).
-2. A refresh is a verifiable act. Its witness has two halves and both are required:
-   the marker `.kaif/refresh-marker.json` (the moment, what was re-read, which trigger) and an
-   acceptance quote in the chat — one concrete line out of what was re-read, relevant to the task
-   in hand. A marker without a quote is fraud of the same class as a false `[TESTED]`.
-3. The agent learns its own machine from its own probes: the environment
-   dossier in `AGENT_GUIDE.md` records what the shells, the toolchain and the encodings actually
-   are, keeps the probe command next to every fact, and declares facts older than four weeks to be
-   hypotheses again.
-4. The fresh-context hooks find the project root when the agent has gone into a subfolder too: a
-   hook's reminder concerns the project the agent works in.
+1. On entry, `$resume` reads the core documents and lists the registered work areas. The maps and work-area notes provide the details needed for a particular task.
+2. When a working chat needs a focused refresh, the agent names the rules relevant to its current decision and reads those sections. It records which documents it read and quotes a relevant line.
+3. In Codex, the first measured 75 % ends automatic refresh for that chat. Explicit requests from the owner still apply. The next chat starts with its own context policy.
+4. When a work area is registered, the agent reads its notes before the corresponding operation and records new findings before a normal handover.
 
 ## 6. Updating, forking, removing
 
 ### 6.1. Basic provisions
 
-1. Updates are mechanical and respectful: `npm run kaif:update` (or
-   `node .kaif/kaif-core.mjs update`) fetches the latest machinery and classifies every framework
-   file by provenance. A file never touched locally refreshes wholesale; a file adapted or
-   localized goes through the module-by-module merge — local modules stay local, untouched
-   upstream modules take the new template text silently, and a module lands in the short
-   `KAIF_UPDATE_TASK.md` (with a ready diff) only where upstream actually changed under local
-   edits.
-2. The owner's content — `GOAL.md`, `STATUS.md`, the knowledge directories — is never in scope.
-3. The update closes with the same guarantees as a fresh install (section 3.4) and leaves a
-   receipt in `.kaif/last-update.json`.
-4. The update task `KAIF_UPDATE_TASK.md` lists the places of the project that still refer to
-   KAIF skills and hooks that were removed or moved, and the update brings the context pointers of
-   the other agent systems to this release's text: `AGENTS.md`, `CLAUDE.md`, the Cline and Zoo
-   Code rules. In an update across several versions the project's own edits are marked with the
-   line "with local edits", and `update-verify` names them as the project's edits.
-5. The rule changes of a release are accepted with the version: the update task does not put them
-   to the owner as questions and names them in the field report.
+1. In a deployed project, tell the agent *“Update KAIF to the latest stable release.”* The updater uses a versioned bundle and records what it replaced, added, kept, or merged.
+2. For a populated project, rehearse the update on a copy. Use the same release files for the working update and supply the rehearsal receipt when asked.
+3. The update preserves project documents and compatible local adaptations. When a release rule conflicts with local KAIF behavior, the agent gathers each conflict in one review. For every choice, it explains what the project does today, what the release brings, and what you would see after applying it. You decide which rule applies.
+4. The agent keeps marked conflicts open in `KAIF_UPDATE_TASK.md`. After your decisions are recorded and applied, `update-verify` finishes the update, records the receipt, and removes the installation files.
+5. When updating from 2.9, the old task can describe relocated skills as removed. Check `.kaif/skills-canonical/` and let the fresh core finish the migration before changing local references. The verified manifest retains the mirror inventory after cleanup.
 
 ### 6.2. The handles
 
@@ -432,9 +315,7 @@ Table 4 — The `npm run kaif:*` handles
 
 ### 6.3. Updating old deployments
 
-Drop the fresh thin `KAIF.md` on top of a pre-1.5 deployment and ask the agent for an update. The
-installer detects the existing deployment and adopts everything it finds as local; the owner's
-content survives such an update byte-for-byte.
+For a deployment older than 1.5, place a fresh `KAIF.md` in the project root and ask the agent to update it. When available, give the installer the baseline from the installed version so it can compare the old templates with your project and the incoming files. The updater treats files without an available baseline as local work and names that path in its output.
 
 ## 7. Spheres, agent systems, languages
 
@@ -447,36 +328,17 @@ science · design · business; a new sphere is authored at deploy time from the 
 
 ### 7.2. Agent systems
 
-The canonical skill set lives in `.kaif/skills-canonical/`. Each selected system receives its copy:
-Claude Code (`.claude/skills/`) · Codex (`.agents/skills/`) · Kimi Code (`.kimi-code/skills/`, `/skill:<name>`) ·
-Grok Build (`.grok/skills/`) · Cline (`.cline/skills/`) · Zoo Code (`.roo/commands/`) — plus the universal
-`AGENTS.md`; Cursor/Copilot/Windsurf ride the fallback.
-On the RC1 pilot, Codex reads project skills from `.agents/skills/` and invokes them with `$<name>`. Install and update tasks merge 16 registrations into `.codex/hooks.json`. Review the registrations in Codex Settings → Hooks before checking delivery in a fresh chat.
+**Codex for VS Code on Windows** is the primary target of KAIF 2.10. Codex discovers project skills in `.agents/skills/` and calls them with `$<name>`. Installation and update register 18 project hooks when no work areas are configured. Select the workspace spelling approved in Codex if drive-letter case makes the same folder appear with different trust states.
 
-The paused Kimi adapter’s copies carry valid folded YAML descriptions, complete localized trigger text and portable
-`${KIMI_SKILL_DIR}` resources. Their optional hooks are connected by `wire-hooks --kimi` through one
-user-level dispatcher, with a backup and `kimi doctor config` validation; a new or reloaded session
-then runs each project's own hook scripts from any subfolder.
-The refresh-hooks module carries sample hook configurations only for the harnesses whose hook
-contract was read off live vendor documentation: Codex, Cursor, Copilot, Antigravity; Grok Build
-matches the Claude Code contract and needs no sample of its own. Where a vendor has no hook
-mechanism, the module says so in one line instead of guessing a path.
+The installer also prepares skill copies for Claude Code, Kimi Code, Grok Build, Cline, and Zoo Code. A universal `AGENTS.md` provides instructions for clients that use it. The Kimi Code adapter is WIP and development is paused. A long Kimi chat can compact before its handover is complete.
 
 <a id="lang-en"></a>
 
 ### 7.3. Languages
 
-The framework's sources are English. On deploy the machinery localizes the owner-facing documents
-(`GOAL.md`, `KAIF_FRAMEWORK.md`, the directory READMEs) from prebuilt packs — ten languages: en,
-ru, zh-Hans, es, hi, ar, pt, fr, de, ja — and appends trigger aliases in the owner's language to
-every skill. Agent-internal documents stay English by design. Other languages degrade honestly:
-English plus a translation item in the adaptation task.
+English and Russian are the maintained languages. During installation, specify the language you use with the agent. The installer uses a language pack for owner-facing files and adds matching trigger phrases to the skills.
 
-Since 2.3 two packs are maintained: en and ru. The other eight are frozen at their full 2.2
-state — they stay in the delivery, deploy exactly as before and are pinned byte-exact by a
-guard, but they receive no updates. The reason is practical: nine parallel packs are heavy to
-maintain and do not yet pay for themselves. A frozen pack is revived on community demand — open
-an issue.
+The other eight packs remain at their published 2.2 translations. The agent can handle additional translation work during adaptation.
 
 ## 8. Reference
 
@@ -506,7 +368,7 @@ Table 5 — Versions
 | v2.7 | Audited KAIF | 2026-09-18 | The agent's records become checkable: the owner's word is a quote and the agent's word is signed, a question to the owner is asked after a search through his prior answers, "test" means a functional run and every executed run leaves a report, the owner's text is written by his voice portrait, the owner's page keeps his answer, a falsehood is corrected where it stands, a lesson repeated twice goes red, and the size budget of the documents the agent re-reads at the start of a session counts the lines the project wrote. |
 | v2.8 | Noble KAIF | 2026-09-26 | KAIF becomes lighter and hears the owner: the agent answers the owner's word while it works and keeps working, the owner's answered decisions come before the plan, the owner's question page saves answers one at a time, the update loses nothing silently, the scanners see the project as git sees it, the canon keeps every rule and hands the stories behind its rules to the reference `KAIF_REFERENCE.md`, and a tester's bug report gets a required shape, with "not reproduced" written only after a hunt of at least three variants. |
 | v2.9 | Distilled KAIF | 2026-10-16 | A new version's delivery is wired and accepted at once: the install and update tasks wire the reminders themselves, the rule changes of a release are accepted without an interview; the agent answers a message the owner writes while it works in the chat at once and goes on with the work it started. The update names the places of the project that refer to removed skills and hooks, brings the pointers of the other agent systems up to date and, in an update across several versions, marks the project's own edits. The owner's question page behaves as he expects; a question to the owner is short; to a question under the word `resume` the agent answers and starts no work beyond it; the attribution linter keeps the owner's private files out of a shared commit; for git one command does one action. |
-| v2.10-rc1 | Confronted KAIF | Pilot | Codex for VS Code on Windows is the primary target. Install and update tasks register 16 project hooks. The pilot checks skill discovery, hook delivery and handover in a fresh Codex chat. Kimi Code integration is paused (WIP). |
+| v2.10 | Confronted KAIF | 2026-12-05 | Codex for VS Code on Windows, measured chat handover, work-area knowledge, and owner review of conflicting local rules. |
 
 ### 8.2. Repository layout
 
@@ -556,16 +418,12 @@ artifacts are never hand-edited.
 
 ### 8.4. Limitations of the current version
 
-1. Localization covers the owner-facing documents and skill trigger aliases (ten languages); the
-   canon and skill bodies are English by design.
-2. Native skills are generated for six agent systems; other harnesses (Cursor, Copilot,
-   Windsurf) ride the universal `AGENTS.md` fallback without native skill files.
-3. The sandbox polygon (28 suites) verifies the deploy/update machinery; the methodology itself is
-   verified by field reports, not by the polygon.
-4. Discipline is enforced by documents and rituals; without the optional tool modules and hooks
-   there is no runtime enforcement — an agent that skips `/resume` works without the canon.
+1. The release acceptance path is Codex for VS Code on Windows. The Kimi Code adapter is WIP. Automatic opening of a fresh VS Code chat is outside the release.
+2. Skill copies and hook coverage depend on the agent system. The [hook guide](framework/hooks/README.md) lists the supported events and the setup for each client.
+3. The sandbox polygon (28 suites) exercises installation, updates, and the shipped mechanics. Live chat behavior is checked in a trusted Codex thread.
+4. English and Russian are maintained. The other language packs retain their published translations and trigger aliases.
 5. The delivery holds 14 documents + 7 READMEs + 38 skills + 1 unpacker = 60 embedded files;
-   198 bundle blocks; 849 modules.
+   200 bundle blocks; 849 modules.
 
 ## License
 
@@ -599,20 +457,19 @@ Use it, copy it, modify it, ship it — including on the framework's own project
   <a href="#1-общие-сведения">Общие сведения</a> · <a href="#2-установка">Установка</a> · <a href="#3-устройство-развёрнутого-фреймворка">Устройство</a> · <a href="#4-навыки">Навыки</a> · <a href="#5-работа-над-проектом">Работа</a> · <a href="#6-обновление-форк-удаление">Обновление</a> · <a href="#8-справочные-сведения">Справка</a>
 </p>
 
-**КАИФ — Криник АИ Фреймворк — контекстоустойчивый фундаментальный стратегическо-операционный методологический фреймворк для ИИ-агентов: устойчивость к потере контекста и дисциплина автономности.**
+**Krinik AI Framework (KAIF)** помогает ИИ-агенту вести проект от одного чата к другому. Агент записывает в репозитории устройство проекта, принятые решения, результаты проверок и работу, которую предстоит продолжить.
 
-KAIF — это агентный харнесс (обвязка): рабочее окружение вокруг модели, которое даёт ей вести
-долгую задачу через инструменты, шаги и сессии. В KAIF харнесс — это markdown: документы, ритуалы
-и стражи, которые агент читает и ведёт.
+Основная система версии 2.10 — **Codex в VS Code на Windows**. Команда `$resume` возвращает агенту правила проекта и эстафету прошлого чата. Когда агент берётся за конкретную часть проекта, он обращается к заметкам по этому направлению.
 
-История проекта живёт в [релизах](https://github.com/MikalaiKryvusha/KAIF/releases) и в
-разделе 8.1.
+<a href="reports/RELEASE_NOTES_2.10.md">Изменения версии</a> · [Скачать выпуски](https://github.com/MikalaiKryvusha/KAIF/releases)
+
+Контроль окна оставляет время на эстафету. Новый чат начинает работу с записей проекта. Автосжатие расходует токены, и его запрос до передачи дел означает сбой управления окном.
 
 <p align="center">
-  <img src="assets/kaif-2.10-release-ru.webp" alt="KAIF 2.10 — Confronted KAIF. Адаптации для Codex и Kimi Code, компактный вход и знания по направлениям." width="840">
+  <img src="assets/kaif-2.10-release-ru.webp" alt="KAIF 2.10 — Confronted KAIF. Codex, эстафета между чатами, знания по направлениям и согласование местных правил." width="840">
 </p>
 
-<p align="center"><strong>Версия 2.10 — Confronted KAIF</strong> · 22.11.2026</p>
+<p align="center"><strong>Версия 2.10 — Confronted KAIF</strong> · 05.12.2026</p>
 
 > KAIF стал командным. Команда ИИ-агентов, каждый из которых принимает на себя роль
 > профессионала-эксперта, разрабатывает ваш проект по технологии git worktree. В нескольких окнах
@@ -635,25 +492,13 @@ KAIF — это агентный харнесс (обвязка): рабочее
 
 ### 1.1. Основные положения
 
-1. KAIF (Krinik AI Framework) — методологический фреймворк для ИИ-агентов: внешняя память и
-   дисциплина проекта, упакованные в markdown-файлы, которые агент читает и ведёт.
-2. Кода во фреймворке нет. Фреймворк — рабочий процесс, записанный файлами: ключевые документы,
-   конвенции директорий и повторяемые навыки. Он подходит любому языку, любому стеку и любой
-   сфере — программированию, науке, дизайну, бизнесу.
-3. Индустрия сошлась на формуле для этого слоя: агент = модель + харнесс. Так как модели
-   сравнялись по качеству, большую часть работы теперь делает харнесс вокруг модели. KAIF — внешний
-   харнесс, собранный в markdown: он переносится между агентскими системами.
-4. Фреймворк лечит два хронических отказа ИИ-агентов. Потеря контекста: без внешней памяти каждая
-   новая сессия заново открывает архитектуру, решения и недоделанную работу. Дрейф: агент,
-   оставленный без присмотра, либо буксует, либо берётся за решения, которые принимать не вправе.
-5. Человек остаётся визионером, агент исполняет. Решения, которые формируют продукт (бренд, UX,
-   архитектура, нейминг), владелец принимает через документы интервью; всё, что дёшево откатить,
-   агент решает сам.
-6. Сырому доверия нет. Работа идёт по fable-циклу, всё созданное несёт маркер тест-статуса
-   (`[NOT-TESTED]` / `[TESTED: …]`), а состязательный судья перепроверяет заявления, прежде чем
-   работу засчитают сделанной.
-7. У фреймворка полный жизненный цикл: развёртывание → обновление → форк → удаление. Обновление
-   идёт механически и уважает каждую локальную правку (раздел 6).
+1. KAIF задаёт порядок работы агента. Правила, решения владельца, состояние проекта и накопленные знания хранятся в файлах Markdown между чатами.
+2. Владелец формулирует цель в `GOAL.md`. Агент поддерживает в актуальном состоянии план и карты проекта и записывает то, что выяснил по ходу работы.
+3. Навыки задают порядок работы от входа в чат до передачи эстафеты. Агент знает, как начать чат, выполнить задачу, проверить результат, получить решение владельца и сохранить эстафету.
+4. При установке проект получает документы, навыки и обработчики событий для совместимых систем. Проект может адаптировать их под свой язык, технологии и предметную область.
+5. Владелец определяет цели и облик продукта. Агент готовит необходимые для выбора сведения и выполняет работу по принятым решениям.
+6. Для существенного изменения агент задаёт наблюдаемые критерии приёмки, записывает команду и результат прогона. Ревью сверяет заявления с наблюдениями.
+7. KAIF можно установить, обновлять вместе с проектом, вести в своей ветке развития и удалить при необходимости.
 
 <p align="center">
   <picture>
@@ -665,85 +510,40 @@ KAIF — это агентный харнесс (обвязка): рабочее
 
 ### 1.2. Термины
 
-- **Развёртывание** — проект, в который распакован фреймворк; фиксируется в `.kaif/kaif.json`.
-- **Владелец** — человек, которому принадлежит проект; визионер. Владелец заполняет `GOAL.md`,
-  отвечает на интервью и выносит вердикты по вопросам класса «вкус».
-- **Агент** — ИИ-система, работающая в проекте (Claude или любая другая); исполнитель.
-- **Навык** — повторяемый ритуал, который агент выполняет по команде (`/resume`, `/release`, …);
-  глаголы работы над проектом. Полный набор — Таблица 3.
-- **Сфера** — библиотека предметной области (программирование, наука, дизайн, бизнес). Она
-  подгоняет дисциплину фреймворка под терминологию, правила свидетельств и таблицу фродов этого
-  домена.
-- **Канон** — обязывающие документы развёртывания (Таблица 1); при расхождении канона и
-  импровизации побеждает канон.
+- **Развёртывание** — проект с установленным KAIF. Настройки хранятся в `.kaif/kaif.json`.
+- **Владелец** — человек, который определяет цель и принимает решения о развитии проекта.
+- **Агент** — ИИ-система, которая планирует, выполняет и проверяет работу в репозитории.
+- **Навык** — именованный порядок действий. В Codex команда `$resume` запускает вход в проект.
+- **Сфера** — библиотека терминов и способов проверки для предметной области.
+- **Канон** — документы проекта, которые задают правила работы агента.
 
 ### 1.3. Границы применения
 
-1. Фреймворк работает на когнитивных проектах, которые ведёт ИИ-агент под человеком-владельцем.
-   Runtime-библиотекой он не служит: внутри целевого продукта ничего не исполняется.
-2. Дисциплину держат документы, ритуалы и опциональные машинные стражи. Память модели её не
-   держит: развёртывание, где агент не читает канон перед задачами, пользы не получает.
-3. Фреймворк не принимает решений владельца ни при какой широте делегирования: идентичность
-   (имена, слоганы, брендовые строки) и вкусовые вердикты остаются только за человеком.
+1. Агент применяет KAIF там, где он работает с репозиторием. Такой порядок подходит программным и другим проектам, которые хранят материалы в файлах.
+2. Проект сохраняет собственные средства сборки, запуска и тестирования. KAIF описывает порядок их применения и предоставляет инструменты своей установки и проверки.
+3. Владелец определяет облик, направление развития и решения, которые зависят от его вкуса.
 
 ## 2. Установка
 
 ### 2.1. Основные положения
 
-1. Вход один — файл **[`KAIF.md`](KAIF.md)** (15 КБ). Агент читает его и выполняет три шага
-   бутстрапа с принудительными чекпоинтами; файл скачивает установочную машинерию из этого
-   репозитория, и машинерия развёртывает всё механически.
-2. Машинерия распаковывает документы, генерирует навыки сразу для шести агентских систем,
-   локализует документы владельца, подключает указатели автоконтекста, сверяет себя по
-   sha256-манифесту и самоочищается. Единственная когнитивная работа агента — короткое задание
-   `KAIF_ADAPTATION_TASK.md`: изучить проект, заполнить карты, вывести план.
-3. Агент читает `KAIF.md` в 15 КБ. Полное ядро весит 700 КБ, и тонкая установка избавляет агента
-   от его чтения.
+1. Для установки возьмите [`KAIF.md`](KAIF.md). Для сетевого пути нужны Node.js и доступ к файлам выпуска.
+2. Установщик сверяет файлы выпуска по SHA-256, распаковывает документы и навыки, затем создаёт копии навыков для выбранных агентских систем.
+3. Агент выполняет задание адаптации по материалам репозитория. Он находит команды сборки и проверок, заполняет карты и записывает ближайший шаг.
 
 <a id="tested-ru"></a>
 
 ### 2.2. Порядок установки
 
-1. Положите [`KAIF.md`](KAIF.md) в корень проекта.
-2. Скажите агенту — своими словами. Годится любая из просьб, и каждая говорит своё:
-
-   > *«Разверни KAIF из KAIF.md»* — простая. Поставка на английском, привязка к origin.
-
-   > *«Разверни KAIF из KAIF.md, мой рабочий язык русский»* — документы, которые читаете и
-   > заполняете вы, выйдут на вашем языке; сама поставка остаётся английской.
-
-   > *«Разверни KAIF из KAIF.md, цель проекта я уже написал в GOAL.md»* — агент прочитает вашу
-   > цель и не будет спрашивать о ней после установки.
-
-   > *«Разверни KAIF из KAIF.md в анонимном режиме»* — без привязки к origin и без упоминаний автора.
-
-   Агенту понадобятся рабочий Node.js и доступ в сеть к этому репозиторию.
-3. Одобрите запуск установщика, если харнесс агента об этом спросит. Он срабатывает на «скачай и
-   исполни» и спрашивает один раз; установщик сверяет каждый скачанный файл с
-   `kaif-manifest.json` по sha256 ещё до запуска.
-4. На этом ваша часть кончается — дальше KAIF ставит себя сам. По заданию установки агент
-   подключает напоминания (хуки свежего контекста, раздел 3.4). Сводка установки называет агенту
-   файлы KAIF, которые прячет `.gitignore` вашего проекта (первый коммит оставил бы их за бортом),
-   и для каждого — правило, которое его прячет, и лекарство. Если папка проекта без git, сводка
-   велит агенту выполнить `git init` и закоммитить ваши собственные файлы как есть до коммита
-   файлов KAIF.
-5. После установки агент спросит об одном — о цели вашего проекта, если `GOAL.md` не был написан
-   вами заранее, до установки KAIF. `GOAL.md` нужен, чтобы ваш ИИ-агент понимал, над каким
-   проектом идёт работа и чего вы хотите достичь в итоге. Этот вопрос — о том, как адаптировать
-   KAIF под ваш проект.
-
-<sub>Установка по умолчанию привязана к origin — именно этим работают проверка версии, уважительные
-обновления и петля полевых отчётов. Нужно развернуть без привязки к origin — скажите агенту на
-шаге 2: *«Разверни KAIF из KAIF.md в анонимном режиме»*. Такое развёртывание не несёт ни трекинга
-origin, ни упоминаний автора (привязанные к origin навыки пропускаются, записка автора вырезается
-механически, финальный греп-гейт не даёт завершиться, пока остаётся утечка идентичности) и
-отказывается обновляться по сети. Обновление никогда не переводит развёртывание из режима в
-режим.</sub>
+1. Скачайте [`KAIF.md`](https://github.com/MikalaiKryvusha/KAIF/releases/latest/download/KAIF.md) и положите файл в корень проекта.
+2. Откройте проект в Codex для VS Code на Windows. Попросите агента установить KAIF. Например, *«Установи KAIF из KAIF.md для Codex. Мой рабочий язык русский. Прочитай GOAL.md, если он есть»*. В той же просьбе можно указать анонимный режим.
+3. Просмотрите запрос на запуск установщика, если агентская система его покажет. Когда агент подключит проектные хуки, одобрите их в **Codex Settings → Hooks**.
+4. Откройте новый чат в той же доверенной папке. Вызовите `$resume`. Для проверки хуков попросите агента выполнить `node .kaif/hooks/context-window.mjs --alive`. Команда покажет, получил ли текущий чат событие хука.
+5. Запишите цель в `GOAL.md`, если она уже сформулирована. Агент использует её для плана и карт проекта.
 
 ### 2.3. Офлайн-установка
 
-К каждому релизу прикладывается **`KAIF-FULL.md`** — классическое самодостаточное ядро. Оно
-распаковывается без сети; это объявленное подмножество полной поставки — языковые пакеты, библиотеки сфер и справочные шаблоны навыков приезжают только сетевым путём. При наличии сети предпочтителен тонкий путь.
+Если сеть недоступна, скачайте [`KAIF-FULL.md`](https://github.com/MikalaiKryvusha/KAIF/releases/latest/download/KAIF-FULL.md) заранее и попросите агента развернуть KAIF из этого файла. Он содержит основную процедуру и шаблоны. Дополнительные модули, языковые пакеты и справки навыков входят в сетевой комплект.
 
 ## 3. Устройство развёрнутого фреймворка
 
@@ -808,29 +608,13 @@ origin, ни упоминаний автора (привязанные к origin
 
 ### 3.4. Механика
 
-1. В `.kaif/` находятся маркер развёртывания (`kaif.json`), машинерия (`kaif-core.mjs`, на которой
-   держатся ручки `npm run kaif:*`), библиотеки сфер и поставляемые шаблоны (например, скелет
-   портрета голоса владельца `_owner-voice-template.md`).
-2. Машинерия разбирает каждый развёрнутый файл по происхождению: template-sha помнит, каким был
-   шаблон, disk-sha — каков файл сейчас. По этому разбору обновление (раздел 6) и сливает файлы,
-   модуль за модулем.
-3. Обновление завершается проверкой `update-verify`: посистемные копии навыков ресинкаются с
-   канонических `.kaif/skills-canonical/`, плейсхолдеры пересканируются, маркер развёртывания
-   самовосстанавливается, и рядом остаётся расписка `.kaif/last-update.json`.
-4. В `.kaif/hooks/` лежит модуль **refresh-hooks** для харнессов с lifecycle-хуками: приказ
-   перечитать канон после сжатия контекста, таймер возраста маркера освежения, мягкий страж
-   `STATUS.md` раз в сессию и приказ исполнить `/resume`, когда сообщение владельца открывается
-   словом `resume`. Задания установки и обновления подключают модуль командой `wire-hooks`;
-   владелец отказывается от хуков ключом `"hooks": "off"` в `.kaif/kaif.json`, и развёртывание
-   без хуков не краснеет ни на одном гейте. Если владелец пишет сообщение посреди работы агента,
-   агент сразу отвечает в чате и продолжает начатую работу. Агент останавливается по просьбе
-   владельца.
-5. Модуль также записывает время по часам машины, вводит субагентов через канон проекта, ведёт
-   знания и тестовый долг, сохраняет прощание закрывающего чата и следит за четырьмя ступенями
-   контекстного окна. Общие значения по умолчанию: 75 % — предупреждение · 80 % — логический срез ·
-   85 % — мягкое закрытие · 92 % — срочное закрытие. Kimi Code использует 70/75/80/90 % от точки
-   собственного сжатия. Вход в мягкое закрытие не засчитывается как вход в срочное. После входа
-   в срочное закрытие проходят только файлы эстафеты и git-команды.
+1. Файл `.kaif/kaif.json` описывает развёртывание проекта. Команда `.kaif/kaif-core.mjs` устанавливает, проверяет, синхронизирует и обновляет KAIF. Реестр развёртывания хранит список файлов и контрольные суммы.
+2. Канонические навыки находятся в `.kaif/skills-canonical/`. Правьте исходные файлы в этом каталоге и выполняйте `node .kaif/kaif-core.mjs sync`, чтобы обновить копии выбранных систем.
+3. Проектные хуки Codex регистрируются в `.codex/hooks.json`. Установка и обновление сохраняют пользовательские регистрации. Отключение хуков проекта задаётся через `"hooks": "off"` в `.kaif/kaif.json`.
+4. Контроллер Codex берёт расход окна из журнала текущего чата. На 75 % он предупреждает и отключает автоматическое перечитывание канона. На 80 % агент завершает текущий участок, на 85 % начинает мягкое закрытие, на 90 % ускоряет эстафету, на 95 % переходит к срочному закрытию.
+5. При обычной остановке агент получает напоминание о невыполненных проверках. В срочной эстафете он передаёт этот долг следующему чату. После сохранения эстафеты проверки остановки дают чату завершиться.
+
+При закрытии хук пропускает операции эстафеты и ограничивает обычную работу. Если Codex первым запрашивает автосжатие, резервный хук останавливает запрос и сообщает, сохранил ли агент эстафету.
 
 ## 4. Навыки
 
@@ -890,10 +674,9 @@ origin, ни упоминаний автора (привязанные к origin
 
 ### 5.1. Цикл сессии
 
-Сессия начинается с `/resume` (агент читает канон и выбирает одно главное), проходит через работу
-с верификацией и завершается `/pause` (мягкая парковка) или `/end-chat-soft` (полное закрытие с
-эстафетой). Состояние переносится файлами, не чатом: следующая сессия начинается с пустого
-контекста и продуктивна сразу.
+В Codex начните чат командой `$resume`. Агент прочитает последнее прощание, документы ядра и указатель зарегистрированных направлений. Дальнейшую работу задаёт просьба владельца. По ходу работы агент читает заметки о нужной части проекта и записывает в них новые сведения.
+
+Вызовите `$pause`, чтобы приостановить работу в текущем чате. Вызовите `$end-chat-soft`, чтобы закончить чат и записать следующий шаг в `STATUS.md` и прощальном сообщении. Затем откройте новый чат и вызовите `$resume`.
 
 <p align="center">
   <picture>
@@ -905,36 +688,18 @@ origin, ни упоминаний автора (привязанные к origin
 
 ### 5.2. Роли и интервью
 
-1. Владелец — визионер: заполняет `GOAL.md`, кладёт идеи в `ideas/`, отвечает на интервью,
-   выносит вкусовые вердикты. Агент — исполнитель: за ним всё остальное.
-2. Всё, чего агент хочет ОТ владельца (развилка, вычитка, одобрение, ответ), живёт только в
-   `interviews/`; вопросы закрытые A/B/C/D с рекомендацией первой, и владелец отвечает прямо в
-   документе. Ответ на отрендеренной странице, в документе или в чате обладает равной силой и
-   фиксируется с автором и временем.
-3. Письменный голос владельца воспроизводим: `/owner-voice` снимает стилометрический портрет с
-   собственных текстов владельца в `AUTHOR_STYLOMETRY.md` (опциональный канон-файл в корне), и
-   ИИ-текст в артефактах владельца дальше держится по нему.
-4. Вопрос владельцу короткий: одна развилка — один вопрос, предмет решения приведён внутри вопроса.
-   Страница вопросов ведёт себя так, как ждёт владелец: повторное нажатие на выбранный вариант
-   отменяет выбор, абзац документа, разбитый переносами строк, показывается одним абзацем, в ответе
-   владельца работает перенос строки.
+1. Владелец задаёт цель. Агент переводит её в план и проверяет результат по запросу владельца.
+2. Для решения агент собирает сведения и показывает короткий сценарий для каждого варианта. Ответы хранятся в каталоге проекта `interviews/`.
+3. Навык `/owner-voice` позволяет описать стиль владельца по его текстам. Агент использует портрет для документов, которые владелец подписывает.
+4. Страницы согласований показывают варианты и изображения, записывают ответы и позволяют агенту восстановить решение в следующем чате.
 
 ### 5.3. Автономные циклы
 
-Если владелец отсутствует, агент перемалывает беклог автономно: `/dayloop` (со сводками),
-`/nightloop` (утренний отчёт), `/autoloop` (длинная серия) или `/guarded-loop` (под внешним
-сторожем с heartbeat-файлом — зависший чат не убьёт прогон молча). Каждый пункт завершается
-обязательным judge-проходом; заметка владельца на бегу уходит в беклог, а не переключает задачу.
+Вызовите `$autoloop`, `$dayloop` или `$nightloop`, чтобы поручить агенту серию согласованных задач. Каждая задача заканчивается проверкой результата. При настроенном внешнем стороже `$guarded-loop` записывает для него ход работы. Когда окно Codex приближается к пределу, контроллер предлагает агенту подготовить эстафету.
 
 ### 5.4. Дисциплина исполнения
 
-Любую нетривиальную задачу агент ведёт по fable-циклу: классифицируй запрос → определи «готово» →
-собери свидетельства → реши → действуй хирургически → проверь наблюдением → доложи
-результатом-вперёд, с принудительными артефактами на точках решения. Когда работа объявлена
-завершённой (своя или чужая), `/fable-judge` состязательно перепроверяет заявления, прежде чем
-работу засчитают сделанной. С git агент работает по правилу «одна команда — одно действие»:
-`git add`, коммит и пуш идут отдельными вызовами: цепочку команд, склеенную через `&&`,
-классификатор разрешений авторежима отклоняет.
+Для существенной задачи агент определяет критерий готовности, собирает сведения, делает правку и выполняет нужные проверки. Перед отчётом он записывает наблюдения. Независимый ревьюер повторяет проверки, от которых зависит результат. Режим `$strict-code-review` включает проверку изменённого поведения с учётом всего проекта.
 
 <a id="guardrails-ru"></a>
 
@@ -951,42 +716,20 @@ origin, ни упоминаний автора (привязанные к origin
 
 ### 5.6. Свежий контекст
 
-1. Агент перечитывает ядро канона по четырём триггерам: час живой работы, старт тяжёлой задачи,
-   сжатие контекста или длинный простой, точки ритуалов (`/resume`, `/refresh-context`, каждая
-   итерация циклов). Перечитывание нужно, так как правила, прочитанные один раз на старте сессии,
-   тают по мере заполнения и сжатия контекста: длинная сессия держит в голове пересказ канона.
-2. Освежение — проверяемое действие. Свидетельство двухчастное, и обе части обязательны: маркер
-   `.kaif/refresh-marker.json` (момент, что перечитано, какой триггер) и цитата-приёмка в чате —
-   одна конкретная строка из перечитанного, относящаяся к задаче в работе. Маркер без цитаты —
-   фрод того же класса, что ложный `[TESTED]`.
-3. Агент знает свою машину из собственных проб: досье окружения в `AGENT_GUIDE.md`
-   фиксирует, чем являются шеллы, тулчейн и кодировки этой машины, держит рядом с каждым фактом
-   команду пробы и объявляет факты старше четырёх недель вновь гипотезами.
-4. Хуки свежего контекста находят корень проекта и тогда, когда агент ушёл в подпапку: напоминание
-   хука относится к проекту, в котором работает агент.
+1. При входе `$resume` читает документы ядра и перечисляет зарегистрированные направления. Карты проекта и заметки по направлениям дают сведения для конкретной задачи.
+2. Для точечного освежения агент называет правила, которые нужны для текущего решения, и читает соответствующие разделы. Он сохраняет список прочитанного и цитирует относящуюся к задаче строку.
+3. В Codex первое измеренное достижение 75 % выключает автоматическое освежение в текущем чате. Явные команды владельца действуют. У следующего чата свои показания окна.
+4. По зарегистрированному направлению агент читает заметку перед связанной операцией и дополняет её новыми сведениями перед обычной эстафетой.
 
 ## 6. Обновление, форк, удаление
 
 ### 6.1. Основные положения
 
-1. Обновление выполняется механически и уважительно: `npm run kaif:update` (или
-   `node .kaif/kaif-core.mjs update`) получает свежую машинерию и классифицирует каждый файл
-   фреймворка по происхождению. Нетронутый локально файл обновляется целиком; адаптированный или
-   локализованный проходит помодульное слияние — локальные модули остаются локальными, не
-   тронутые локально модули апстрима молча получают новый текст шаблона, и модуль попадает в
-   короткое задание `KAIF_UPDATE_TASK.md` (с готовым диффом) только там, где апстрим действительно
-   изменился под локальными правками.
-2. Содержимое владельца — `GOAL.md`, `STATUS.md`, директории знаний — в объём обновления не
-   входит никогда.
-3. Обновление завершается теми же гарантиями, что и свежая установка (раздел 3.4), и оставляет
-   расписку `.kaif/last-update.json`.
-4. Задание обновления `KAIF_UPDATE_TASK.md` перечисляет места проекта, которые ещё ссылаются на
-   удалённые или перенесённые навыки и хуки KAIF, и обновление приводит к тексту выпуска указатели
-   контекста других агентских систем: `AGENTS.md`, `CLAUDE.md`, правила Cline и Zoo Code. При
-   обновлении через несколько версий собственные правки проекта помечаются строкой «with local
-   edits», и `update-verify` называет их правками проекта.
-5. Правила новой версии принимаются вместе с версией: задание обновления не выносит их владельцу
-   вопросами и называет их в полевом отчёте.
+1. В развёрнутом проекте скажите агенту: *«Обнови KAIF до последней стабильной версии»*. Установщик использует файлы конкретного выпуска и записывает, какие файлы заменил, добавил, сохранил и объединил.
+2. Для рабочего проекта сначала выполните репетицию на копии. При обновлении оригинала используйте комплект, проверенный на репетиции. Передайте её квитанцию, если агент о ней попросит.
+3. Обновление сохраняет документы проекта и совместимые местные настройки. При конфликте правил агент показывает все спорные места в одном согласовании. В каждом случае он объясняет, как проект работает сейчас, что предлагает выпуск и какой результат даст каждый выбор. Вы решаете, какое правило будет действовать.
+4. Агент оставляет отмеченные конфликты открытыми в `KAIF_UPDATE_TASK.md`. После записи и применения ваших решений команда `update-verify` завершает проверку, сохраняет квитанцию и удаляет временные файлы установки.
+5. При обновлении с 2.9 старое задание может назвать перенесённые навыки удалёнными. Сверьте список в `.kaif/skills-canonical/` и дайте новому ядру закончить перенос перед правкой ссылок. Проверенный реестр сохраняет список зеркал после очистки.
 
 ### 6.2. Ручки
 
@@ -1003,9 +746,7 @@ origin и удаление делают свои навыки — попроси
 
 ### 6.3. Обновление старых развёртываний
 
-Положите свежий тонкий `KAIF.md` поверх развёртывания старше 1.5 и попросите агента обновиться.
-Установщик найдёт существующее развёртывание и примет всё найденное как локальное; содержимое
-владельца переживает такое обновление байт в байт.
+Для развёртывания старше 1.5 положите свежий файл `KAIF.md` в корень проекта и попросите агента обновить KAIF. Если доступен комплект установленной версии, передайте его установщику. Он сравнит прежние шаблоны, текущие файлы и новый комплект. Файлы без доступного исходного шаблона сохраняются как местные, а установщик называет этот маршрут в выводе.
 
 ## 7. Сферы, агентские системы, языки
 
@@ -1019,35 +760,17 @@ origin и удаление делают свои навыки — попроси
 
 ### 7.2. Агентские системы
 
-Канонический набор навыков живёт в `.kaif/skills-canonical/`. Каждая выбранная система получает свою копию:
-Claude Code (`.claude/skills/`) · Codex (`.agents/skills/`) · Kimi Code (`.kimi-code/skills/`, `/skill:<name>`) ·
-Grok Build (`.grok/skills/`) · Cline (`.cline/skills/`) · Zoo Code (`.roo/commands/`) — плюс универсальный
-`AGENTS.md`; Cursor, Copilot и Windsurf работают через него.
-На пилоте RC1 Codex читает навыки из `.agents/skills/` и вызывает их через `$<имя>`. Задания установки и обновления добавляют 16 регистраций в `.codex/hooks.json`. Перед проверкой доставки событий в новом чате просмотрите регистрации в настройках хуков Codex.
+**Codex для VS Code на Windows** является основной системой KAIF 2.10. Codex читает навыки в `.agents/skills/` и вызывает их через `$<имя>`. Для проекта без зарегистрированных направлений установка и обновление добавляют 18 обработчиков. Если доверие на Windows различается для двух написаний одного пути, откройте папку в том написании, которое вы одобрили в Codex.
 
-Копии навыков приостановленного адаптера Kimi несут корректные многострочные YAML-описания, полный текст локализованных триггеров и
-переносимые ресурсы `${KIMI_SKILL_DIR}`. Опциональные хуки подключаются командой `wire-hooks --kimi`
-через один пользовательский диспетчер, с резервной копией и проверкой `kimi doctor config`; новая или
-перезагруженная сессия запускает собственные скрипты каждого проекта из любой подпапки.
-Модуль refresh-hooks несёт образцы хук-конфигов только для тех харнессов, чей хук-контракт снят с
-живой вендорской документации: Codex, Cursor, Copilot, Antigravity; Grok Build совпадает с
-контрактом Claude Code и своего образца не требует. Там, где у вендора хук-механизма нет, модуль
-говорит это одной строкой вместо угаданного пути.
+Установщик также создаёт копии навыков для Claude Code, Kimi Code, Grok Build, Cline и Zoo Code. Для систем, которые читают `AGENTS.md`, предусмотрен общий файл инструкций. Адаптер Kimi Code находится в состоянии WIP, работа над ним приостановлена. Длинный чат Kimi может сжаться до передачи эстафеты.
 
 <a id="lang-ru"></a>
 
 ### 7.3. Языки
 
-Исходники фреймворка английские. При развёртывании машинерия локализует документы владельца
-(`GOAL.md`, `KAIF_FRAMEWORK.md`, README директорий) из готовых пакетов — десять языков: en, ru,
-zh-Hans, es, hi, ar, pt, fr, de, ja — и дописывает каждому навыку алиасы-триггеры на языке
-владельца. Внутренние документы агента намеренно остаются английскими. Остальные языки деградируют
-честно: английский плюс пункт перевода в задании адаптации.
+KAIF поддерживает английскую и русскую локализации. При установке укажите рабочий язык. Языковой пакет переводит документы владельца и добавляет соответствующие фразы вызова навыков.
 
-С версии 2.3 ведутся два пакета: en и ru. Остальные восемь заморожены в полном состоянии 2.2 —
-они остаются в поставке, разворачиваются как прежде и запинены побайтно стражем, но обновлений
-не получают. Причина практическая: девять параллельных пакетов тяжелы в поддержке и пока не
-окупаются. Замороженный пакет оживает по запросу сообщества — откройте issue.
+Остальные восемь пакетов сохраняют состояние переводов версии 2.2. Дополнительный перевод агент может выполнить при адаптации проекта.
 
 ## 8. Справочные сведения
 
@@ -1077,7 +800,7 @@ zh-Hans, es, hi, ar, pt, fr, de, ja — и дописывает каждому �
 | v2.7 | Audited KAIF | 18.09.2026 | Записи агента становятся проверяемыми: слово владельца цитируется, слово агента подписывается; вопрос владельцу задаётся после поиска по его прежним ответам; «тест» — это функциональный прогон, и каждый прогон оставляет отчёт; текст владельца пишется по портрету его голоса; страница владельца сохраняет его ответ; ложь исправляется там, где оставлена; урок, повторившийся дважды, краснеет; бюджет документов, которые агент перечитывает в начале сессии, считается по строкам, которые написал сам проект. |
 | v2.8 | Noble KAIF | 26.09.2026 | KAIF становится легче и слышит владельца: агент отвечает на слово владельца, пока работает, и работает дальше; отвеченные решения владельца идут раньше плана; страница вопросов владельца записывает ответы по одному; обновление ничего не теряет молча; сканеры видят проект так, как его видит git; канон держит каждое правило, истории правил переехали в пояснительную записку `KAIF_REFERENCE.md`; баг-репорт тестировщика получил обязательную форму, и «не воспроизвелось» пишется только после охоты за шагами. |
 | v2.9 | Distilled KAIF | 16.10.2026 | Поставка новой версии подключается и принимается сразу: задания установки и обновления сами подключают напоминания, правила новой версии принимаются без интервью; на сообщение владельца, написанное посреди работы, агент сразу отвечает в чате и продолжает начатую работу. Обновление называет места проекта, которые ссылаются на удалённые навыки и хуки, обновляет указатели других агентских систем и при обновлении через несколько версий помечает собственные правки проекта. Страница вопросов ведёт себя так, как ждёт владелец; вопрос владельцу короткий; на вопрос под словом `resume` агент отвечает и работу сверх ответа не начинает; линтер авторства не уносит личные файлы владельца в общий коммит; для git одна команда делает одно действие. |
-| v2.10-rc1 | Confronted KAIF | Пилот | Основная система — Codex для VS Code на Windows. Задания установки и обновления подключают 16 проектных обработчиков. На пилоте проверяются обнаружение навыков, доставка событий и передача работы в свежий чат Codex. Работы над адаптером Kimi Code приостановлены (WIP). |
+| v2.10 | Confronted KAIF | 05.12.2026 | Codex для VS Code на Windows, передача работы между чатами по замеру окна, знания по направлениям и согласование конфликтующих местных правил. |
 
 ### 8.2. Структура репозитория
 
@@ -1127,16 +850,12 @@ interviews/ homeworks/ reports/       (в каждой свой README)
 
 ### 8.4. Ограничения текущей версии
 
-1. Локализация покрывает документы владельца и алиасы-триггеры навыков (десять языков); канон и
-   тела навыков намеренно остаются английскими.
-2. Родные навыки генерируются для шести агентских систем; остальные харнессы (Cursor, Copilot,
-   Windsurf) работают через универсальный `AGENTS.md` без родных файлов навыков.
-3. Песочный полигон (28 сводов) проверяет машинерию развёртывания и обновления; сама методология
-   проверяется полевыми отчётами, не полигоном.
-4. Дисциплина держится на документах и ритуалах; без опциональных tool-модулей и хуков
-   runtime-принуждения нет — агент, пропустивший `/resume`, работает без канона.
+1. Приёмка версии проходит в Codex для VS Code на Windows. Адаптер Kimi Code находится в состоянии WIP. Новый чат VS Code открывает пользователь.
+2. Расположение навыков и состав подключаемых хуков зависят от агентской системы. События и команды подключения описаны в [руководстве по хукам](framework/hooks/README.md).
+3. Песочный полигон (28 сводов) проверяет установку, обновление и машинерию поставки. Работу хуков в чате проверяют в доверенном треде Codex.
+4. KAIF поддерживает английскую и русскую локализации. Остальные пакеты содержат ранее опубликованные переводы и фразы вызова навыков.
 5. В поставке 14 документов + 7 README + 38 навыков + 1 распаковщик = 60 встроенных файлов;
-   198 блоков бандла; 849 модулей.
+   200 блоков бандла; 849 модулей.
 
 ## Лицензия
 

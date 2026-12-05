@@ -339,7 +339,7 @@ taxonomy above) is therefore RE-READ, not remembered, at four triggers:
 4. **Ritual points:** `/resume` (the full canon pass), `/refresh-context`, and every iteration of
    the long loops (`/autoloop` · `/dayloop` · `/nightloop` · `/guarded-loop`).
 
-A COMPLETED closure closes the refresh contour too: after the farewell of `/end-chat-soft` or `/end-chat-force`, every automatic trigger above stays dormant for the rest of THAT session (later work, idle, an hour, compaction), with no canon re-read or repeated creed/prayer; new sessions refresh normally, explicit `/resume` and `/refresh-context` remain direct owner orders, and `.kaif/farewell-capture.json` → `closedSessionIds` is preserved across `StopFailure` (KAIF_REFERENCE.md §17).
+A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
 
 A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it. The witness has two parts, both mandatory:
 
@@ -1238,6 +1238,8 @@ house-rules file. Examples this framework was distilled from:>`
 ---
 
 ## The core idea
+
+Long projects continue across fresh chats. Project maps, work-area notes, `STATUS.md`, and the project history preserve what the agent needs. The agent leaves enough context to save the state and the next step before handing work to a new chat. Automatic compaction consumes tokens. An automatic compaction request before a saved handover is a failure of context control.
 
 > **If something takes a long time to build or fix, it is almost never because the task is too hard
 > or the library is broken. It is because the agent is DOING IT TOO COMPLEX — because it did NOT
@@ -2962,7 +2964,7 @@ gates (§7.5) and self-cleans the installer.
 
 Declared via `--agents` (default: claude-code, codex, kimi-code, grok-build, cline, zoo-code). The canonical
 skill set lives in `.kaif/skills-canonical/`; mirrors derive from it mechanically (`sync` command;
-`update-verify` re-syncs automatically). The primary RC1 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge 16 project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
+`update-verify` re-syncs automatically). The primary 2.10 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. The Codex monitor reserves time for the handover and intercepts automatic compaction requests. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
 `.kimi-code/skills/<name>/SKILL.md`: descriptions become folded YAML blocks (safe for `: ` and localized
 alias tails), invocations become `/skill:<name>`, resources use `${KIMI_SKILL_DIR}`, and references travel
 beside the skill. The Kimi-specific directory keeps its adapted text separate from Codex's `.agents/skills/`
@@ -3102,6 +3104,8 @@ names it, and `check` reddens the document with the weight of a two-headed docum
 restored by hand.
 
 ### 10.3 The update task
+
+Apply compatibility changes directly. For local KAIF policies that conflict with incoming behavior, keep the local behavior until the owner decides. Collect them in one review that explains both behaviors and what each choice changes. An outstanding `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>` line in `KAIF_UPDATE_TASK.md` holds the final verification open until the decision is recorded and applied.
 
 `KAIF_UPDATE_TASK.md` lists: per-module merges with diffs · whole-file merges (a
 translated-wholesale file also names its UPSTREAM path and a ready `git diff v<from> v<to> --
@@ -4478,6 +4482,14 @@ For `$refresh-context window` in Codex, run `node .kaif/hooks/context-window.mjs
 (at the KAIF origin use `framework/hooks/`). Report the measured tokens and percentage.
 Exit 1 means the measurement is below soft closure; exit 2 means no usable measurement.
 Finish this read-only request here.
+
+For an automatic refresh in Codex, run `node .kaif/hooks/codex-context.mjs --refresh-due`
+(origin: `framework/hooks/`). Exit 1 means the thread already reached 75% or saved its
+handover. Skip the ritual and continue the current task. An explicit owner request still applies.
+
+For a focused refresh before the cutoff, name the task and the guidance it needs. Use the
+project maps to locate the matching sections and read those sections. Record the actual scope
+and quote the relevant line. Steps 1–2 below define the full core refresh.
 
 1. **Re-read strategy & map:**
    - `MASTER_PLAN.md` — the master plan and phases (where we're going).
@@ -6134,7 +6146,7 @@ closure that loses the essentials is not fast, it is destructive. Three steps, m
 — `node .kaif/hooks/context-window.mjs --measure` exits 0 (1 — too early, keep working · 2 — nothing to measure: then only the owner's word
 closes) — never «the window feels full»; with hooks running, the context-window gate measures at the skill's call too.
 At the measured forced level, enter this skill instead of continuing ordinary work. A new owner message does not clear an unfinished
-closure while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish this forced handover. After entering this skill, run only the handover — never a new task, build, test suite or judge.
+closure while the window remains above the level. Save the handover before automatic compaction. If Codex reaches compaction first, report the failed context control and resume in a new chat from the last saved state. In forced closure, perform only the handover.
 
 For a window-triggered force closure in Codex, check `node .kaif/hooks/codex-context.mjs --measure-force`
 (origin: `framework/hooks/`). Exit 0 means the thread reached 95%. At 85% start soft closure and
@@ -6143,6 +6155,8 @@ at 90% expedite it. An explicit urgent closure order from the owner still applie
 ## Step 1. The handover — only what must not be lost
 
 In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
+
+Run `node .kaif/hooks/test-after-code.mjs --status` if the testing hook is installed (origin: `framework/hooks/`). Record every outstanding file and its next check in `STATUS.md`. Leave the stored debt for the next chat.
 
 When work areas are registered, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` and copy the full lines for open checks into `STATUS.md`. Include their next action.
 
@@ -6236,13 +6250,9 @@ Run the closing as the skill where the agent system knows it — with hooks runn
 denies an early one; an agent system can withhold the project's hooks and skills from a session (a folder it does not trust), and then
 this step IS the gate. «The window feels full» is not a measurement: a session closed «by the window» at 53 % (KAIF 2.10).
 Once the measured window reaches the closing level, do not take another task in this chat: enter this closure and finish it. A new owner
-message does not clear that obligation while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish the forced handover.
+message does not clear that obligation while the window remains above the level. Save the handover before automatic compaction. If Codex reaches compaction first, report the failed context control and resume in a new chat from the last saved state.
 
 ## Phase A. The advance order — keep working to a natural cut
-
-In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
-
-When the project registers work areas, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` before saving the handover. Close each current-session check through its notes or a reasoned repeat, using the hook's session ID if requested.
 
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
@@ -6262,6 +6272,12 @@ Run the steps **in order**, narrate briefly. Don't skip steps. A step fails — 
 human, don't continue blindly.
 
 ### Step 1. Record status & the handover in STATUS.md
+
+**Expedited Codex close at 90%.** Follow this branch as soon as the monitor asks you to expedite, even if an earlier soft-closure step is underway. Run `--begin-handoff` if needed, then save `STATUS.md` and the farewell with the patch tool. Record unfinished testing, work-area notes, and skipped closing checks in `STATUS.md` for the next chat. Run `--handoff` after saving both files. Add `--defer-knowledge` when open work-area checks remain and you have recorded them. Finish this chat after handoff. At 95% follow the forced closing skill.
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`). At 90% expedite this handover and use `node .kaif/hooks/test-after-code.mjs --status` to record outstanding tests and their next checks in `STATUS.md`.
+
+When the project registers work areas, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` before saving the handover. Close each current-session check through its notes or a reasoned repeat, using the hook's session ID if requested.
 
 Update `STATUS.md`:
 - **What was done in this chat** — concrete, tied to bugs/features and files.
@@ -6544,7 +6560,7 @@ Target: the most recent completed piece of work in this conversation, or whateve
    - **Early finish (KAIF 2.5).** Since 2.10 (origin #174 · #185): a turn kept open before the named time by a command whose only effect is the clock (`until … date …; sleep`) is this fraud too, and so is a state of a screen or a device claimed after a wait on a proxy with no frame read after the action. In a guarded loop the armed boundary is machine-readable (`armed until <ISO>` in the first pulse, `.kaif/guarded-loop.json`); a `run complete` pulse earlier than `until` with a non-empty pool — or closing ceremonies started before the `BOUNDARY:` line was printed — is fraud of the false-`[TESTED]` class: 25 of 60 ordered minutes were silently undelivered under a fulfilled-looking pulse (origin issue #30). Since 2.8 (origin issue #96) the same in `/end-chat-soft`, `/dayloop`, `/nightloop` and `/autoloop` when the owner named an end time: a close with no `BOUNDARY:` line whose `now` came from a clock probe in the same call, a verdict about the named hour ("time is up", "did not make it") with no probe behind it, and any stamp of a moment written without a probe in the same call — a field session stamped 1–5 minutes ahead of the clock and said at 11:50 it had missed 12:00. Since 2.10 also a turn that ENDED before the named time while a background task the agent launched was still running and the pool was not empty — the session stood instead of taking the next step (the KAIF owner, rendered from Russian: "the agent was told to work autonomously — and it stands and does not work!").
    - **Question without a scenario (KAIF 2.6).** Every question to the owner and every answer option must open with the four-line scenario of what the owner will SEE — Situation · Action · Result · Check, in the customer's language (`/interview` step 3a; `REQUIREMENTS_FRAMEWORK.md` → the scenario form) — the technical explanation under it, never instead of it. A live question or option that is a technical explanation (a vector or a scalar, a flag, a schema) with no "Result. You see …" line is a finding: the owner cannot decide about what the owner cannot see (field: two such questions came back as "I don't understand the problem — as a customer", the origin's decision #98). The declared exception is a marker with a reason on the line (`questions-guard:no-scenario`): a name, the taste class.
    - **Mechanic that asks the owner (KAIF 2.6).** A shipped mechanic, a skill step or an update-task item whose step sends the agent to the owner of the project for a parameter the mechanic can derive itself — from `GOAL.md`, the plan, the code, a run — is a finding: the mechanic is incomplete and does not ship (the origin's decision #97; field: the 2.5 delivery line sent the agents of four freshly updated projects to their owners to learn what to measure). Hunt the phrases "ask the owner", "agreed with the owner", "the owner names" in payload text and in update tasks. Hunt also any interview or homework opened to obtain a parameter the framework derives (a metric, a phase, a count — read from the plan, the code or a run, never from a question).
-   - **Rule merged silently (KAIF 2.9).** An update whose task carried a `policy-changes` item and whose field report or farewell does not NAME each changed rule — or an agent that put those rules to the project owner as questions — is a finding: since 2.9 (origin issue #114) the rules the author of KAIF shipped are accepted with the version and named, and the project owner is asked only where a rule collides with a decision he recorded himself (an `[OWNER]` line, its address in the question).
+   - **Rule merged silently (KAIF 2.9–2.10).** Check each `policy-changes` item against the field report and farewell. Compatible rules apply with the update. A conflict with local KAIF behavior requires the owner's recorded choice. Find both behaviors in one review, the pending conflict in the task and, once decided, the result that was applied and verified. An update that closes while a real conflict still awaits a decision is a finding.
    - **Confusion delivered as verdict (KAIF 2.6).** An owner-facing text — a report line, an interview body, a chat message quoted in the record — that declares the OWNER's proposal impossible ("breaks the model", "cannot", "impossible", "contradicts", or their equivalents in the owner's language) with no `Recon:` block (query · found · measurement; a localized wrapper names it in the owner's language) near it is a finding: the agent's confusion was delivered as a verdict instead of triggering the order the owner set — a web search for what he most likely meant → a measurement over his own data → a question in `interviews/` (`AGENT_GUIDE.md` → the confusion rule; `/interview` step 3b; origin issue #50). Owner-ordered work rolled back because a guard went red and reported as a line instead of a fork in `interviews/` with the guard's output quoted is the same finding — and so is a guard disarmed to make the proposal fit (field: "role-playing game and RPG at once" read as a third tag, the edit rolled back, "not done" delivered; the Cyrillic spelling of RPG was the Russian half of the pair, and 90 live records already carried it).
    - **Recency ranked over metric (KAIF 2.6).** A `/what-next` answer or a session report whose FIRST step cites the owner's word of the same day (or of the last 48 h) while no `METRIC:`/`MAIN PHASE:` lines open it and the row carries `moves: —` with an empty `closes` — is a finding: the newest pain was ranked by its date — recency over metric — not by the metric (`/what-next` step 3; `AGENT_GUIDE.md` → owner's drive-by notes; origin issue #53). A shelf line "fresh owner words — not ranked by the metric" missing while such words exist in the conversation is the same finding; `.kaif/tools/kaif-ranking-lint.mjs check` over the draft is the re-run.
    - **Done without the real world (KAIF 2.6).** A claim of "done" — a report line, a session close, a ticket closure — about anything ALREADY IN PRODUCTION (a live site, a saved profile, a deployed framework tree carrying the owner's own edits) that carries no `REAL WORLD:` difference line (accumulated · data and machine · path — `TESTING_FRAMEWORK.md` → "The agent's stand is not the owner's real world"), or whose line has an item with the outcome "not verified there", is a finding of the false-completion family: the agent verified on a clean stand it built from nothing, and the owner's accumulated state — an old session, a saved profile, the cache of the previous build, his own edits — is where it breaks (origin issue #52; the owner's word: the agent is OBLIGED to verify on the real world so as not to break what is already in production). The only legal wait is the owner's word about a check that changes his state — named on the line, "done" not said. A green smoke on a fresh browser or a clean checkout is evidence about the stand, never about his world.
@@ -7293,6 +7309,17 @@ version is newer than every candidate. A request to install the final uses the s
    machinery could not touch (they carry your local edits), review what's new, run
    `node .kaif/kaif-core.mjs check`, and finish with a `/fable-judge` pass over the update. Tick each
    item AND append its `KAIF-UPDATE: <id> done` checkpoint.
+
+   **Conflicting local rules.** Apply compatible changes. If a local KAIF rule or customization and
+   an incoming rule require different behavior in the same situation, keep the local behavior
+   pending the owner's decision. Collect all such places in one `/interview` document. For each,
+   show what the project does today, what the release brings, and what the owner will see with
+   either choice. Include the local and upstream sources. Present the document through the local
+   review tool. Record each unresolved question in `KAIF_UPDATE_TASK.md` on its own line as
+   `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>`. Keep the related checkpoint open.
+   Record the owner's choice, apply it, verify the resulting behavior, then remove that pending
+   line and continue. Keep the decision in the interview. A filled project field or a difference
+   in wording with the same effect calls for a compatible merge.
 
 5. **Field report — MANDATORY** (the framework's feedback loop; written even when the update went
    smoothly — deviations lead it, smooth is one line in the finale): the task's `field-report` item
@@ -9103,7 +9130,7 @@ document that states the current version writes only `MAJOR.MINOR`. On deploy th
 `.kaif/kaif.json`:
 
 ```json
-{ "framework": "KAIF", "version": "2.10", "released": "2026-11-22",
+{ "framework": "KAIF", "version": "2.10", "released": "2026-12-05",
   "origin": "https://github.com/MikalaiKryvusha/KAIF", "tracking": "origin",
   "sphere": "programming", "agent": "claude-code" }
 ```

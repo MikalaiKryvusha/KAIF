@@ -245,4 +245,4 @@ The framework then runs on its skills: `/resume`, `/pause`, the autonomous loops
 
 MIT License — © 2026 **Mikalai Kryvusha (KOT KRINIK)**. The execution-discipline skills (`fable-*`) are
 vendored from [fable-method](https://github.com/Sahir619/fable-method) © Sahir619, MIT.
-v2.10 · released 2026-11-22 · origin https://github.com/MikalaiKryvusha/KAIF
+v2.10 · released 2026-12-05 · origin https://github.com/MikalaiKryvusha/KAIF

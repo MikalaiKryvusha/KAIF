@@ -12,7 +12,7 @@ closure that loses the essentials is not fast, it is destructive. Three steps, m
 — `node .kaif/hooks/context-window.mjs --measure` exits 0 (1 — too early, keep working · 2 — nothing to measure: then only the owner's word
 closes) — never «the window feels full»; with hooks running, the context-window gate measures at the skill's call too.
 At the measured forced level, enter this skill instead of continuing ordinary work. A new owner message does not clear an unfinished
-closure while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish this forced handover. After entering this skill, run only the handover — never a new task, build, test suite or judge.
+closure while the window remains above the level. Save the handover before automatic compaction. If Codex reaches compaction first, report the failed context control and resume in a new chat from the last saved state. In forced closure, perform only the handover.
 
 For a window-triggered force closure in Codex, check `node .kaif/hooks/codex-context.mjs --measure-force`
 (origin: `framework/hooks/`). Exit 0 means the thread reached 95%. At 85% start soft closure and
@@ -21,6 +21,8 @@ at 90% expedite it. An explicit urgent closure order from the owner still applie
 ## Step 1. The handover — only what must not be lost
 
 In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
+
+Run `node .kaif/hooks/test-after-code.mjs --status` if the testing hook is installed (origin: `framework/hooks/`). Record every outstanding file and its next check in `STATUS.md`. Leave the stored debt for the next chat.
 
 When work areas are registered, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` and copy the full lines for open checks into `STATUS.md`. Include their next action.
 

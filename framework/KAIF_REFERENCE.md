@@ -223,7 +223,7 @@ gates (§7.5) and self-cleans the installer.
 
 Declared via `--agents` (default: claude-code, codex, kimi-code, grok-build, cline, zoo-code). The canonical
 skill set lives in `.kaif/skills-canonical/`; mirrors derive from it mechanically (`sync` command;
-`update-verify` re-syncs automatically). The primary RC1 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge 16 project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
+`update-verify` re-syncs automatically). The primary 2.10 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. The Codex monitor reserves time for the handover and intercepts automatic compaction requests. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
 `.kimi-code/skills/<name>/SKILL.md`: descriptions become folded YAML blocks (safe for `: ` and localized
 alias tails), invocations become `/skill:<name>`, resources use `${KIMI_SKILL_DIR}`, and references travel
 beside the skill. The Kimi-specific directory keeps its adapted text separate from Codex's `.agents/skills/`
@@ -363,6 +363,8 @@ names it, and `check` reddens the document with the weight of a two-headed docum
 restored by hand.
 
 ### 10.3 The update task
+
+Apply compatibility changes directly. For local KAIF policies that conflict with incoming behavior, keep the local behavior until the owner decides. Collect them in one review that explains both behaviors and what each choice changes. An outstanding `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>` line in `KAIF_UPDATE_TASK.md` holds the final verification open until the decision is recorded and applied.
 
 `KAIF_UPDATE_TASK.md` lists: per-module merges with diffs · whole-file merges (a
 translated-wholesale file also names its UPSTREAM path and a ready `git diff v<from> v<to> --

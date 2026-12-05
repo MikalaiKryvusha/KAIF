@@ -170,7 +170,8 @@ function matchingAreas(areas, event) {
     JSON.stringify(input, (_, value) => typeof value === 'string' ? value.replaceAll('\\', '/') : value);
   // The documented reader and close commands must remain callable from the guarded shell.
   if (shell && /^\s*node\s+(?:"[^"\r\n]+\/work-area-knowledge\.mjs"|\.kaif\/hooks\/work-area-knowledge\.mjs)\s+(?:list|pending|defer|read|found|record|repeat)(?:\s+(?:"[^"\r\n]*"|'[^'\r\n]*'|[^"'\s;&|]+))*\s*$/u.test(body)) return [];
-  if (shell && /^\s*node\s+(?:"[^"\r\n]+\/codex-context\.mjs"|(?:\.kaif|framework)\/hooks\/codex-context\.mjs)\s+(?:--begin-handoff|--handoff(?:\s+--defer-knowledge)?|--measure(?:-force)?|--loop-off)\s*$/u.test(body)) return [];
+  if (shell && /^\s*node\s+(?:"[^"\r\n]+\/codex-context\.mjs"|(?:\.kaif|framework)\/hooks\/codex-context\.mjs)\s+(?:--begin-handoff|--handoff(?:\s+--defer-knowledge)?|--measure(?:-force)?|--refresh-due|--loop-off)\s*$/u.test(body)) return [];
+  if (shell && /^\s*node\s+(?:"[^"\r\n]+\/test-after-code\.mjs"|(?:\.kaif|framework)\/hooks\/test-after-code\.mjs)\s+--status\s*$/u.test(body)) return [];
   const toolNames = event.tool_name === 'apply_patch' ? ['apply_patch', 'Edit', 'Write'] : [event.tool_name];
   return [...areas].filter(([, area]) => area.operations.some(op => toolNames.includes(op.tool) &&
     (!op.input || op.input.test(body) || (normalPaths !== body && op.input.test(normalPaths)))));
@@ -276,7 +277,7 @@ function runCommand(root, areas, args) {
   console.log(`Knowledge check closed for ${id}.`);
 }
 
-function hookOutput(root, areas, event) {
+async function hookOutput(root, areas, event) {
   if (!areas.size || !event.session_id) return null;
   const session = reportedSession(event);
   const state = sessionState(root, session);
@@ -297,6 +298,10 @@ function hookOutput(root, areas, event) {
     return `${id}: For a new fact run ${command('found', id, owner)} "<fact>", then update ${area.notes} and record the evidence. For a repeat run ${command('repeat', id, owner)} "<reason>".`;
   };
   if (phase === 'Stop' || phase === 'SubagentStop') {
+    if (phase === 'Stop' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+      const { skipCodexStopGuard } = await import('./codex-window-state.mjs');
+      if (await skipCodexStopGuard(root, event)) return null;
+    }
     if (codexId.test(session)) {
       const runtime = join(root, '.kaif', 'codex-runtime', session);
       const paused = join(runtime, 'paused');
@@ -344,7 +349,7 @@ function hookOutput(root, areas, event) {
   return null;
 }
 
-function main(args, launcherRoot) {
+async function main(args, launcherRoot) {
   try {
     const event = args.length ? null : JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
     const installedRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -357,7 +362,7 @@ function main(args, launcherRoot) {
       else if (config.hooks !== 'off') {
         const errors = [];
         const areas = loadAreas(root, config, error => errors.push(error.message));
-        const reply = hookOutput(root, areas, event);
+        const reply = await hookOutput(root, areas, event);
         if (reply || errors.length) console.log(JSON.stringify({ ...reply, ...(errors.length ? { systemMessage: errors.join('\n') } : {}) }));
       }
     }
@@ -370,4 +375,4 @@ function main(args, launcherRoot) {
 }
 
 export const runHook = root => main([], root);
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) main(process.argv.slice(2));
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) await main(process.argv.slice(2));

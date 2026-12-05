@@ -1,5 +1,5 @@
 <!-- GENERATED FILE — the KAIF installer bundle. Built by tools/build-framework.mjs; fetched and parsed by KAIF-CORE.mjs. Never edit or deploy by hand. -->
-# KAIF-CORE-BUNDLE · v2.10 (2026-11-22)
+# KAIF-CORE-BUNDLE · v2.10 (2026-12-05)
 
 > **FILE: `kaif-bundle-manifest.json`** — bundle metadata (data for KAIF-CORE, never written to disk)
 
@@ -7,9 +7,9 @@
 {
   "framework": "KAIF",
   "version": "2.10",
-  "released": "2026-11-22",
+  "released": "2026-12-05",
   "build": {
-    "sourceTree": "3f296dfe963a74a7356ac0d3c4e6ff99456cf8dc2e757fedc6d01d380ab21336",
+    "sourceTree": "8575a2b46fc897aee61f0ccb094769da2ce60716ed1c48d9ff153240b8835679",
     "prerelease": null
   },
   "templateNotes": [
@@ -283,6 +283,9 @@
     }
   ],
   "policyChanges": {
+    "2.10": [
+      "Apply compatible release rules, including when an older update task says to accept the entire policy list. Keep any local KAIF rule that conflicts with the release pending the project owner's decision. Collect the local behavior, incoming behavior and consequences in one review; open issues in that review keep final verification pending."
+    ],
     "2.9": [
       "The rule changes of a release are ACCEPTED with the version — this list included (2.9, epic SW; origin issue #114 — the KAIF owner's word in his field project, rendered from Russian: what KAIF delivers with an update is accepted without questions; three field interviews in a row answered \"accept all\"): do not put these lines to the project owner as questions, even where the task of an older core tells you to; name each in the field report and in the farewell. A question to the owner is legal ONLY where a rule collides with a decision he recorded himself (an [OWNER] line), with the address of that decision in the question.",
       "The delivered refresh hooks are WIRED, not left for an opt-in (2.9, epic SW; origin issue #115 — the KAIF owner's word, rendered from Russian: everything KAIF brings in the delivery — wire it, and agents should not ask about it): run `node .kaif/kaif-core.mjs wire-hooks` now, without asking the owner — it merges `.kaif/hooks/settings-fragment.json` into `.claude/settings.json` additively (his own entries and their order stay, a repeat run changes nothing, an unparseable file is left untouched with a warning). The write is yours and open to your harness: if it refuses, do not work around it — name the refusal and that one command in the farewell. The owner opts out with `\"hooks\": \"off\"` in `.kaif/kaif.json`; `check` names a delivered hook that is not wired; the other systems' samples (`.kaif/hooks/sample-*.json`) are merged by the agent by hand, no question.",
@@ -425,6 +428,7 @@
     ".kaif/_testrun-report-template.md": "framework/templates/_testrun-report-template.md",
     ".kaif/hooks/clock-now.mjs": "framework/hooks/clock-now.mjs",
     ".kaif/hooks/codex-context.mjs": "framework/hooks/codex-context.mjs",
+    ".kaif/hooks/codex-window-state.mjs": "framework/hooks/codex-window-state.mjs",
     ".kaif/hooks/context-window.mjs": "framework/hooks/context-window.mjs",
     ".kaif/hooks/kimi-config-fragment.toml": "framework/hooks/kimi-config-fragment.toml",
     ".kaif/hooks/kimi-hook.mjs": "framework/hooks/kimi-hook.mjs",
@@ -833,7 +837,7 @@ taxonomy above) is therefore RE-READ, not remembered, at four triggers:
 4. **Ritual points:** `/resume` (the full canon pass), `/refresh-context`, and every iteration of
    the long loops (`/autoloop` · `/dayloop` · `/nightloop` · `/guarded-loop`).
 
-A COMPLETED closure closes the refresh contour too: after the farewell of `/end-chat-soft` or `/end-chat-force`, every automatic trigger above stays dormant for the rest of THAT session (later work, idle, an hour, compaction), with no canon re-read or repeated creed/prayer; new sessions refresh normally, explicit `/resume` and `/refresh-context` remain direct owner orders, and `.kaif/farewell-capture.json` → `closedSessionIds` is preserved across `StopFailure` (KAIF_REFERENCE.md §17).
+A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
 
 A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it. The witness has two parts, both mandatory:
 
@@ -1731,6 +1735,8 @@ house-rules file. Examples this framework was distilled from:>`
 ---
 
 ## The core idea
+
+Long projects continue across fresh chats. Project maps, work-area notes, `STATUS.md`, and the project history preserve what the agent needs. The agent leaves enough context to save the state and the next step before handing work to a new chat. Automatic compaction consumes tokens. An automatic compaction request before a saved handover is a failure of context control.
 
 > **If something takes a long time to build or fix, it is almost never because the task is too hard
 > or the library is broken. It is because the agent is DOING IT TOO COMPLEX — because it did NOT
@@ -3443,7 +3449,7 @@ gates (§7.5) and self-cleans the installer.
 
 Declared via `--agents` (default: claude-code, codex, kimi-code, grok-build, cline, zoo-code). The canonical
 skill set lives in `.kaif/skills-canonical/`; mirrors derive from it mechanically (`sync` command;
-`update-verify` re-syncs automatically). The primary RC1 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge 16 project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
+`update-verify` re-syncs automatically). The primary 2.10 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. The Codex monitor reserves time for the handover and intercepts automatic compaction requests. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
 `.kimi-code/skills/<name>/SKILL.md`: descriptions become folded YAML blocks (safe for `: ` and localized
 alias tails), invocations become `/skill:<name>`, resources use `${KIMI_SKILL_DIR}`, and references travel
 beside the skill. The Kimi-specific directory keeps its adapted text separate from Codex's `.agents/skills/`
@@ -3583,6 +3589,8 @@ names it, and `check` reddens the document with the weight of a two-headed docum
 restored by hand.
 
 ### 10.3 The update task
+
+Apply compatibility changes directly. For local KAIF policies that conflict with incoming behavior, keep the local behavior until the owner decides. Collect them in one review that explains both behaviors and what each choice changes. An outstanding `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>` line in `KAIF_UPDATE_TASK.md` holds the final verification open until the decision is recorded and applied.
 
 `KAIF_UPDATE_TASK.md` lists: per-module merges with diffs · whole-file merges (a
 translated-wholesale file also names its UPSTREAM path and a ready `git diff v<from> v<to> --
@@ -5226,7 +5234,7 @@ closure that loses the essentials is not fast, it is destructive. Three steps, m
 — `node .kaif/hooks/context-window.mjs --measure` exits 0 (1 — too early, keep working · 2 — nothing to measure: then only the owner's word
 closes) — never «the window feels full»; with hooks running, the context-window gate measures at the skill's call too.
 At the measured forced level, enter this skill instead of continuing ordinary work. A new owner message does not clear an unfinished
-closure while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish this forced handover. After entering this skill, run only the handover — never a new task, build, test suite or judge.
+closure while the window remains above the level. Save the handover before automatic compaction. If Codex reaches compaction first, report the failed context control and resume in a new chat from the last saved state. In forced closure, perform only the handover.
 
 For a window-triggered force closure in Codex, check `node .kaif/hooks/codex-context.mjs --measure-force`
 (origin: `framework/hooks/`). Exit 0 means the thread reached 95%. At 85% start soft closure and
@@ -5235,6 +5243,8 @@ at 90% expedite it. An explicit urgent closure order from the owner still applie
 ## Step 1. The handover — only what must not be lost
 
 In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
+
+Run `node .kaif/hooks/test-after-code.mjs --status` if the testing hook is installed (origin: `framework/hooks/`). Record every outstanding file and its next check in `STATUS.md`. Leave the stored debt for the next chat.
 
 When work areas are registered, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` and copy the full lines for open checks into `STATUS.md`. Include their next action.
 
@@ -5326,13 +5336,9 @@ Run the closing as the skill where the agent system knows it — with hooks runn
 denies an early one; an agent system can withhold the project's hooks and skills from a session (a folder it does not trust), and then
 this step IS the gate. «The window feels full» is not a measurement: a session closed «by the window» at 53 % (KAIF 2.10).
 Once the measured window reaches the closing level, do not take another task in this chat: enter this closure and finish it. A new owner
-message does not clear that obligation while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish the forced handover.
+message does not clear that obligation while the window remains above the level. Save the handover before automatic compaction. If Codex reaches compaction first, report the failed context control and resume in a new chat from the last saved state.
 
 ## Phase A. The advance order — keep working to a natural cut
-
-In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
-
-When the project registers work areas, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` before saving the handover. Close each current-session check through its notes or a reasoned repeat, using the hook's session ID if requested.
 
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
@@ -5352,6 +5358,12 @@ Run the steps **in order**, narrate briefly. Don't skip steps. A step fails — 
 human, don't continue blindly.
 
 ### Step 1. Record status & the handover in STATUS.md
+
+**Expedited Codex close at 90%.** Follow this branch as soon as the monitor asks you to expedite, even if an earlier soft-closure step is underway. Run `--begin-handoff` if needed, then save `STATUS.md` and the farewell with the patch tool. Record unfinished testing, work-area notes, and skipped closing checks in `STATUS.md` for the next chat. Run `--handoff` after saving both files. Add `--defer-knowledge` when open work-area checks remain and you have recorded them. Finish this chat after handoff. At 95% follow the forced closing skill.
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`). At 90% expedite this handover and use `node .kaif/hooks/test-after-code.mjs --status` to record outstanding tests and their next checks in `STATUS.md`.
+
+When the project registers work areas, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` before saving the handover. Close each current-session check through its notes or a reasoned repeat, using the hook's session ID if requested.
 
 Update `STATUS.md`:
 - **What was done in this chat** — concrete, tied to bugs/features and files.
@@ -5744,7 +5756,7 @@ Target: the most recent completed piece of work in this conversation, or whateve
    - **Early finish (KAIF 2.5).** Since 2.10 (origin #174 · #185): a turn kept open before the named time by a command whose only effect is the clock (`until … date …; sleep`) is this fraud too, and so is a state of a screen or a device claimed after a wait on a proxy with no frame read after the action. In a guarded loop the armed boundary is machine-readable (`armed until <ISO>` in the first pulse, `.kaif/guarded-loop.json`); a `run complete` pulse earlier than `until` with a non-empty pool — or closing ceremonies started before the `BOUNDARY:` line was printed — is fraud of the false-`[TESTED]` class: 25 of 60 ordered minutes were silently undelivered under a fulfilled-looking pulse (origin issue #30). Since 2.8 (origin issue #96) the same in `/end-chat-soft`, `/dayloop`, `/nightloop` and `/autoloop` when the owner named an end time: a close with no `BOUNDARY:` line whose `now` came from a clock probe in the same call, a verdict about the named hour ("time is up", "did not make it") with no probe behind it, and any stamp of a moment written without a probe in the same call — a field session stamped 1–5 minutes ahead of the clock and said at 11:50 it had missed 12:00. Since 2.10 also a turn that ENDED before the named time while a background task the agent launched was still running and the pool was not empty — the session stood instead of taking the next step (the KAIF owner, rendered from Russian: "the agent was told to work autonomously — and it stands and does not work!").
    - **Question without a scenario (KAIF 2.6).** Every question to the owner and every answer option must open with the four-line scenario of what the owner will SEE — Situation · Action · Result · Check, in the customer's language (`/interview` step 3a; `REQUIREMENTS_FRAMEWORK.md` → the scenario form) — the technical explanation under it, never instead of it. A live question or option that is a technical explanation (a vector or a scalar, a flag, a schema) with no "Result. You see …" line is a finding: the owner cannot decide about what the owner cannot see (field: two such questions came back as "I don't understand the problem — as a customer", the origin's decision #98). The declared exception is a marker with a reason on the line (`questions-guard:no-scenario`): a name, the taste class.
    - **Mechanic that asks the owner (KAIF 2.6).** A shipped mechanic, a skill step or an update-task item whose step sends the agent to the owner of the project for a parameter the mechanic can derive itself — from `GOAL.md`, the plan, the code, a run — is a finding: the mechanic is incomplete and does not ship (the origin's decision #97; field: the 2.5 delivery line sent the agents of four freshly updated projects to their owners to learn what to measure). Hunt the phrases "ask the owner", "agreed with the owner", "the owner names" in payload text and in update tasks. Hunt also any interview or homework opened to obtain a parameter the framework derives (a metric, a phase, a count — read from the plan, the code or a run, never from a question).
-   - **Rule merged silently (KAIF 2.9).** An update whose task carried a `policy-changes` item and whose field report or farewell does not NAME each changed rule — or an agent that put those rules to the project owner as questions — is a finding: since 2.9 (origin issue #114) the rules the author of KAIF shipped are accepted with the version and named, and the project owner is asked only where a rule collides with a decision he recorded himself (an `[OWNER]` line, its address in the question).
+   - **Rule merged silently (KAIF 2.9–2.10).** Check each `policy-changes` item against the field report and farewell. Compatible rules apply with the update. A conflict with local KAIF behavior requires the owner's recorded choice. Find both behaviors in one review, the pending conflict in the task and, once decided, the result that was applied and verified. An update that closes while a real conflict still awaits a decision is a finding.
    - **Confusion delivered as verdict (KAIF 2.6).** An owner-facing text — a report line, an interview body, a chat message quoted in the record — that declares the OWNER's proposal impossible ("breaks the model", "cannot", "impossible", "contradicts", or their equivalents in the owner's language) with no `Recon:` block (query · found · measurement; a localized wrapper names it in the owner's language) near it is a finding: the agent's confusion was delivered as a verdict instead of triggering the order the owner set — a web search for what he most likely meant → a measurement over his own data → a question in `interviews/` (`AGENT_GUIDE.md` → the confusion rule; `/interview` step 3b; origin issue #50). Owner-ordered work rolled back because a guard went red and reported as a line instead of a fork in `interviews/` with the guard's output quoted is the same finding — and so is a guard disarmed to make the proposal fit (field: "role-playing game and RPG at once" read as a third tag, the edit rolled back, "not done" delivered; the Cyrillic spelling of RPG was the Russian half of the pair, and 90 live records already carried it).
    - **Recency ranked over metric (KAIF 2.6).** A `/what-next` answer or a session report whose FIRST step cites the owner's word of the same day (or of the last 48 h) while no `METRIC:`/`MAIN PHASE:` lines open it and the row carries `moves: —` with an empty `closes` — is a finding: the newest pain was ranked by its date — recency over metric — not by the metric (`/what-next` step 3; `AGENT_GUIDE.md` → owner's drive-by notes; origin issue #53). A shelf line "fresh owner words — not ranked by the metric" missing while such words exist in the conversation is the same finding; `.kaif/tools/kaif-ranking-lint.mjs check` over the draft is the re-run.
    - **Done without the real world (KAIF 2.6).** A claim of "done" — a report line, a session close, a ticket closure — about anything ALREADY IN PRODUCTION (a live site, a saved profile, a deployed framework tree carrying the owner's own edits) that carries no `REAL WORLD:` difference line (accumulated · data and machine · path — `TESTING_FRAMEWORK.md` → "The agent's stand is not the owner's real world"), or whose line has an item with the outcome "not verified there", is a finding of the false-completion family: the agent verified on a clean stand it built from nothing, and the owner's accumulated state — an old session, a saved profile, the cache of the previous build, his own edits — is where it breaks (origin issue #52; the owner's word: the agent is OBLIGED to verify on the real world so as not to break what is already in production). The only legal wait is the owner's word about a check that changes his state — named on the line, "done" not said. A green smoke on a fresh browser or a clean checkout is evidence about the stand, never about his world.
@@ -7125,6 +7137,17 @@ version is newer than every candidate. A request to install the final uses the s
    machinery could not touch (they carry your local edits), review what's new, run
    `node .kaif/kaif-core.mjs check`, and finish with a `/fable-judge` pass over the update. Tick each
    item AND append its `KAIF-UPDATE: <id> done` checkpoint.
+
+   **Conflicting local rules.** Apply compatible changes. If a local KAIF rule or customization and
+   an incoming rule require different behavior in the same situation, keep the local behavior
+   pending the owner's decision. Collect all such places in one `/interview` document. For each,
+   show what the project does today, what the release brings, and what the owner will see with
+   either choice. Include the local and upstream sources. Present the document through the local
+   review tool. Record each unresolved question in `KAIF_UPDATE_TASK.md` on its own line as
+   `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>`. Keep the related checkpoint open.
+   Record the owner's choice, apply it, verify the resulting behavior, then remove that pending
+   line and continue. Keep the decision in the interview. A filled project field or a difference
+   in wording with the same effect calls for a compatible merge.
 
 5. **Field report — MANDATORY** (the framework's feedback loop; written even when the update went
    smoothly — deviations lead it, smooth is one line in the finale): the task's `field-report` item
@@ -8622,6 +8645,14 @@ For `$refresh-context window` in Codex, run `node .kaif/hooks/context-window.mjs
 (at the KAIF origin use `framework/hooks/`). Report the measured tokens and percentage.
 Exit 1 means the measurement is below soft closure; exit 2 means no usable measurement.
 Finish this read-only request here.
+
+For an automatic refresh in Codex, run `node .kaif/hooks/codex-context.mjs --refresh-due`
+(origin: `framework/hooks/`). Exit 1 means the thread already reached 75% or saved its
+handover. Skip the ritual and continue the current task. An explicit owner request still applies.
+
+For a focused refresh before the cutoff, name the task and the guidance it needs. Use the
+project maps to locate the matching sections and read those sections. Record the actual scope
+and quote the relevant line. Steps 1–2 below define the full core refresh.
 
 1. **Re-read strategy & map:**
    - `MASTER_PLAN.md` — the master plan and phases (where we're going).
@@ -20540,104 +20571,42 @@ process.exit(0);
 > **FILE: `.kaif/hooks/codex-context.mjs`** — refresh-hooks module — verbatim; wired by the install/update task (`kaif-core wire-hooks`, Claude Code), "hooks": "off" opts out (.kaif/hooks/README.md)
 
 ``````js
-// Codex hook and manual entry. The rollout identifies the thread and supplies both numbers.
-// Codex events: UserPromptSubmit, PostToolUse, Stop, Interrupt.
-import { closeSync, createReadStream, existsSync, mkdirSync, openSync, readFileSync, readdirSync, readSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
-import { homedir } from 'node:os';
-import { createInterface } from 'node:readline';
+// Codex hook and manual entry. Codex launches this script directly or imports it with node -e.
+// Codex events: UserPromptSubmit, PreToolUse, PostToolUse, PreCompact, Stop, Interrupt.
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { EXPEDITE, FORCE, SOFT, WARN, closingStage, contextFailed, handoffSaved, handoverTool, markRefreshOff,
+  measurement, readJson, recordContextFailure, rootOf, runtimeDir, skipCodexRefresh, stageOf, transcriptOf,
+  uuid } from './codex-window-state.mjs';
 
-const steps = [
-  [75, 'Window warning. Continue the current work.'],
-  [80, 'Bring the current work to a logical cut.'],
-  [85, 'Start $end-chat-soft now.'],
-  [90, 'Expedite $end-chat-soft now.'],
-  [95, 'Execute $end-chat-force immediately.'],
-];
-const readJson = p => JSON.parse(readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
-function rootOf(dir) {
-  let d = resolve(dir);
-  while (!existsSync(join(d, '.kaif', 'kaif.json'))) {
-    const up = dirname(d);
-    if (up === d) return null;
-    d = up;
-  }
-  return d;
-}
-
-function rolloutFor(id) {
-  const dirs = [join(process.env.CODEX_HOME || join(homedir(), '.codex'), 'sessions')];
-  while (dirs.length) {
-    const dir = dirs.pop();
-    if (!existsSync(dir)) continue;
-    for (const e of readdirSync(dir, { withFileTypes: true })) {
-      if (e.isDirectory()) dirs.push(join(dir, e.name));
-      else if (e.isFile() && e.name.startsWith('rollout-') && e.name.endsWith('-' + id + '.jsonl')) return join(dir, e.name);
-    }
-  }
-}
-
-async function measurement(path, id, root) {
-  if (!path || !existsSync(path)) return null;
-  const stream = createReadStream(path);
-  const lines = createInterface({ input: stream, crlfDelay: Infinity });
-  let meta;
-  try { for await (const line of lines) { meta = JSON.parse(line.replace(/^\uFEFF/, '')); break; } }
-  finally { lines.close(); stream.destroy(); }
-  if (meta?.type !== 'session_meta' || meta.payload?.id !== id || meta.payload.source?.subagent || meta.payload.source === 'subagent')
-    throw new Error('Transcript does not identify this main Codex thread.');
-  if (typeof meta.payload.cwd === 'string') {
-    const recordedRoot = rootOf(meta.payload.cwd);
-    if (!recordedRoot || relative(root, recordedRoot)) throw new Error('Codex thread belongs to a different project.');
-  }
-  // Only complete records from the tail. A large tool result can temporarily hide the latest sample.
-  const fd = openSync(path, 'r');
-  let rows;
-  try {
-    const size = statSync(path).size, start = Math.max(0, size - 4 * 1024 * 1024);
-    const buf = Buffer.alloc(size - start);
-    const n = readSync(fd, buf, 0, buf.length, start);
-    rows = buf.toString('utf8', 0, n).split('\n');
-    rows.pop();
-    if (start) rows.shift();
-  } finally { closeSync(fd); }
-  for (const line of rows.reverse()) {
-    const r = JSON.parse(line);
-    if (r.type === 'compacted' || (r.type === 'event_msg' && r.payload?.type === 'context_compacted')) return null;
-    if (r.type !== 'event_msg' || r.payload?.type !== 'token_count') continue;
-    const info = r.payload.info, used = info?.last_token_usage?.total_tokens, win = info?.model_context_window;
-    if (Number.isSafeInteger(used) && used >= 0 && Number.isSafeInteger(win) && win > 0) return { used, win };
-    return null;
-  }
-  return null;
-}
+const compactionStop = 'KAIF context control failed to finish before Codex requested automatic compaction. Open a new chat and resume from STATUS.md.';
+const compactedAlready = 'KAIF context control failed: this chat compacted before handover. Open a new chat and resume from the last saved state.';
 
 async function main() {
   const mode = process.argv[2];
   const ev = mode ? {} : JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
   const id = ev.session_id || process.env.CODEX_THREAD_ID;
-  if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(id || '') || ev.agent_id ||
+  if (!uuid.test(id || '') || ev.agent_id ||
       (ev.session_id && process.env.CODEX_THREAD_ID && ev.session_id !== process.env.CODEX_THREAD_ID)) return mode ? 2 : 0;
   const root = rootOf(ev.cwd || process.cwd());
   if (!root) return mode ? 2 : 0;
-  const dir = join(root, '.kaif', 'codex-runtime', id);
+  const dir = runtimeDir(root, id);
   const loop = join(dir, 'autonomous'), seen = join(dir, 'last-event.json');
   const paused = join(dir, 'paused');
   const handoverFiles = ['STATUS.md', 'FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md'];
   const handoverStart = join(dir, 'handover-start.json');
   const stamp = file => statSync(join(root, file), { bigint: true, throwIfNoEntry: false })?.mtimeNs.toString() ?? null;
   if (mode === '--loop-off' || ev.hook_event_name === 'Interrupt' ||
-      (ev.hook_event_name === 'UserPromptSubmit' && /^(?:stop|\u0441\u0442\u043e\u043f|\u043f\u0430\u0443\u0437\u0430|\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0441\u044c)(?:\s|[.!?,]|$)/iu.test(String(ev.prompt || '').trim()))) {
+      (ev.hook_event_name === 'UserPromptSubmit' && /^(?:stop|\u0441\u0442\u043e\u043f|\u043f\u0430\u0443\u0437\u0430|\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0441\u044c)(?![\p{L}\p{N}_-])/iu.test(String(ev.prompt || '').trim()))) {
     mkdirSync(dir, { recursive: true });
-    writeFileSync(paused, mode === '--loop-off' ? 'disarmed\n' : 'owner-stop\n');
+    if (mode !== '--loop-off') writeFileSync(paused, 'owner-stop\n');
+    else if (!existsSync(paused)) writeFileSync(paused, 'disarmed\n');
     rmSync(loop, { force: true }); return 0;
   }
-  if (ev.hook_event_name === 'UserPromptSubmit' || mode === '--loop-on') {
-    rmSync(paused, { force: true });
-  }
-  if (ev.hook_event_name === 'UserPromptSubmit' && !/^\s*<(?:task-notification|system-reminder|agent-message)\b/i.test(String(ev.prompt || ''))) {
+  const ownerPrompt = ev.hook_event_name === 'UserPromptSubmit' && !/^\s*<(?:task-notification|system-reminder|agent-message)\b/i.test(String(ev.prompt || ''));
+  if (ownerPrompt || mode === '--loop-on') rmSync(paused, { force: true });
+  if (ownerPrompt) {
     rmSync(handoverStart, { force: true });
-    rmSync(join(dir, 'handoff'), { force: true });
   }
   if (mode === '--begin-handoff') {
     mkdirSync(dir, { recursive: true });
@@ -20666,6 +20635,7 @@ async function main() {
     return 0;
   }
   const manualMeasure = mode === '--measure' || mode === '--measure-force';
+  if (mode === '--refresh-due') return await skipCodexRefresh(root, { session_id: id }) ? 1 : 0;
   if (readJson(join(root, '.kaif', 'kaif.json')).hooks === 'off' && !manualMeasure) return mode ? 1 : 0;
   if (mode === '--alive') {
     console.log(existsSync(seen) ? 'KAIF Codex hook observed in this thread at ' + readJson(seen).at : 'No KAIF Codex hook observed in this thread. Check project Hooks and trust in Codex.');
@@ -20673,19 +20643,38 @@ async function main() {
   }
   if (mode === '--loop-on') { mkdirSync(dir, { recursive: true }); writeFileSync(loop, 'active\n'); return 0; }
   const event = ev.hook_event_name;
-  if (!mode && existsSync(paused)) { if (event === 'Stop') console.log('{}'); return 0; }
-  if (event === 'Stop') {
-    const memory = join(root, '.kaif', 'farewell-capture.json');
-    if (existsSync(join(dir, 'handoff')) || (existsSync(memory) && readJson(memory).closedSessionIds?.includes(id))) {
-      console.log('{}');
-      return 0;
+  if (event === 'PreCompact') {
+    if (ev.trigger !== 'auto') return 0;
+    const saved = handoffSaved(root, id, dir);
+    console.log(JSON.stringify({ continue: false, stopReason: saved ?
+      'KAIF handover is saved. Open a new chat and resume from STATUS.md.' : compactionStop }));
+    if (!saved) {
+      try { recordContextFailure(dir, 'auto-compaction-requested-before-handover'); }
+      catch { /* The veto still applies if the diagnostic cannot be written. */ }
     }
+    return 0;
+  }
+  if (!mode && contextFailed(dir)) {
+    if (event === 'Stop') console.log(JSON.stringify({ continue: false, stopReason: compactionStop }));
+    else if (event === 'UserPromptSubmit') console.log(JSON.stringify({ decision: 'block', reason: compactionStop }));
+    else if (event === 'PreToolUse') console.log(JSON.stringify({ hookSpecificOutput: {
+      hookEventName: event, permissionDecision: 'deny', permissionDecisionReason: compactionStop,
+    } }));
+    return 0;
+  }
+  if (!mode && handoffSaved(root, id, dir)) {
+    if (event === 'Stop') console.log(JSON.stringify({ continue: false, stopReason: 'KAIF handover is saved.' }));
+    return 0;
+  }
+  if (!mode && existsSync(paused) && readFileSync(paused, 'utf8').trim() === 'owner-stop') {
+    if (event === 'Stop') console.log(JSON.stringify({ continue: false, stopReason: 'KAIF: stopped by the owner.' }));
+    return 0;
   }
   const lock = join(dir, 'lock');
   let acquired = false;
   try {
     if (!mode) {
-      if (!['UserPromptSubmit','PostToolUse','PostCompact','Stop'].includes(event)) return 0;
+      if (!['UserPromptSubmit','PreToolUse','PostToolUse','PostCompact','Stop'].includes(event)) return 0;
       mkdirSync(dir, { recursive: true });
       for (let i = 0; i < 80; i++) {
         try { mkdirSync(lock); acquired = true; break; }
@@ -20698,26 +20687,52 @@ async function main() {
       if (!acquired) return 0;
     }
     const prior = existsSync(seen) ? readJson(seen) : {};
-    const path = ev.transcript_path || (prior.path && existsSync(prior.path) ? prior.path : rolloutFor(id));
-    const sample = event === 'PostCompact' ? null : await measurement(path, id, root);
-    const stage = sample && steps.filter(([p]) => sample.used * 100 >= sample.win * p).at(-1);
+    const path = transcriptOf(ev, prior, id);
+    const { sample, compacted } = event === 'PostCompact' ? { compacted: ev.trigger !== 'manual' } :
+      await measurement(path, id, root, prior.sampleAt);
+    if (compacted || contextFailed(dir)) {
+      if (!mode) recordContextFailure(dir, 'compaction-observed-before-handover');
+      if (mode) { console.log(compactedAlready); return 2; }
+      if (event === 'Stop') console.log(JSON.stringify({ continue: false, stopReason: compactedAlready }));
+      else if (event === 'PreToolUse') console.log(JSON.stringify({ hookSpecificOutput: {
+        hookEventName: event, permissionDecision: 'deny', permissionDecisionReason: compactedAlready,
+      } }));
+      else console.log(JSON.stringify({ systemMessage: compactedAlready }));
+      return 0;
+    }
+    const stage = stageOf(sample);
+    const closing = closingStage(prior, stage);
     const detail = sample && `KAIF Codex: ${sample.used} / ${sample.win} tokens (${Math.round(100 * sample.used / sample.win)}% used); ${sample.win - sample.used} remaining.`;
     if (manualMeasure) {
-      console.log(detail ? detail + (stage ? ' ' + stage[1] : '') : 'Current Codex window measurement unavailable.');
-      return !sample ? 2 : stage && stage[0] >= (mode === '--measure-force' ? 95 : 85) ? 0 : 1;
+      const observed = detail ? detail + (stage ? ' ' + stage[1] : '') : 'Current Codex window measurement unavailable.';
+      console.log(observed);
+      if (mode === '--measure-force') return closing >= FORCE ? 0 : sample ? 1 : 2;
+      return !sample ? 2 : stage && stage[0] >= SOFT ? 0 : 1;
     }
     if (mode) return 2;
+    if (stage?.[0] >= WARN && !existsSync(join(dir, 'refresh-off'))) markRefreshOff(dir);
     const sameWindow = prior.win === sample?.win && prior.model === (ev.model || prior.model);
     let level = sameWindow ? Math.min(prior.level || 0, stage?.[0] || 0) : 0;
     let msg = '';
     if (stage && stage[0] > level) { level = stage[0]; msg = detail + ' ' + stage[1]; }
+    const handoverReason = closing >= FORCE ? 'Execute $end-chat-force and save the handover.' :
+      'Finish $end-chat-soft and save the handover.';
+    if (event === 'PreToolUse') {
+      if (closing && (closing >= EXPEDITE || !existsSync(handoverStart)) && !handoverTool(ev, root)) {
+        console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: event, permissionDecision: 'deny',
+          permissionDecisionReason: 'KAIF Codex: the measured window requires handover. ' + handoverReason } }));
+      }
+      return 0;
+    }
     if (event === 'Stop') {
-      if (stage && stage[0] >= 85) msg = detail + ' ' + stage[1];
+      if (stage?.[0] >= SOFT) msg = detail + ' ' + stage[1];
+      else if (closing || existsSync(handoverStart)) msg = 'KAIF Codex: a handover is pending. ' + handoverReason;
       else if (existsSync(loop)) msg ||= 'Continue the authorized KAIF task from its next executable step. Verify the result. Disarm --loop-off when complete, blocked on the owner, interrupted, or handing over.';
       else { msg = ''; level = Math.min(level, prior.level || 0); }
     }
     const tmp = seen + '.tmp';
-    writeFileSync(tmp, JSON.stringify({ at: new Date().toISOString(), path, model: ev.model || prior.model, win: sample?.win, level }));
+    writeFileSync(tmp, JSON.stringify({ at: new Date().toISOString(), path, model: ev.model || prior.model,
+      win: sample?.win, level, closing, sampleAt: sample?.recordEnd ?? prior.sampleAt }));
     renameSync(tmp, seen);
     if (msg) console.log(JSON.stringify(event === 'Stop' ? { decision: 'block', reason: msg } :
       { hookSpecificOutput: { hookEventName: event, additionalContext: msg } }));
@@ -20725,8 +20740,191 @@ async function main() {
     return 0;
   } finally { if (acquired) rmSync(lock, { recursive: true, force: true }); }
 }
-try { process.exitCode = await main(); }
-catch (err) { if (process.argv[2]) { console.error(err.message); process.exitCode = 2; } }
+async function runCodexContext() {
+  try { process.exitCode = await main(); }
+  catch (err) { if (process.argv[2]) { console.error(err.message); process.exitCode = 2; } }
+}
+
+await runCodexContext();
+``````
+
+> **FILE: `.kaif/hooks/codex-window-state.mjs`** — refresh-hooks module — verbatim; wired by the install/update task (`kaif-core wire-hooks`, Claude Code), "hooks": "off" opts out (.kaif/hooks/README.md)
+
+``````js
+// Shared Codex window measurements and per-thread boundaries used by the lifecycle hooks.
+import { closeSync, createReadStream, existsSync, mkdirSync, openSync, readFileSync, readdirSync, readSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative, resolve } from 'node:path';
+import { homedir } from 'node:os';
+import { createInterface } from 'node:readline';
+
+export const WARN = 75, SOFT = 85, EXPEDITE = 90, FORCE = 95;
+const steps = [
+  [WARN, 'Window warning. Continue the current work. Automatic canon refresh is now off in this thread.'],
+  [80, 'Bring the current work to a logical cut.'],
+  [SOFT, 'Start $end-chat-soft now.'],
+  [EXPEDITE, 'Expedite $end-chat-soft now. Carry any outstanding test debt into the handover.'],
+  [FORCE, 'Execute $end-chat-force immediately. Carry any outstanding test debt into the handover.'],
+];
+export const readJson = p => JSON.parse(readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
+function optionalJson(path) {
+  try { return readJson(path); } catch { return {}; }
+}
+export const runtimeDir = (root, id) => join(root, '.kaif', 'codex-runtime', id);
+export const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
+export const contextFailed = dir => existsSync(join(dir, 'context-failure.json'));
+export function recordContextFailure(dir, reason) {
+  mkdirSync(dir, { recursive: true });
+  if (!contextFailed(dir)) writeFileSync(join(dir, 'context-failure.json'), JSON.stringify({ at: new Date().toISOString(), reason }));
+}
+
+function eventThread(root, ev) {
+  const id = ev.session_id;
+  const envId = process.env.CODEX_THREAD_ID;
+  if (!uuid.test(id || '') || ev.agent_id || (envId && envId !== id)) return null;
+  const rolloutName = typeof ev.transcript_path === 'string' ? basename(ev.transcript_path) : '';
+  return envId === id || existsSync(runtimeDir(root, id)) ||
+    (rolloutName.startsWith('rollout-') && rolloutName.endsWith('-' + id + '.jsonl')) ? id : null;
+}
+
+export function handoffSaved(root, id, dir) {
+  if (existsSync(join(dir, 'handoff')) || existsSync(join(dir, 'closed'))) return true;
+  const ids = optionalJson(join(root, '.kaif', 'farewell-capture.json')).closedSessionIds;
+  return Array.isArray(ids) && ids.includes(id);
+}
+export function rootOf(dir) {
+  let d = resolve(dir);
+  while (!existsSync(join(d, '.kaif', 'kaif.json'))) {
+    const up = dirname(d);
+    if (up === d) return null;
+    d = up;
+  }
+  return d;
+}
+
+function rolloutFor(id) {
+  const dirs = [join(process.env.CODEX_HOME || join(homedir(), '.codex'), 'sessions')];
+  while (dirs.length) {
+    const dir = dirs.pop();
+    if (!existsSync(dir)) continue;
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) dirs.push(join(dir, e.name));
+      else if (e.isFile() && e.name.startsWith('rollout-') && e.name.endsWith('-' + id + '.jsonl')) return join(dir, e.name);
+    }
+  }
+}
+
+export async function measurement(path, id, root, closingAt) {
+  if (!path || !existsSync(path)) return {};
+  const stream = createReadStream(path);
+  const lines = createInterface({ input: stream, crlfDelay: Infinity });
+  let meta;
+  try { for await (const line of lines) { meta = JSON.parse(line.replace(/^\uFEFF/, '')); break; } }
+  finally { lines.close(); stream.destroy(); }
+  if (meta?.type !== 'session_meta' || meta.payload?.id !== id || meta.payload.source?.subagent || meta.payload.source === 'subagent')
+    throw new Error('Transcript does not identify this main Codex thread.');
+  if (typeof meta.payload.cwd === 'string') {
+    const recordedRoot = rootOf(meta.payload.cwd);
+    if (!recordedRoot || relative(root, recordedRoot)) throw new Error('Codex thread belongs to a different project.');
+  }
+  // Only complete records from the tail. A large tool result can temporarily hide the latest sample.
+  const fd = openSync(path, 'r');
+  let rows, end;
+  try {
+    const size = statSync(path).size, start = Math.max(0, size - 4 * 1024 * 1024);
+    const buf = Buffer.alloc(size - start);
+    const n = readSync(fd, buf, 0, buf.length, start);
+    rows = buf.toString('utf8', 0, n).split('\n');
+    end = start + n - Buffer.byteLength(rows.pop()) - 1;
+    if (start) rows.shift();
+  } finally { closeSync(fd); }
+  let sample;
+  let sawUsage = false;
+  for (const line of rows.reverse()) {
+    const recordEnd = end;
+    end -= Buffer.byteLength(line) + 1;
+    if (sawUsage && (!Number.isSafeInteger(closingAt) || recordEnd <= closingAt)) break;
+    const r = JSON.parse(line);
+    if (r.type === 'compacted' || (r.type === 'event_msg' && r.payload?.type === 'context_compacted'))
+      return { sample, compacted: Number.isSafeInteger(closingAt) && recordEnd > closingAt };
+    if (sawUsage || r.type !== 'event_msg' || r.payload?.type !== 'token_count') continue;
+    sawUsage = true;
+    const info = r.payload.info, used = info?.last_token_usage?.total_tokens, win = info?.model_context_window;
+    if (Number.isSafeInteger(used) && used >= 0 && Number.isSafeInteger(win) && win > 0) sample = { used, win, recordEnd };
+  }
+  return { sample };
+}
+
+export function stageOf(sample) {
+  return sample && steps.findLast(([p]) => sample.used * 100 >= sample.win * p);
+}
+
+export const transcriptOf = (ev, prior, id) =>
+  ev.transcript_path || (prior.path && existsSync(prior.path) ? prior.path : rolloutFor(id));
+
+async function observedStage(root, ev, prior, id) {
+  try { return stageOf((await measurement(transcriptOf(ev, prior, id), id, root)).sample)?.[0] || 0; }
+  catch { return 0; }
+}
+
+// Sibling lifecycle commands may run in any order. Check the same transcript when the monitor
+// has not delivered the latest stage yet. A session crossing stays recorded even after compaction.
+export function markRefreshOff(dir) {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'refresh-off'), '');
+}
+
+export async function skipCodexRefresh(root, ev) {
+  const id = eventThread(root, ev);
+  if (!id) return false;
+  const dir = runtimeDir(root, id);
+  if (contextFailed(dir) || handoffSaved(root, id, dir) || existsSync(join(dir, 'refresh-off'))) return true;
+  const prior = optionalJson(join(dir, 'last-event.json'));
+  if (prior.level >= WARN || await observedStage(root, ev, prior, id) >= WARN) {
+    markRefreshOff(dir);
+    return true;
+  }
+  return false;
+}
+
+export async function skipCodexStopGuard(root, ev) {
+  const id = eventThread(root, ev);
+  if (!id) return false;
+  const dir = runtimeDir(root, id);
+  if (contextFailed(dir) || handoffSaved(root, id, dir) || existsSync(join(dir, 'handover-start.json'))) return true;
+  const paused = join(dir, 'paused');
+  if (existsSync(paused) && readFileSync(paused, 'utf8').trim() === 'owner-stop') return true;
+  const prior = optionalJson(join(dir, 'last-event.json'));
+  if (prior.closing >= EXPEDITE || prior.level >= EXPEDITE) return true;
+  try {
+    const { sample, compacted } = await measurement(transcriptOf(ev, prior, id), id, root, prior.sampleAt);
+    return compacted || closingStage(prior, stageOf(sample)) >= EXPEDITE;
+  } catch { return false; }
+}
+
+export function closingStage(prior, stage) {
+  const previous = prior.closing || (prior.level >= SOFT ? prior.level : 0);
+  return Math.max(previous, stage?.[0] >= SOFT ? stage[0] : 0);
+}
+
+const handoverFile = /^(?:STATUS\.md|FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT\.md)$/i;
+export function handoverTool(ev, root) {
+  const tool = ev.tool_name?.split(/[.:]/).at(-1), input = ev.tool_input || {};
+  const isHandoverFile = path => typeof path === 'string' &&
+    handoverFile.test(relative(root, resolve(ev.cwd || root, path)));
+  if (tool === 'apply_patch') {
+    const operations = [...String(input.command || '').matchAll(/^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$/gm)];
+    return operations.length > 0 && operations.every(m => isHandoverFile(m[1])) &&
+      !/^\*\*\* (?:Delete File|Move to):/m.test(input.command);
+  }
+  if (['Read', 'Write', 'Edit', 'MultiEdit'].includes(tool)) return isHandoverFile(input.file_path || input.path);
+  if (!['Bash', 'PowerShell', 'exec_command'].includes(tool)) return false;
+  const cmd = String(input.command || '').trim().replaceAll('\\', '/');
+  if (!cmd || /[\r\n;&|`$<>]/.test(cmd)) return false;
+  if (/^(?:git (?:status|diff|log|add|commit|push|rev-parse)\b|node tools\/commit\.mjs\b|(?:Get-Date|date)\b)/i.test(cmd)) return true;
+  if (/^node (?:\.kaif|framework)\/hooks\/(?:codex-context\.mjs\s+--(?:begin-handoff|handoff|measure(?:-force)?|loop-off)|context-window\.mjs\s+--measure|test-after-code\.mjs\s+--status|work-area-knowledge\.mjs\s+(?:pending|defer)\b)/i.test(cmd)) return true;
+  return /^(?:Get-Content|cat|rg)\s/i.test(cmd) &&
+    /(?:\bSTATUS\.md\b|\bFAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT\.md\b|\/end-chat-(?:soft|force)\/SKILL\.md\b)/i.test(cmd);
+}
 ``````
 
 > **FILE: `.kaif/hooks/context-window.mjs`** — refresh-hooks module — verbatim; wired by the install/update task (`kaif-core wire-hooks`, Claude Code), "hooks": "off" opts out (.kaif/hooks/README.md)
@@ -22331,6 +22529,10 @@ try {
 
   const future = ageMin < -FUTURE_TOLERANCE_MIN;
   if (future || ageMin > intervalMin) {
+    if (shape === 'claude' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+      const { skipCodexRefresh } = await import('./codex-window-state.mjs');
+      if (await skipCodexRefresh(root, input)) process.exit(0);
+    }
     const ageLabel = future ? `the marker "at" lies ${Math.ceil(-ageMin)} min in the future - no witness`
       : ageMin === Infinity ? 'no refresh witness found this session' : `last refresh ${Math.round(ageMin)} min ago`;
     const order =
@@ -22525,6 +22727,16 @@ handlers are preserved. Review the project registrations in Codex Settings > Hoo
 new chat use `node .kaif/hooks/context-window.mjs --alive` to check observed execution.
 Use `--measure` for current-thread usage. At 75/80/85/90/95 percent of the reported window
 the actions are warning, logical cut, soft closure, expedited soft closure and forced closure.
+The first measured 75% ends automatic canon refresh for that thread, including after a later
+prompt or compaction. Explicit owner refresh commands continue to apply. During an expedited
+handover the test and STATUS guards leave the work to the closing skill. Pending tests stay in
+`.kaif/test-debt.json` and go in the handover. Once the handover is saved, the Stop guards let
+the current thread finish.
+At the closing threshold, `PreToolUse` makes room for the handover by refusing ordinary work
+until the closing ritual starts. During expedited closure the same guard lets through the
+handover operations. The auto-only `PreCompact` hook refuses a native automatic compaction
+request if it still arrives. It records an incident if no handover was saved. Treat any
+observed compaction before handover as a failed run and continue in a new chat.
 Autonomous continuation uses the thread-scoped arm/disarm commands in the autoloop skill.
 The [Codex hook contract](https://learn.chatgpt.com/docs/hooks) defines Stop continuation.
 
@@ -22535,6 +22747,8 @@ hashes agree and trust differs, open the smoke-test thread in the workspace with
 letter spelling and run `--alive` there. Record the trust counts and the live `--alive` outcome
 individually. For a genuinely unapproved registration or a changed hash, review it in Codex
 Settings > Hooks. Approve hooks only through Codex.
+When launching a fresh Codex CLI from inside another Codex thread, omit the outer
+`CODEX_THREAD_ID` in the child process environment so the child uses its own thread identity.
 
 ### Work-area knowledge
 
@@ -22927,6 +23141,16 @@ the relevant script and a sample next to these.
     ],
     "PreToolUse": [
       {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      },
+      {
         "matcher": "Write|Edit|MultiEdit",
         "hooks": [
           {
@@ -22995,6 +23219,19 @@ the relevant script and a sample next to these.
             "timeout": 15,
             "statusMessage": "KAIF: test-after-code"
           },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
           {
             "type": "command",
             "command": "node .kaif/hooks/codex-context.mjs",
@@ -23191,6 +23428,10 @@ try {
   const [happened, trigger] = Object.prototype.hasOwnProperty.call(WORDING, source) ? WORDING[source] : SESSION_START;
   const root = projectRoot(cwd);
   if (closedSession(root, input)) process.exit(0);
+  if (shape === 'claude' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+    const { skipCodexRefresh } = await import('./codex-window-state.mjs');
+    if (await skipCodexRefresh(root, input)) process.exit(0);
+  }
   const markerPath = join(root, '.kaif', 'refresh-marker.json');
   const order =
     `KAIF context refresh (SessionStart${source ? ':' + source : ''}). ${happened}: ` +
@@ -23765,7 +24006,7 @@ try {
     }
     writeFileSync(memoryPath, JSON.stringify({ closureId: c.closureId, at: new Date().toISOString(), closedSessionIds }) + '\n');
     if (handoff && c.closureId === sid) {
-      rmSync(handoff, { force: true });
+      renameSync(handoff, join(dirname(handoff), 'closed'));
       rmSync(join(root, '.kaif', 'codex-runtime', sid, 'handover-start.json'), { force: true });
     }
   }
@@ -23829,10 +24070,11 @@ function projectRoot(cwd) {
 try {
   let cwd = process.cwd();
   let sessionId = 'unknown-session';
+  let input = {};
   try {
     // A leading U+FEFF is dropped before the parse (Windows PowerShell 5.1 puts it in front of any
     // string piped into a native command; RFC 8259 §8.1 lets a parser ignore it) — origin bug 119.
-    const input = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
+    input = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
     if (input.cwd) cwd = String(input.cwd);
     if (input.session_id) sessionId = String(input.session_id);
   } catch { /* unreadable stdin — defaults keep the guard functional */ }
@@ -23848,6 +24090,11 @@ try {
   if (!existsSync(statusPath)) process.exit(0);   // no STATUS.md — nothing to guard
   const statusAgeH = (Date.now() - statSync(statusPath).mtimeMs) / 3600000;
   if (statusAgeH <= STALE_HOURS) process.exit(0); // STATUS is fresh — silence is the normal state
+  const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
+  if (!kimi && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+    const { skipCodexStopGuard } = await import('./codex-window-state.mjs');
+    if (await skipCodexStopGuard(root, input)) process.exit(0);
+  }
 
   // Did this session actually do work? Dirty worktree or a commit within the window.
   // Any git failure (not a repo, git missing) → silent: never redden what we cannot observe.
@@ -23866,7 +24113,6 @@ try {
   const reason = `KAIF STATUS guard (fires once per session): ${observed}, but ${STATUS_FILE} was last ` +
     `touched ~${Math.round(statusAgeH)} h ago. Update ${statusPath} with the current state — or state explicitly ` +
     `in the chat why nothing in it changed. Then follow the active task's completion conditions.`;
-  const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
   if (kimi) { console.error(reason); process.exit(2); }
   process.stdout.write(JSON.stringify({ decision: 'block', reason }));
 } catch { /* a hook must never take the session down with it */ }
@@ -24308,6 +24554,10 @@ try {
     const root = process.env.CLAUDE_PROJECT_DIR || projectRoot(ev.cwd);
     const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
     if (kimi && !existsSync(join(root, DEPLOYMENT))) process.exit(0);
+    if (!kimi && ev.hook_event_name === 'Stop' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+      const { skipCodexStopGuard } = await import('./codex-window-state.mjs');
+      if (await skipCodexStopGuard(root, ev)) process.exit(0);
+    }
     const r = handle(ev, load(root), root, rulesOf(configOf(root)), new Date().toISOString(), { kimi });
     save(root, r.state);
     if (r.out && kimi && r.out.decision === 'block') { console.error(r.out.reason); process.exit(2); }
@@ -24492,7 +24742,8 @@ function matchingAreas(areas, event) {
     JSON.stringify(input, (_, value) => typeof value === 'string' ? value.replaceAll('\\', '/') : value);
   // The documented reader and close commands must remain callable from the guarded shell.
   if (shell && /^\s*node\s+(?:"[^"\r\n]+\/work-area-knowledge\.mjs"|\.kaif\/hooks\/work-area-knowledge\.mjs)\s+(?:list|pending|defer|read|found|record|repeat)(?:\s+(?:"[^"\r\n]*"|'[^'\r\n]*'|[^"'\s;&|]+))*\s*$/u.test(body)) return [];
-  if (shell && /^\s*node\s+(?:"[^"\r\n]+\/codex-context\.mjs"|(?:\.kaif|framework)\/hooks\/codex-context\.mjs)\s+(?:--begin-handoff|--handoff(?:\s+--defer-knowledge)?|--measure(?:-force)?|--loop-off)\s*$/u.test(body)) return [];
+  if (shell && /^\s*node\s+(?:"[^"\r\n]+\/codex-context\.mjs"|(?:\.kaif|framework)\/hooks\/codex-context\.mjs)\s+(?:--begin-handoff|--handoff(?:\s+--defer-knowledge)?|--measure(?:-force)?|--refresh-due|--loop-off)\s*$/u.test(body)) return [];
+  if (shell && /^\s*node\s+(?:"[^"\r\n]+\/test-after-code\.mjs"|(?:\.kaif|framework)\/hooks\/test-after-code\.mjs)\s+--status\s*$/u.test(body)) return [];
   const toolNames = event.tool_name === 'apply_patch' ? ['apply_patch', 'Edit', 'Write'] : [event.tool_name];
   return [...areas].filter(([, area]) => area.operations.some(op => toolNames.includes(op.tool) &&
     (!op.input || op.input.test(body) || (normalPaths !== body && op.input.test(normalPaths)))));
@@ -24598,7 +24849,7 @@ function runCommand(root, areas, args) {
   console.log(`Knowledge check closed for ${id}.`);
 }
 
-function hookOutput(root, areas, event) {
+async function hookOutput(root, areas, event) {
   if (!areas.size || !event.session_id) return null;
   const session = reportedSession(event);
   const state = sessionState(root, session);
@@ -24619,6 +24870,10 @@ function hookOutput(root, areas, event) {
     return `${id}: For a new fact run ${command('found', id, owner)} "<fact>", then update ${area.notes} and record the evidence. For a repeat run ${command('repeat', id, owner)} "<reason>".`;
   };
   if (phase === 'Stop' || phase === 'SubagentStop') {
+    if (phase === 'Stop' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+      const { skipCodexStopGuard } = await import('./codex-window-state.mjs');
+      if (await skipCodexStopGuard(root, event)) return null;
+    }
     if (codexId.test(session)) {
       const runtime = join(root, '.kaif', 'codex-runtime', session);
       const paused = join(runtime, 'paused');
@@ -24666,7 +24921,7 @@ function hookOutput(root, areas, event) {
   return null;
 }
 
-function main(args, launcherRoot) {
+async function main(args, launcherRoot) {
   try {
     const event = args.length ? null : JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
     const installedRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -24679,7 +24934,7 @@ function main(args, launcherRoot) {
       else if (config.hooks !== 'off') {
         const errors = [];
         const areas = loadAreas(root, config, error => errors.push(error.message));
-        const reply = hookOutput(root, areas, event);
+        const reply = await hookOutput(root, areas, event);
         if (reply || errors.length) console.log(JSON.stringify({ ...reply, ...(errors.length ? { systemMessage: errors.join('\n') } : {}) }));
       }
     }
@@ -24692,7 +24947,7 @@ function main(args, launcherRoot) {
 }
 
 export const runHook = root => main([], root);
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) main(process.argv.slice(2));
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) await main(process.argv.slice(2));
 ``````
 
 > **FILE: `.kaif/_owner-voice-template.md`** — the owner-voice portrait skeleton — optional; /owner-voice copies it to AUTHOR_STYLOMETRY.md and fills the copy

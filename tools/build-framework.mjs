@@ -537,6 +537,9 @@ const RENAMES_BY_VERSION = {
 // A rule change of the previous version is declared here and the update task surfaces it in a
 // separate "decisions for the OWNER" section — never merged silently.
 const POLICY_CHANGES_BY_VERSION = {
+  '2.10': [
+    "Apply compatible release rules, including when an older update task says to accept the entire policy list. Keep any local KAIF rule that conflicts with the release pending the project owner's decision. Collect the local behavior, incoming behavior and consequences in one review; open issues in that review keep final verification pending.",
+  ],
   // INERT until version() says 2.9 (epic SW, 2026-09-29): read by the policy gate only on the 2.8→2.9 interval.
   '2.9': [
     "The rule changes of a release are ACCEPTED with the version — this list included (2.9, epic SW; origin issue #114 — the KAIF owner's word in his field project, rendered from Russian: what KAIF delivers with an update is accepted without questions; three field interviews in a row answered \"accept all\"): do not put these lines to the project owner as questions, even where the task of an older core tells you to; name each in the field report and in the farewell. A question to the owner is legal ONLY where a rule collides with a decision he recorded himself (an [OWNER] line), with the address of that decision in the question.",

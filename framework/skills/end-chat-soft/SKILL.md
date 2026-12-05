@@ -18,13 +18,9 @@ Run the closing as the skill where the agent system knows it — with hooks runn
 denies an early one; an agent system can withhold the project's hooks and skills from a session (a folder it does not trust), and then
 this step IS the gate. «The window feels full» is not a measurement: a session closed «by the window» at 53 % (KAIF 2.10).
 Once the measured window reaches the closing level, do not take another task in this chat: enter this closure and finish it. A new owner
-message does not clear that obligation while the window remains above the level. Compaction is a closure incident, not permission for ordinary work: record it and finish the forced handover.
+message does not clear that obligation while the window remains above the level. Save the handover before automatic compaction. If Codex reaches compaction first, report the failed context control and resume in a new chat from the last saved state.
 
 ## Phase A. The advance order — keep working to a natural cut
-
-In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
-
-When the project registers work areas, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` before saving the handover. Close each current-session check through its notes or a reasoned repeat, using the hook's session ID if requested.
 
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
@@ -44,6 +40,12 @@ Run the steps **in order**, narrate briefly. Don't skip steps. A step fails — 
 human, don't continue blindly.
 
 ### Step 1. Record status & the handover in STATUS.md
+
+**Expedited Codex close at 90%.** Follow this branch as soon as the monitor asks you to expedite, even if an earlier soft-closure step is underway. Run `--begin-handoff` if needed, then save `STATUS.md` and the farewell with the patch tool. Record unfinished testing, work-area notes, and skipped closing checks in `STATUS.md` for the next chat. Run `--handoff` after saving both files. Add `--defer-knowledge` when open work-area checks remain and you have recorded them. Finish this chat after handoff. At 95% follow the forced closing skill.
+
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`). At 90% expedite this handover and use `node .kaif/hooks/test-after-code.mjs --status` to record outstanding tests and their next checks in `STATUS.md`.
+
+When the project registers work areas, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` before saving the handover. Close each current-session check through its notes or a reasoned repeat, using the hook's session ID if requested.
 
 Update `STATUS.md`:
 - **What was done in this chat** — concrete, tied to bugs/features and files.

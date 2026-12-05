@@ -122,6 +122,10 @@ try {
   const [happened, trigger] = Object.prototype.hasOwnProperty.call(WORDING, source) ? WORDING[source] : SESSION_START;
   const root = projectRoot(cwd);
   if (closedSession(root, input)) process.exit(0);
+  if (shape === 'claude' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+    const { skipCodexRefresh } = await import('./codex-window-state.mjs');
+    if (await skipCodexRefresh(root, input)) process.exit(0);
+  }
   const markerPath = join(root, '.kaif', 'refresh-marker.json');
   const order =
     `KAIF context refresh (SessionStart${source ? ':' + source : ''}). ${happened}: ` +

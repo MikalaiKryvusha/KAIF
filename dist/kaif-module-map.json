@@ -1,7 +1,7 @@
 {
   "framework": "KAIF",
   "version": "2.10",
-  "released": "2026-11-22",
+  "released": "2026-12-05",
   "moduleCount": 849,
   "files": {
     "AGENT_GUIDE.md": [
@@ -53,7 +53,7 @@
       {
         "signature": "### Context refresh — the re-read rule and its witness",
         "class": "static",
-        "sha256": "ecead3731bb6922eafaf25635cdc4face3d3ebb22f5d5754ece951bd27bd7188",
+        "sha256": "31570eb78b14c3899f33158afe493c9cdc414e948c3709e3e166659d8da8e5af",
         "lines": [
           182,
           218
@@ -307,10 +307,10 @@
       {
         "signature": "## The core idea",
         "class": "static",
-        "sha256": "8e570792b21abadfb1098764753893aca5f14eccf5895906cc877c875652a030",
+        "sha256": "bc43d0720ff8d4d445c422b9a8a65a5958e15f3ffe780b9c49b191e618beb6cb",
         "lines": [
           9,
-          28
+          30
         ]
       },
       {
@@ -318,8 +318,8 @@
         "class": "static",
         "sha256": "ccbaeaf74b14b2abc327390c4928d23d4ebe5d8e855c25fae3e21300ee4e49e2",
         "lines": [
-          29,
-          48
+          31,
+          50
         ]
       },
       {
@@ -327,8 +327,8 @@
         "class": "static",
         "sha256": "7ab2c24e76ddb053f498e93f34d2bfd4050aca9c3308312a84920ebbd45c549d",
         "lines": [
-          49,
-          61
+          51,
+          63
         ]
       },
       {
@@ -336,8 +336,8 @@
         "class": "static",
         "sha256": "f4558eedf7642d181ffabfb3c3e858d6079545795aabc32bd290d78fee8d96dc",
         "lines": [
-          62,
-          67
+          64,
+          69
         ]
       },
       {
@@ -345,8 +345,8 @@
         "class": "static",
         "sha256": "e0cffb2093b102c9926f9204de419c668e1a7b37913bea889334a8184d5ca8d8",
         "lines": [
-          68,
-          72
+          70,
+          74
         ]
       },
       {
@@ -354,8 +354,8 @@
         "class": "static",
         "sha256": "9e0a561118db31d3e86552d594df17c577a3e34447237d7831d9e4a1b0e25a38",
         "lines": [
-          73,
-          94
+          75,
+          96
         ]
       },
       {
@@ -363,8 +363,8 @@
         "class": "static",
         "sha256": "a390d457efe399b53a568cf0f376c7dfc44b5e52fdfb3cddb7b7aa4d984e5bbb",
         "lines": [
-          95,
-          101
+          97,
+          103
         ]
       },
       {
@@ -372,8 +372,8 @@
         "class": "static",
         "sha256": "afd2b4f84aad03bcbd6b5d1828ae499dc7d80ebb246d1cef5311c58b783ded4f",
         "lines": [
-          102,
-          107
+          104,
+          109
         ]
       },
       {
@@ -381,8 +381,8 @@
         "class": "static",
         "sha256": "5a8909e9e7719bddab57ab24ae4fe794f0b12b41d3a0253437c48940a79681cc",
         "lines": [
-          108,
-          118
+          110,
+          120
         ]
       },
       {
@@ -390,8 +390,8 @@
         "class": "static",
         "sha256": "9410bb10dccb1661fedcca3edde970ca121a8f2683b7a1197910446507fd3664",
         "lines": [
-          119,
-          124
+          121,
+          126
         ]
       },
       {
@@ -399,8 +399,8 @@
         "class": "static",
         "sha256": "c5ab1e27e4aacd2826492f04e8c0243dd85b9719c2e908b853be78f25f2dace0",
         "lines": [
-          125,
-          129
+          127,
+          131
         ]
       },
       {
@@ -408,8 +408,8 @@
         "class": "static",
         "sha256": "b1ea5e02037cda1107dc42b32669d85766bd5633a2f7cfd818cc8e6466dafeba",
         "lines": [
-          130,
-          135
+          132,
+          137
         ]
       },
       {
@@ -417,8 +417,8 @@
         "class": "static",
         "sha256": "f441d4b91e43821ed2a8a17277b3e22a3bd79c7521e514a27aa656c8650f5452",
         "lines": [
-          136,
-          143
+          138,
+          145
         ]
       },
       {
@@ -426,8 +426,8 @@
         "class": "static",
         "sha256": "4d1c950dd4713c2db6495e9a4dd2387743524f790c2b2a2a54f85cc24b157781",
         "lines": [
-          144,
-          152
+          146,
+          154
         ]
       },
       {
@@ -435,8 +435,8 @@
         "class": "static",
         "sha256": "708b569cb8e37a7ced42986d401874482872b41b70a4a220cbcf53c749831636",
         "lines": [
-          153,
-          190
+          155,
+          192
         ]
       },
       {
@@ -444,8 +444,8 @@
         "class": "static",
         "sha256": "d1013fff19dc40b98e193cd1cdefa2e84077c84b79a7706b253359d03928154a",
         "lines": [
-          191,
-          195
+          193,
+          197
         ]
       },
       {
@@ -453,8 +453,8 @@
         "class": "static",
         "sha256": "896fce9dd3e53cbbc489f11075ab5ca0d1c1c9bd306790ddc4b7fec8a7815230",
         "lines": [
-          196,
-          200
+          198,
+          202
         ]
       },
       {
@@ -462,8 +462,8 @@
         "class": "static",
         "sha256": "2729cbf0b01244a7ef42ee854eeab51f72d3d693a8531ea8bbba80f5ef41bffd",
         "lines": [
-          201,
-          208
+          203,
+          210
         ]
       },
       {
@@ -471,8 +471,8 @@
         "class": "static",
         "sha256": "5137504fc6aea1fcfbdde8bb97c6e3b435c3a803961e9e70bdc35198d0efc049",
         "lines": [
-          209,
-          219
+          211,
+          221
         ]
       },
       {
@@ -480,8 +480,8 @@
         "class": "static",
         "sha256": "15502381e89442e396a23717a74fbea4b5d8b29ecbdbfeba9de2b15d1f298d7c",
         "lines": [
-          220,
-          232
+          222,
+          234
         ]
       },
       {
@@ -489,8 +489,8 @@
         "class": "static",
         "sha256": "9ef8eaffe036fb9256c9094b298b526ee9463a75e2ad0c9f93c40f737efadd6d",
         "lines": [
-          233,
-          248
+          235,
+          250
         ]
       },
       {
@@ -498,8 +498,8 @@
         "class": "static",
         "sha256": "de3849bd509c78e924e2b64276ae18ddda07921fa935c35f80b176136792a5f8",
         "lines": [
-          249,
-          258
+          251,
+          260
         ]
       }
     ],
@@ -1294,7 +1294,7 @@
       {
         "signature": "### 7.3 Agent systems",
         "class": "static",
-        "sha256": "89b09e60c58b166761fd2cb7cdc397c6606661d565b46481ec2f0ca3a17a404a",
+        "sha256": "4b8e94ece63b146c71e27fe892f637937fb26a5fe7023d20c153db197fbe1b68",
         "lines": [
           222,
           237
@@ -1411,10 +1411,10 @@
       {
         "signature": "### 10.3 The update task",
         "class": "static",
-        "sha256": "74fc292f61bb7eb16f27c4b6bd5f087c13431fd806bc18a36f24e2a4c90f5954",
+        "sha256": "579ae1687345a8338f58550c5eb6de3ec31c292c0681078f5a9075250418f3c8",
         "lines": [
           365,
-          411
+          413
         ]
       },
       {
@@ -1422,8 +1422,8 @@
         "class": "static",
         "sha256": "482e52c71eb2d7abdba4a8f948ec7b59f6e88fff6a2c3e959ac0ad363803f6e2",
         "lines": [
-          412,
-          419
+          414,
+          421
         ]
       },
       {
@@ -1431,8 +1431,8 @@
         "class": "static",
         "sha256": "54a655d9b3958eb1b346c258474fc292b89faa672051f9b447f460f35212ae9a",
         "lines": [
-          420,
-          430
+          422,
+          432
         ]
       },
       {
@@ -1440,8 +1440,8 @@
         "class": "static",
         "sha256": "5869d546cf5573b2306e3da279ca023d534c0ca4f9370752cb4233c33dc9e537",
         "lines": [
-          431,
-          439
+          433,
+          441
         ]
       },
       {
@@ -1449,8 +1449,8 @@
         "class": "static",
         "sha256": "19aa71bc5c714358579e6fd001edfefac7d6dfd1486a243dc7629563bbe4c043",
         "lines": [
-          440,
-          467
+          442,
+          469
         ]
       },
       {
@@ -1458,8 +1458,8 @@
         "class": "static",
         "sha256": "d8ebe520d31ce767348793780a6a95b3fcfe3b205f363370e11f70486112a397",
         "lines": [
-          468,
-          488
+          470,
+          490
         ]
       },
       {
@@ -1467,8 +1467,8 @@
         "class": "static",
         "sha256": "ad110ec27bae4a7026246cfe0ec52e2602ab842342c829837be8b36b61e22e9b",
         "lines": [
-          489,
-          490
+          491,
+          492
         ]
       },
       {
@@ -1476,8 +1476,8 @@
         "class": "static",
         "sha256": "bcff53dfede208a04ec9f4e8dad4bc5d776ba388dfdabac29756452a8417d12c",
         "lines": [
-          491,
-          496
+          493,
+          498
         ]
       },
       {
@@ -1485,8 +1485,8 @@
         "class": "static",
         "sha256": "2ac0a888bff20e43e4cc1ab04c648898e525ad70ad501b0a85d1ad8da1d799bf",
         "lines": [
-          497,
-          503
+          499,
+          505
         ]
       },
       {
@@ -1494,8 +1494,8 @@
         "class": "adaptive",
         "sha256": "303b893e96dc6fb6162523994d2cb54be67befe3c0ed38f9f47d8d019ba7ce95",
         "lines": [
-          504,
-          522
+          506,
+          524
         ]
       },
       {
@@ -1503,8 +1503,8 @@
         "class": "static",
         "sha256": "6f7648b0a57f98886eb1637a224810c7759713f5097d9b67bedb71174295f054",
         "lines": [
-          523,
-          524
+          525,
+          526
         ]
       },
       {
@@ -1512,8 +1512,8 @@
         "class": "static",
         "sha256": "d794fa00dc204dfff5f06fc9d7222b13f88c90eff8819ee14c0fd22e341de0d3",
         "lines": [
-          525,
-          545
+          527,
+          547
         ]
       },
       {
@@ -1521,8 +1521,8 @@
         "class": "static",
         "sha256": "217214fec2234d4f7d095721805e1ba39e2dee28621224b412257971549b13b3",
         "lines": [
-          546,
-          554
+          548,
+          556
         ]
       },
       {
@@ -1530,8 +1530,8 @@
         "class": "static",
         "sha256": "ebf4c256d3e38aebfcb1e555c7047795d02a8ca469c58ffcf55b7fbb56153d52",
         "lines": [
-          555,
-          563
+          557,
+          565
         ]
       },
       {
@@ -1539,8 +1539,8 @@
         "class": "static",
         "sha256": "003ce058cd7cc128879e3e00791dcdb65305fe5c5a30b549661d8fde22a90ce9",
         "lines": [
-          564,
-          573
+          566,
+          575
         ]
       },
       {
@@ -1548,8 +1548,8 @@
         "class": "static",
         "sha256": "f8b1f25f5b3bdda9521f697c6c273bc9e8519bc570fd6f9f83c8ced3dc98cf94",
         "lines": [
-          574,
-          590
+          576,
+          592
         ]
       },
       {
@@ -1557,8 +1557,8 @@
         "class": "static",
         "sha256": "21bc98063adcfd258a1fc6c01a35a0463b25fe6f20204d3e7ac5432df9508649",
         "lines": [
-          591,
-          682
+          593,
+          684
         ]
       },
       {
@@ -1566,8 +1566,8 @@
         "class": "static",
         "sha256": "d4990bba1bd53d7098c73e44628e981f8aad762d63658dc92be9de8675251ea1",
         "lines": [
-          683,
-          695
+          685,
+          697
         ]
       },
       {
@@ -1575,8 +1575,8 @@
         "class": "static",
         "sha256": "32adc9f3090268592dc72d360ac755c5f0c324830be4bdccdb03dd845b6323f0",
         "lines": [
-          696,
-          704
+          698,
+          706
         ]
       },
       {
@@ -1584,8 +1584,8 @@
         "class": "static",
         "sha256": "e02e472145f7b7ed7a2f50c53ae73153a828aeec2a2d10b322ca5d5d4f3f9c90",
         "lines": [
-          705,
-          714
+          707,
+          716
         ]
       },
       {
@@ -1593,8 +1593,8 @@
         "class": "static",
         "sha256": "ccae91808afe9d34c7f973a2aa277261ccabc3f3719f3edd8c7abf7befed68d3",
         "lines": [
-          715,
-          725
+          717,
+          727
         ]
       },
       {
@@ -1602,8 +1602,8 @@
         "class": "static",
         "sha256": "1612157c91aec3d625dcfd4dbfefefaeb4f25456a3098e6cd773affa55c070cd",
         "lines": [
-          726,
-          731
+          728,
+          733
         ]
       },
       {
@@ -1611,8 +1611,8 @@
         "class": "static",
         "sha256": "e8d18b25f1903d2591db789e71d65a3c492e61499ba70de3ed06a0dcc8c87e6f",
         "lines": [
-          732,
-          738
+          734,
+          740
         ]
       },
       {
@@ -1620,8 +1620,8 @@
         "class": "static",
         "sha256": "4ea74ff13ff4bf7be4d99944266790a9007da65691fb793101c90a8b2e57524c",
         "lines": [
-          739,
-          747
+          741,
+          749
         ]
       },
       {
@@ -1629,8 +1629,8 @@
         "class": "static",
         "sha256": "5628af9f9f9b91cc5fd9315ae553830d2d661f28191eb3006afd2408ba66b743",
         "lines": [
-          748,
-          754
+          750,
+          756
         ]
       },
       {
@@ -1638,8 +1638,8 @@
         "class": "static",
         "sha256": "f72d4db874c50f6139cf6ba4173a868ed48c33f933bc5692a5f5b495b94953bc",
         "lines": [
-          755,
-          764
+          757,
+          766
         ]
       },
       {
@@ -1647,8 +1647,8 @@
         "class": "static",
         "sha256": "2b681b6c64836963e93dce4e6e93a20d0ba1b54b6b165b9d734f82725f558e28",
         "lines": [
-          765,
-          773
+          767,
+          775
         ]
       },
       {
@@ -1656,8 +1656,8 @@
         "class": "static",
         "sha256": "826946b97cc4b1cfe8b0436ef94df455e5f4fd36a1a47631942879c479647aaf",
         "lines": [
-          774,
-          779
+          776,
+          781
         ]
       },
       {
@@ -1665,8 +1665,8 @@
         "class": "static",
         "sha256": "978a252ba4a8e44c79b42a7690f1137152355d50489cab33544504ac67429dfe",
         "lines": [
-          780,
-          807
+          782,
+          809
         ]
       },
       {
@@ -1674,8 +1674,8 @@
         "class": "static",
         "sha256": "fef4a9cd8b9166636f67870d0b6b3d29651a72afda1a2c921083073ee9877f5f",
         "lines": [
-          808,
-          846
+          810,
+          848
         ]
       },
       {
@@ -1683,8 +1683,8 @@
         "class": "static",
         "sha256": "31bf32d35a32fc77fc73fc9ec9ccbfe308463ade853aee439008fdf23dd9bcf0",
         "lines": [
-          847,
-          853
+          849,
+          855
         ]
       },
       {
@@ -1692,8 +1692,8 @@
         "class": "static",
         "sha256": "2c022a7d34595642eba779dee292adfe9c33b59c1a22257d890236b0618601a7",
         "lines": [
-          854,
-          863
+          856,
+          865
         ]
       },
       {
@@ -1701,8 +1701,8 @@
         "class": "static",
         "sha256": "7af7735e7828f03a80677aeb4da3b1b00e561dcc78be863fcbdfa48054175514",
         "lines": [
-          864,
-          874
+          866,
+          876
         ]
       },
       {
@@ -1710,8 +1710,8 @@
         "class": "static",
         "sha256": "6623e80c05377f674c5de22ca1dce0ecf413fd3a33f455e1581302aee8022622",
         "lines": [
-          875,
-          879
+          877,
+          881
         ]
       },
       {
@@ -1719,8 +1719,8 @@
         "class": "static",
         "sha256": "15b64e071993fe1280a6ed93d597b4d71fc45a3e86552aec746f5c3b71b95f35",
         "lines": [
-          880,
-          886
+          882,
+          888
         ]
       },
       {
@@ -1728,8 +1728,8 @@
         "class": "static",
         "sha256": "bbec52047f81840075f57f1bc71267543b664b776ea3c7dbf59b28774f3760d1",
         "lines": [
-          887,
-          912
+          889,
+          914
         ]
       },
       {
@@ -1737,8 +1737,8 @@
         "class": "static",
         "sha256": "780561c508848fd6231edb22a7c2b6af355bac3ee5042d1a5a4bdfed68dfc78c",
         "lines": [
-          913,
-          926
+          915,
+          928
         ]
       },
       {
@@ -1746,8 +1746,8 @@
         "class": "static",
         "sha256": "37270bdb49877ebc54fb99fbe8468b16bddd65c83b0d5c03ab93afd9eab883ef",
         "lines": [
-          927,
-          935
+          929,
+          937
         ]
       },
       {
@@ -1755,8 +1755,8 @@
         "class": "static",
         "sha256": "9811ab96edcfd4a192ac5af1654029b54a29e6f971a66d8c56af275a0acbf91d",
         "lines": [
-          936,
-          946
+          938,
+          948
         ]
       },
       {
@@ -1764,8 +1764,8 @@
         "class": "static",
         "sha256": "5639bdfbaca5ee8c80f4d969046e0c29592c2090cb463d21e7eb9179439703cd",
         "lines": [
-          947,
-          953
+          949,
+          955
         ]
       },
       {
@@ -1773,8 +1773,8 @@
         "class": "static",
         "sha256": "886030ff7772213a7eecbb2d5c708e9129b98b65af4a26cd4c2565f8fdeab406",
         "lines": [
-          954,
-          959
+          956,
+          961
         ]
       },
       {
@@ -1782,8 +1782,8 @@
         "class": "static",
         "sha256": "edc770e5d3fc57562a917bba949792b7f7632f740769440ab6a2bd6250f597d3",
         "lines": [
-          960,
-          964
+          962,
+          966
         ]
       },
       {
@@ -1791,8 +1791,8 @@
         "class": "static",
         "sha256": "c008f51946a3babc7d769a80a6bcc91691d316c3e29d795d3c9c9ba72f87172c",
         "lines": [
-          965,
-          970
+          967,
+          972
         ]
       },
       {
@@ -1800,8 +1800,8 @@
         "class": "static",
         "sha256": "c6bcce46ea3dcfecf55938dbb3dc74ba4ca762d696e75ecf8b8286e9af18cc47",
         "lines": [
-          971,
-          977
+          973,
+          979
         ]
       },
       {
@@ -1809,8 +1809,8 @@
         "class": "static",
         "sha256": "f3b1b877673c263545adbc32cda0cc3e3bc0e9459f9bbfbc97a84df8658924b9",
         "lines": [
-          978,
-          983
+          980,
+          985
         ]
       },
       {
@@ -1818,8 +1818,8 @@
         "class": "static",
         "sha256": "0d503ab49ceb631eaee2884db612d0745a553a31f70328764a928c6a49263555",
         "lines": [
-          984,
-          988
+          986,
+          990
         ]
       }
     ],
@@ -2413,7 +2413,7 @@
       {
         "signature": "# /end-chat-force — the urgent closure: save what must not be lost, and go",
         "class": "static",
-        "sha256": "f9cb0a26988496e7a891cded828ba7593d75ffc786b1aaaeaad7225321f0f2fa",
+        "sha256": "43726db87948949944c79ec803a5fc0d9547ab48328cf660c62194496308e182",
         "lines": [
           6,
           20
@@ -2422,10 +2422,10 @@
       {
         "signature": "## Step 1. The handover — only what must not be lost",
         "class": "static",
-        "sha256": "e1ea225dc1e51a270810676d367710571e7b6400f7cbde8cb469f405feba1851",
+        "sha256": "33362e1b3ea8e14613c277b260adfa86e14c4f26bad9cb78fc29c8b43b3ca245",
         "lines": [
           21,
-          46
+          48
         ]
       },
       {
@@ -2433,8 +2433,8 @@
         "class": "static",
         "sha256": "610605c363efc1e634348a6e7ca5a1baff397a0bbca730647d96a7e97b75b586",
         "lines": [
-          47,
-          62
+          49,
+          64
         ]
       },
       {
@@ -2442,8 +2442,8 @@
         "class": "static",
         "sha256": "e993aac9c92eac840556e230fd86d6bc5b713e12a93e65404a62cfc170401175",
         "lines": [
-          63,
-          70
+          65,
+          72
         ]
       },
       {
@@ -2451,8 +2451,8 @@
         "class": "static",
         "sha256": "f1c5ade6edd4a479c50bf1f8aac32e6463a7c7b9a6b7fb14478c62cc97730350",
         "lines": [
-          71,
-          83
+          73,
+          85
         ]
       },
       {
@@ -2460,8 +2460,8 @@
         "class": "static",
         "sha256": "d460cddf3c9477ef17f7b8ecd535bc20de3df7a8c51a226ead43be898506ca8f",
         "lines": [
-          84,
-          90
+          86,
+          92
         ]
       }
     ],
@@ -2487,7 +2487,7 @@
       {
         "signature": "## Step 0. Who closes — the owner's word or a MEASURED window",
         "class": "static",
-        "sha256": "2a084b5c460eadae45b9900682c312a0feca57d869c853b973eb6e81646de8b2",
+        "sha256": "7c3fda9e4fc83f17754ae8e0277dabb815e7356256512995220c5751175e9a7b",
         "lines": [
           12,
           22
@@ -2496,10 +2496,10 @@
       {
         "signature": "## Phase A. The advance order — keep working to a natural cut",
         "class": "static",
-        "sha256": "1580495177cbccf0d2df699a4fa616a01e9c7e6867320c82013d0f4a42041889",
+        "sha256": "0fe333cdeaa51b45fcbe1cb53241b951e18dd1cd2df67397b67010dc0986797d",
         "lines": [
           23,
-          40
+          36
         ]
       },
       {
@@ -2507,17 +2507,17 @@
         "class": "static",
         "sha256": "fb48d6f4f748e6d0e7eb25248b9f4f479053fd8d56ea38d54f675501ae92b745",
         "lines": [
-          41,
-          45
+          37,
+          41
         ]
       },
       {
         "signature": "### Step 1. Record status & the handover in STATUS.md",
         "class": "static",
-        "sha256": "8ee32e238267274f87684991c15380ff5ac53afe66f32033173194bad8761234",
+        "sha256": "7b10e907713f30ebe5c3eef8ef43cc1b08c40f350e30df878d7bcf01e24fcbf7",
         "lines": [
-          46,
-          113
+          42,
+          115
         ]
       },
       {
@@ -2525,8 +2525,8 @@
         "class": "static",
         "sha256": "4e8599aeac84993369d303fdb7c012d1f1891acca2d35e1681076ae1c298d666",
         "lines": [
-          114,
-          118
+          116,
+          120
         ]
       },
       {
@@ -2534,8 +2534,8 @@
         "class": "static",
         "sha256": "d6a4e5b14a166eab1e079a8b651ce7d4d3238dbfaf96c43a3ed0f1d44b6294ef",
         "lines": [
-          119,
-          125
+          121,
+          127
         ]
       },
       {
@@ -2543,8 +2543,8 @@
         "class": "adaptive",
         "sha256": "b10fbfd5b04cc6366c6475bee1fe1f25436ab81eab643ac909ee0dff453145fd",
         "lines": [
-          126,
-          142
+          128,
+          144
         ]
       },
       {
@@ -2552,8 +2552,8 @@
         "class": "static",
         "sha256": "0c804b7621610f2abb78da821377d00b9af5cea4f7dea1319b4fc3054a31f5ca",
         "lines": [
-          143,
-          165
+          145,
+          167
         ]
       },
       {
@@ -2561,8 +2561,8 @@
         "class": "static",
         "sha256": "8c506516d21fac4a2e22a2043ea602691caaf5b73e20329462d9a9cf777bd193",
         "lines": [
-          166,
-          182
+          168,
+          184
         ]
       }
     ],
@@ -2709,7 +2709,7 @@
       {
         "signature": "## Default mode: judge the work",
         "class": "static",
-        "sha256": "35d0c2ed227f4fe9904987bba26baac4ec0073665b4cd26205ed586d6f017535",
+        "sha256": "f76d40538baf156e65e69db01b425f1836cce5e90ed162d07528eca66f58b9e9",
         "lines": [
           23,
           92
@@ -3619,10 +3619,10 @@
       {
         "signature": "## Procedure",
         "class": "static",
-        "sha256": "bc24731ba273938c8cba8d471c9a069ade324c6e3189a8fbde5621dee8913515",
+        "sha256": "c2c8702a355408f562db74a114a0b256f0206558552dfc9b8bfc9800dded8835",
         "lines": [
           33,
-          118
+          129
         ]
       },
       {
@@ -3630,8 +3630,8 @@
         "class": "static",
         "sha256": "ed2fbbc607c4c7c783f3d3cf04090c458ff988c30bcce6a4b68e2aa6392a8f32",
         "lines": [
-          119,
-          124
+          130,
+          135
         ]
       }
     ],
@@ -4213,10 +4213,10 @@
       {
         "signature": "## What to do",
         "class": "static",
-        "sha256": "5a680468e7a215b5353e0d08e7f2fbb318e48acf6b0115472cff97728c9684a6",
+        "sha256": "b4d339e4eec122be90149c13158431a702bf140cbae30b1b04fd6fea729017ec",
         "lines": [
           11,
-          64
+          72
         ]
       },
       {
@@ -4224,8 +4224,8 @@
         "class": "static",
         "sha256": "3728a89fb383a71183a9489e08109cb0372005f873e34498015831147c1dfb41",
         "lines": [
-          65,
-          69
+          73,
+          77
         ]
       }
     ],
@@ -5754,10 +5754,10 @@
       {
         "signature": "### Codex installation and update",
         "class": "static",
-        "sha256": "d6588df6b6f9c67f538624af2544bcc2046c3db122b976407738ab7d5a1645dd",
+        "sha256": "6867c7e78358d94bfd210fa87a7f2ab3c9a3bed24aa195c45abc4d786701f99c",
         "lines": [
           12,
-          30
+          42
         ]
       },
       {
@@ -5765,8 +5765,8 @@
         "class": "static",
         "sha256": "ddfd6544e46b475b704198659f533b0138116f74b76cebc9bbc3100eebd8734c",
         "lines": [
-          31,
-          146
+          43,
+          158
         ]
       },
       {
@@ -5774,8 +5774,8 @@
         "class": "static",
         "sha256": "3db77844f8df79ae149316d5b69b99c97544f858a53c0672c3cc381a4df6b87e",
         "lines": [
-          147,
-          211
+          159,
+          223
         ]
       },
       {
@@ -5783,8 +5783,8 @@
         "class": "static",
         "sha256": "0532ed4a9a5231be9c9d6f3a5cb8c6a4bc60a8917ac779b8de44e5bdd38dfc76",
         "lines": [
-          212,
-          342
+          224,
+          354
         ]
       }
     ],

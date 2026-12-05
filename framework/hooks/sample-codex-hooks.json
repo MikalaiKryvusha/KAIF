@@ -52,6 +52,16 @@
     ],
     "PreToolUse": [
       {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      },
+      {
         "matcher": "Write|Edit|MultiEdit",
         "hooks": [
           {
@@ -120,6 +130,19 @@
             "timeout": 15,
             "statusMessage": "KAIF: test-after-code"
           },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
           {
             "type": "command",
             "command": "node .kaif/hooks/codex-context.mjs",

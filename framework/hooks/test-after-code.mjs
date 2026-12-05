@@ -305,6 +305,10 @@ try {
     const root = process.env.CLAUDE_PROJECT_DIR || projectRoot(ev.cwd);
     const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
     if (kimi && !existsSync(join(root, DEPLOYMENT))) process.exit(0);
+    if (!kimi && ev.hook_event_name === 'Stop' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+      const { skipCodexStopGuard } = await import('./codex-window-state.mjs');
+      if (await skipCodexStopGuard(root, ev)) process.exit(0);
+    }
     const r = handle(ev, load(root), root, rulesOf(configOf(root)), new Date().toISOString(), { kimi });
     save(root, r.state);
     if (r.out && kimi && r.out.decision === 'block') { console.error(r.out.reason); process.exit(2); }

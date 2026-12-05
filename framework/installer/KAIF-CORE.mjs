@@ -33,7 +33,7 @@
 //   --force             overwrite existing non-empty files.
 //
 // Exit code 0 = the step is 100% satisfied; non-zero = incomplete (fix and re-run).
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, lstatSync, realpathSync, readdirSync, rmSync, unlinkSync, mkdtempSync, copyFileSync, cpSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, statSync, lstatSync, realpathSync, readdirSync, rmSync, unlinkSync, mkdtempSync, copyFileSync, cpSync, renameSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir, homedir } from 'node:os';
 import { execSync, execFileSync, spawnSync } from 'node:child_process';
@@ -1019,18 +1019,18 @@ function deployAgentSystems(skillFiles, refFiles) {
 }
 
 // Expected per-system artifact list for validation (mirrors deployAgentSystems).
-function expectedAgentArtifacts(skillNames) {
+function expectedAgentArtifacts(skillNames, agents = AGENTS) {
   const want = ['AGENTS.md'];
   const per = { 'claude-code': (n) => `.claude/skills/${n}/SKILL.md`, codex: (n) => `.agents/skills/${n}/SKILL.md`, 'kimi-code': (n) => `.kimi-code/skills/${n}/SKILL.md`,
                 'grok-build': (n) => `.grok/skills/${n}/SKILL.md`, cline: (n) => `.cline/skills/${n}/SKILL.md`,
                 'zoo-code': (n) => `.roo/commands/${n}.md` };
-  for (const sys of AGENTS) if (per[sys]) for (const n of skillNames) {
+  for (const sys of agents) if (per[sys]) for (const n of skillNames) {
     const path = per[sys](n);
     if (!linkedSkillMirror(path)) want.push(path);
   }
-  if (AGENTS.includes('zoo-code')) want.push('.roo/rules/kaif.md');
-  if (AGENTS.includes('cline')) want.push('.clinerules/kaif.md');
-  if (AGENTS.includes('claude-code')) want.push('CLAUDE.md');
+  if (agents.includes('zoo-code')) want.push('.roo/rules/kaif.md');
+  if (agents.includes('cline')) want.push('.clinerules/kaif.md');
+  if (agents.includes('claude-code')) want.push('CLAUDE.md');
   return want;
 }
 
@@ -1166,11 +1166,12 @@ function copyLegacyCanonicalBackup(to) {
 // merge: untouched modules advance, local modules survive, and custom skills cross unchanged.
 // [TESTED: 2026-11-22 · s01 S16 — sync, new-core update and update-verify after v2.9; red with migration disabled;
 //  testcases/reports/2026-11-22_canonical-skills-migration.md]
-function migrateLegacyCanonical(manifest, baseline = null) {
+function migrateLegacyCanonical(manifest, baseline = null, taskFile = null) {
   if (!existsSync(LEGACY_CANONICAL_SKILLS)) return remapCanonicalManifest(manifest);
   let copied = 0, merged = 0;
   const kept = manifest ? new Set(manifest.kept || []) : new Set();
   const { files, hasUnmanagedEntries } = legacyCanonicalFiles();
+  const writes = [], review = [];
   for (const rel of files) {
     const from = `${LEGACY_CANONICAL_SKILLS}/${rel}`, to = `${CANONICAL_SKILLS}/${rel}`;
     let content = readFileSync(from);
@@ -1178,18 +1179,30 @@ function migrateLegacyCanonical(manifest, baseline = null) {
       if (!baseline) continue;
       const oldTpl = (baseline.templateShas || {})[from];
       if (oldTpl && fileShaNorm(from) === oldTpl) continue;
+      const incoming = readFileSync(to, 'utf8');
+      let merge = null;
       if (from.endsWith('.md') && (baseline.moduleShas || {})[from]) {
         const oldText = (baseline.templateTexts || {})[from];
         const oldTexts = oldText == null ? null : new Map(splitModules(normEol(oldText)).map((m) => [m.signature, modText(m)]));
-        const res = mergeModules(from, readFileSync(to, 'utf8'), baseline.moduleShas[from], false, oldTexts,
+        merge = mergeModules(from, incoming, baseline.moduleShas[from], false, oldTexts,
           manifest && manifest.fills && Object.keys(manifest.fills).length ? manifest.fills : null);
-        if (res && !res.translatedWholesale) { content = Buffer.from(res.merged); merged++; }
-        if (!res || res.translatedWholesale || res.divergedList.length) kept.add(to);
+        if (merge && !merge.translatedWholesale) { content = Buffer.from(merge.merged); merged++; }
+        if (!merge || merge.translatedWholesale || merge.divergedList.length) kept.add(to);
       } else {
         kept.add(to);
         log(`⟳ ${from}: local content crosses as-is (no modular baseline for this file)`);
       }
+      if (taskFile && from.endsWith('.md')) {
+        const differences = merge && !merge.translatedWholesale ? merge.divergedList :
+          normEol(content.toString()) === normEol(incoming) ? [] :
+            [{ signature: rel, note: 'local file kept during canonical migration', diff: lineDiff(content.toString(), incoming) }];
+        if (differences.length) review.push([to, differences]);
+      }
     } else copied++;
+    writes.push({ to, content });
+  }
+  if (review.length) recordCanonicalReview(taskFile, review);
+  for (const { to, content } of writes) {
     mkdirSync(dirname(to), { recursive: true });
     writeFileSync(to, content);
   }
@@ -1204,6 +1217,8 @@ function migrateLegacyCanonical(manifest, baseline = null) {
 }
 
 async function ensureCanonicalSkills() {
+  const taskFile = okOnDisk(UPDATE_TASK) ? UPDATE_TASK : null;
+  if (taskFile) refreshUpdateTaskRouting(taskFile);
   if (!canonicalMigrationPending()) return;
   const manifest = okOnDisk(DEPLOY_MANIFEST) ? readJson(DEPLOY_MANIFEST) : { paths: [], shas: {} };
   if (okOnDisk(KAIF_JSON)) {
@@ -1225,7 +1240,7 @@ async function ensureCanonicalSkills() {
     baseline = await buildSyntheticBaseline({ version: from });
     if (!baseline) die(`canonical skill migration cannot tell local edits from upstream changes without the ${from} templates — the legacy canon is still intact; re-run with --baseline <dir|url> containing that release's artifacts`);
   }
-  migrateLegacyCanonical(manifest, baseline);
+  migrateLegacyCanonical(manifest, baseline, taskFile);
   manifest.shas = manifest.shas || {};
   for (const p of [...(manifest.paths || []), ...(manifest.agents || [])]) if (okOnDisk(p)) manifest.shas[p] = fileSha(p);
   writeFileSync(DEPLOY_MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
@@ -1890,11 +1905,9 @@ function writeUpdateTask(diverged, meta, contextLine, opts = {}) {
   // state (ticked boxes, decision rows) — a merge that "cleans them up" erases his record.
   const OWNER_LINES = "Careful: checklists/tables in these files may carry the OWNER'S recorded state (ticked boxes, decision rows) — fold the template changes around them, never reset them.";
   const items = [];
-  // SW (2.9, origin issue #114 — the KAIF owner's word in his field project: what KAIF delivers with an update is accepted without
-  // questions): the rules below were decided by the author of the release and are ACCEPTED with the version — never a round of
-  // questions to the project owner (three field interviews in a row answered "accept all"); what stays is the naming, so no rule is
-  // merged SILENTLY, and one narrow question: a rule that collides with a decision the project owner recorded himself.
-  if (policy.length) items.push(['policy-changes', `⚠ This interval CHANGES RULES of your previous version. The author of KAIF shipped them with this release, and they are ACCEPTED with the version — no question to the project owner about them (the KAIF owner's rule, 2.9). Never merge them silently: name each in the field report and in the farewell. A question to the owner is legal ONLY where a rule collides with a decision he recorded himself (an [OWNER] line), with the address of that decision in it:\n${policy.map((p) => `    · ${p}`).join('\n')}`]);
+  // Compatible release rules come into effect with the version. A real clash with local
+  // behavior goes to the owner, with both behaviors stated in one review document.
+  if (policy.length) items.push(['policy-changes', `⚠ This interval changes earlier KAIF rules. Apply compatible changes and name them in the field report and farewell. If the rule conflicts with local KAIF behavior, keep the local rule pending the owner's decision. See the conflict procedure at the top.\n${policy.map((p) => `    · ${p}`).join('\n')}`]);
   if (modFiles.length) items.push(['merge-modules', `These MODULES need your merge — fold each diff below into your version (for ordinary files the rest was updated mechanically; for i18n-translated files NOTHING was applied — the diffs are the whole delivery; the file as YOUR language deploys it, the oracle of that hand merge: \`node .kaif/kaif-core.mjs diff --source <the receipt's source> --render <file>\`, and the same with the previous release as the source gives the base): ${modFiles.map((p) => `${p} (${divergedModules[p].length})`).join(' · ')}. ${OWNER_LINES}`]);
   // A translated-wholesale file names its upstream path and a READY diff command against the
   // origin's tags (2.5, epic US; field wish plans/73 U2 p.1, asked twice): for i18n deployments
@@ -1988,7 +2001,8 @@ function writeUpdateTask(diverged, meta, contextLine, opts = {}) {
     `# KAIF update task — finish the update to ${meta.version}`,
     '',
     `> ${contextLine}.`,
-    '> Do NOT edit this file. When an item is finished, record it by running the command shown next to',
+    ...UPDATE_ROUTING,
+    '> When an item is finished, record it by running the command shown next to',
     '> it — the machinery appends the checkpoint for you. Then run `node .kaif/kaif-core.mjs update-verify`.',
     '',
     ...items.map(([id, text]) => `- **${id}** — ${text}\n  When done, run: \`node .kaif/kaif-core.mjs checkpoint ${id}${id === 'judge' ? ' --verdict-file <path-to-verdict.md>` (multiline, any language; or `--verdict "<ascii one-liner>"`)' : '`'}`),
@@ -2002,6 +2016,35 @@ function writeUpdateTask(diverged, meta, contextLine, opts = {}) {
     '',
   ].join('\n'));
   log(`+ wrote ${UPDATE_TASK} (${items.length} items${diverged.length ? `, ${diverged.length} diverged files` : ''}${modFiles.length ? `, ${modFiles.length} files with module diffs` : ''})`);
+}
+
+const UPDATE_ROUTING = [
+  '<!-- KAIF-UPDATE-ROUTING -->',
+  '> Follow this procedure for local rule conflicts, including a task generated by an older core. Apply compatible changes. Keep conflicting local behavior pending the owner’s decision.',
+  '> Collect the local rule, incoming rule, and visible result of each choice in one owner review. Append one standalone line `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>` per unresolved conflict. Clear it after recording and applying the owner’s decision.',
+  '> Legacy skill removal lists may name skills moved from `.claude/skills/` to `.kaif/skills-canonical/`. Compare the canonical skill list before removing a reference.',
+];
+
+function refreshUpdateTaskRouting(path) {
+  const task = normEol(readFileSync(path, 'utf8'));
+  if (task.includes(UPDATE_ROUTING[0])) return;
+  const headingEnd = task.indexOf('\n');
+  if (headingEnd < 0) return;
+  writeFileSync(path, task.slice(0, headingEnd) + '\n\n' + UPDATE_ROUTING.join('\n') + '\n' + task.slice(headingEnd));
+}
+
+function recordCanonicalReview(path, review) {
+  const marker = '<!-- KAIF-CANONICAL-MIGRATION-REVIEW -->';
+  if (readFileSync(path, 'utf8').includes(marker)) return;
+  const sections = review.flatMap(([file, differences]) => [
+    `### ${file}`, '',
+    ...differences.flatMap((d) => [`**module:** \`${d.signature}\` — ${d.note}`, '', '\`\`\`diff', d.diff, '\`\`\`', '']),
+  ]);
+  const checklist = ['## Review migrated skills', '', marker, '',
+    'Read the comparisons below. Apply compatible changes. Carry any unresolved local rule conflict into the owner review above.',
+    'When done, run: `node .kaif/kaif-core.mjs checkpoint legacy-skill-review`.', '', ...sections];
+  appendFileSync(path, '\n' + checklist.join('\n'));
+  log(`+ added ${review.length} migrated skill file(s) to ${path} for review`);
 }
 
 // A bare github.com/<owner>/<repo> is the first thing a human passes as --source (three field
@@ -3277,6 +3320,10 @@ function runFinalGates(taskFile, tag, verb) {
   // checkpoint regexes — JS `$` in multiline mode matches before \n but never before \r, so
   // every recorded checkpoint would read as "missing" and the gate would lie red.
   const task = normEol(readFileSync(taskFile, 'utf8'));
+  if (tag === 'KAIF-UPDATE') {
+    const conflicts = [...task.matchAll(/^KAIF-UPDATE-CONFLICT: (\S+)\s*$/gm)].map((m) => m[1]);
+    if (conflicts.length) die(`${verb} REFUSED: unresolved local KAIF rules — ${conflicts.join(' · ')}. Record the owner's decisions and apply them before clearing these lines.`);
+  }
   let missing = 0;
   // Anchored to the COMMAND form: a bare /checkpoint (\w+)/ scan once matched the word "for"
   // inside the task's own prose ("appends the checkpoint for you") and demanded a bogus tick
@@ -3446,12 +3493,27 @@ function runFinalGates(taskFile, tag, verb) {
   // the manifest asserting pre-merge shas forever). templateShas stay untouched — they are the
   // release's truth, not the disk's.
   if (okOnDisk(DEPLOY_MANIFEST)) {
+    const snapshot = DEPLOY_MANIFEST + '.tmp';
     try {
       const m = readJson(DEPLOY_MANIFEST);
+      // An outgoing core may have recorded the pointers only: it did not recognize the
+      // new canonical skill paths. Rebuild the roster before check loses its live bundle.
+      const markerAgents = readJson(KAIF_JSON).agents;
+      const names = (m.paths || []).map(skillName).filter((n) => n && (!anonDeploy || !ORIGIN_TIED.includes(n)));
+      const agents = expectedAgentArtifacts([...new Set(names)], markerAgents);
+      const absent = agents.filter((p) => !okOnDisk(p));
+      if (absent.length) throw new Error(`missing agent artifacts: ${absent.join(', ')}; fix the named paths and re-run sync`);
+      m.shas ||= {};
+      for (const p of m.agents || []) if (!agents.includes(p)) delete m.shas[p];
+      m.agents = agents;
       for (const p of [...(m.paths || []), ...(m.agents || [])]) if (okOnDisk(p)) m.shas[p] = fileSha(p);
-      writeFileSync(DEPLOY_MANIFEST, JSON.stringify(m, null, 2) + '\n');
+      writeFileSync(snapshot, JSON.stringify(m, null, 2) + '\n');
+      renameSync(snapshot, DEPLOY_MANIFEST);
       log('↻ refreshed the disk snapshot in the deploy manifest (post-merge)');
-    } catch { /* unreadable manifest — check flags it separately */ }
+    } catch (e) {
+      rmSync(snapshot, { force: true });
+      die(`${verb} could not persist ${DEPLOY_MANIFEST}: ${e.message}`);
+    }
   }
   selfCleanArtifacts(taskFile, anonDeploy);
 }
@@ -4775,15 +4837,26 @@ function cmdProjectName() {
 // checkpoint <id> — the file-edit-free way to record a finished task item (field lesson,
 // ДЗ-02 run 4: weak models corrupt files when forced to edit them via diff tools; a shell
 // command they run reliably). Appends the forced line to the live task file itself.
-function cmdCheckpoint() {
+async function cmdCheckpoint() {
   const id = args[1];
   if (!id || id.startsWith('--')) die('usage: kaif-core checkpoint <item-id> [--verdict-file <path> | --verdict "<ascii one-liner>"]');
   const file = okOnDisk(UPDATE_TASK) ? UPDATE_TASK : okOnDisk(TASK_FILE) ? TASK_FILE : null;
   if (!file) die('no task file found — nothing to checkpoint');
   const tag = file === UPDATE_TASK ? 'KAIF-UPDATE' : 'KAIF-ADAPT';
-  const task = normEol(readFileSync(file, 'utf8'));   // bug 24: $-anchors vs a CRLF-resaved task
+  if (tag === 'KAIF-UPDATE') refreshUpdateTaskRouting(file);
+  let task = normEol(readFileSync(file, 'utf8'));   // bug 24: $-anchors vs a CRLF-resaved task
   if (!task.includes(`kaif-core.mjs checkpoint ${id}`) && !task.includes(`${tag}: ${id} done`))
     die(`unknown item id "${id}" — it is not named in ${file}`);
+  // Both checkpoints write mirrors. An outgoing core may have unpacked the new templates
+  // while the only copy of the owner's edits is still in the old Claude canon.
+  if (tag === 'KAIF-UPDATE' && (id === 'recheck' || id === 'placeholders')) {
+    await ensureCanonicalSkills();
+    task = normEol(readFileSync(file, 'utf8'));
+  }
+  if (tag === 'KAIF-UPDATE' && id === 'local-inventories' && task.includes('skills added: none; removed:') &&
+      existsSync(CANONICAL_SKILLS)) {
+    log(`ℹ use the skill list in ${CANONICAL_SKILLS}/ to distinguish moved skills from removals in a task written by the previous core`);
+  }
   // Checkpoints EXECUTE their own gate where one exists (bug 17: recording a tick used to be
   // free — a weak model could stamp all four without doing anything; bug 34 / field report D5: the
   // scanners for placeholders and stale-claims EXISTED and re-running them at tick time costs
@@ -5702,7 +5775,7 @@ const COMMANDS = {
   resume:          { fn: cmdResume,       mutating: true, desc: 'restore the pre-update tree after a crashed update (per .kaif/update-journal.json)', flags: {}, pos: 0 },
   'update-verify': { fn: cmdUpdateVerify, mutating: true, desc: 'final gates of an update; self-cleans on green; --baseline supplies the previous release when the canon migration runs after an old core', flags: { '--baseline': true }, pos: 0 },
   'verify-final':  { fn: cmdVerifyFinal,  mutating: true, desc: 'final gates of an install; self-cleans on green', flags: {}, pos: 0 },
-  checkpoint:      { fn: cmdCheckpoint,   mutating: true, desc: 'record a finished task item (recheck/placeholders/project-name EXECUTE their gates)', flags: { '--verdict': true, '--verdict-file': true }, pos: 1 },
+  checkpoint:      { fn: cmdCheckpoint,   mutating: true, desc: 'record a finished task item (recheck/placeholders/project-name EXECUTE their gates)', flags: { '--verdict': true, '--verdict-file': true, '--baseline': true }, pos: 1 },
   sphere:          { fn: cmdSphere,       mutating: true, desc: "record the project's sphere in the deploy marker", flags: {}, pos: 1 },
   report:          { fn: cmdReport,       mutating: true, desc: 'deliver a KAIF-defect ticket to the origin via gh (standing authorization, issue #15) and write the URL into it; --dry-run calls nothing', flags: { '--dry-run': false }, pos: 1 },
   'project-name':  { fn: cmdProjectName,  mutating: true, desc: "record the project's CANONICAL name (identity is the owner's; heals the marker and the fill map)", flags: { '--name-file': true }, pos: 1 },

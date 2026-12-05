@@ -121,6 +121,10 @@ try {
 
   const future = ageMin < -FUTURE_TOLERANCE_MIN;
   if (future || ageMin > intervalMin) {
+    if (shape === 'claude' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+      const { skipCodexRefresh } = await import('./codex-window-state.mjs');
+      if (await skipCodexRefresh(root, input)) process.exit(0);
+    }
     const ageLabel = future ? `the marker "at" lies ${Math.ceil(-ageMin)} min in the future - no witness`
       : ageMin === Infinity ? 'no refresh witness found this session' : `last refresh ${Math.round(ageMin)} min ago`;
     const order =
