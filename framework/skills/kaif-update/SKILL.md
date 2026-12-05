@@ -32,7 +32,7 @@ version is newer than every candidate. A request to install the final uses the s
 
 ## Procedure
 
-1. **Pre-flight.** Working tree clean (commit/stash first). Read `.kaif/kaif.json`: if `tracking` is
+1. **Pre-flight.** Run `git status --porcelain=v1 --untracked-files=all` and `git diff --cached --name-status`. Record existing changes, including staged owner work. Preserve unrelated owner work and obtain authorization before moving it. Read `.kaif/kaif.json`: if `tracking` is
    `fork`, confirm the human really wants to pull from the official origin.
 
 2. **Predict the pass BEFORE touching the tree** (both moves are cheap; the field proved both).
@@ -114,9 +114,7 @@ version is newer than every candidate. A request to install the final uses the s
 6. **Verify & self-clean:** `node .kaif/kaif-core.mjs update-verify` — it greps the checkpoints and
    removes the transient installer files.
 
-7. **Report & commit.** Summarize in the chat: replaced/added/kept counts, what you merged by hand,
-   anything left for the human (the durable record is the field report from step 5). Commit
-   `chore: update KAIF to X.Y`.
+7. **Commit & report.** Verify `git diff --cached --name-status` before committing. Commit only the reviewed update paths. If unrelated owner changes are staged, use an explicit path list with `git commit --only` for disjoint update paths and verify the resulting commit. If a staged owner path overlaps an update path, preserve its staging and split in an isolated copy or obtain an agreed disposition before a combined commit. Run `git status --porcelain=v1 --untracked-files=all` after the commit and before reporting completion. Resolve update leftovers and repeat the check. Report pre-existing owner files that remain or where the owner authorized preserving them, together with the counts and hand merges from the field report.
 
 ## Notes
 - The guiding word is **respectful**: the project must stay whole and working at every step; owner

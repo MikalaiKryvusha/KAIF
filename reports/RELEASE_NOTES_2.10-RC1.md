@@ -14,7 +14,7 @@
 node .kaif/kaif-core.mjs update --source https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.10-rc1/dist
 ```
 
-Для рабочего прогона передайте квитанцию репетиции через `--rehearsal <путь-к-копии>/.kaif/last-update.json`. Выполните пункты `KAIF_UPDATE_TASK.md`. Команда `wire-hooks --codex` подключает проектные хуки. Если задание записало ядро 2.9, подключение выполнит новое ядро на `checkpoint recheck`. После подключения просмотрите проектные регистрации в Settings → Hooks и проверьте `node .kaif/hooks/context-window.mjs --alive` в новом чате.
+Попросите агента привязать рабочий прогон к квитанции репетиции флагом `--rehearsal <путь-к-копии>/.kaif/last-update.json`. Выполните пункты `KAIF_UPDATE_TASK.md`. Команда `wire-hooks --codex` подключает проектные хуки. Если задание записало ядро 2.9, подключение выполнит новое ядро на `checkpoint recheck`. После подключения просмотрите проектные регистрации в Settings → Hooks и проверьте `node .kaif/hooks/context-window.mjs --alive` в новом чате.
 
 ## Что проверить
 

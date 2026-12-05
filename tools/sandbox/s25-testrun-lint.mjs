@@ -33,7 +33,7 @@
 //  «4 of the 9» · развёрнутый линтер · копия шаблона · линт копии · правило CL «одна гигиена, pass» · восемь ассертов FR);
 //  отчёты прогона истока — testcases/reports/2026-09-12_polygon-2.7-TR.md · 2026-09-12_polygon-2.7-CL.md ·
 //  2026-09-18_constitution-keeps-obligations.md]
-import { writeFileSync, readFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
+import { writeFileSync, appendFileSync, readFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -202,6 +202,10 @@ writeFileSync(RESUME, readFileSync(RESUME, 'utf8').split(/\r?\n/).filter((l) => 
 r = runCore('check');
 ok(r.code === 0, 's25 /resume без GOAL.md — check остаётся зелёным (совет, не отказ)', r.out.slice(-400));
 ok(/⚠ \/resume does not name 1 of the 9 re-read core documents: GOAL\.md/.test(r.out), 's25 /resume без GOAL.md — предупреждение называет документ и счёт «1 of the 9»', r.out);
+appendFileSync(RESUME, '\n## Task references\n\n- `GOAL.md` — a reminder for the work step.\n');
+r = runCore('check');
+ok(r.code === 0 && /\/resume does not name 1 of the 9[^\n]*GOAL\.md/.test(r.out),
+   's25 #213: ссылка на GOAL.md вне шага 1 не заменяет обязательное чтение', r.out);
 // фикстура критерия 8 plans/100 — «5 из 9»: убираем ещё три буллета → предупреждение называет ЧЕТЫРЕ документа
 const FOUR = ['GOAL.md', 'PHILOSOPHY.md', 'REQUIREMENTS_FRAMEWORK.md', 'PROJECT_STRUCTURE_EXTERNAL_MAP.md'];
 writeFileSync(RESUME, readFileSync(RESUME, 'utf8').split(/\r?\n/).filter((l) => !/^- `(PHILOSOPHY|REQUIREMENTS_FRAMEWORK|PROJECT_STRUCTURE_EXTERNAL_MAP)\.md`/.test(l)).join('\n'));

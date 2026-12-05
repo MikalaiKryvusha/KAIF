@@ -3,14 +3,14 @@
   Before publishing, run the release-body guard and open the rendered release page.
 -->
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/main/assets/KAIF_2.10_GitHub_LOGO.webp" alt="KAIF 2.10 — Confronted KAIF" width="620">
-</p>
-
 > **Release candidate · Дата выпуска будет указана при публикации.**
 
 <a name="english"></a>
 ## English · [Русский](#русский)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/main/assets/kaif-2.10-release-en.webp" alt="KAIF 2.10 — Confronted KAIF release highlights" width="840">
+</p>
 
 **KAIF 2.10 — Confronted KAIF** targets Codex for VS Code on Windows first. The RC1 distribution contains 38 skills. Both installation and update instruct Codex to run `node .kaif/kaif-core.mjs wire-hooks --codex`. The project registrations appear in Codex Settings → Hooks for review. The context monitor uses the current thread's measured window. Acceptance of an automatic handover in VS Code is pending. Kimi support is WIP and development is paused.
 
@@ -20,7 +20,11 @@ What KAIF is and how to use it — the [README](https://github.com/MikalaiKryvus
 
 ### ✨ What's new in 2.10
 
-**1. Kimi Code receives a native project contour.** Installation with `--agents kimi-code` writes `AGENTS.md` and all 37 skills into `.kimi-code/skills/<name>/SKILL.md`, together with their reference files. The Kimi copies use valid folded YAML descriptions, complete localized trigger text, explicit `/skill:<name>` calls and `${KIMI_SKILL_DIR}` resource links. `check`, `sync` and `update-verify` apply the same transformation. The canonical set lives in `.kaif/skills-canonical/`; a Kimi-only installation creates no `.claude/` directory, and updates carry local skill edits into the neutral home. Edit the canonical skills and run `node .kaif/kaif-core.mjs sync`; the Kimi copies follow mechanically. Use `/skill:resume` for the KAIF entry ritual because Kimi's unprefixed `/resume` opens its own session history.
+**Codex on Windows.** KAIF wires project hooks for VS Code, monitors the current context window and offers strict code review on request. The Windows diagnostic checks drive-letter case when hook trust differs. Updates preserve third-party directory links during skill migration. After the final commit, the agent checks Git status including untracked files. [RC2 details](RELEASE_NOTES_2.10-RC2.md)
+
+**Lighter entry and knowledge by work area.** `/resume` reads the core and points the agent to detailed notes through the maps and the work-area index. Registered operations require the current notes. The agent records verified discoveries in the same notes before normal handoff.
+
+**1. Kimi Code receives a native project contour.** Installation with `--agents kimi-code` writes `AGENTS.md` and all 38 skills into `.kimi-code/skills/<name>/SKILL.md`, together with their reference files. The Kimi copies use valid folded YAML descriptions, complete localized trigger text, explicit `/skill:<name>` calls and `${KIMI_SKILL_DIR}` resource links. `check`, `sync` and `update-verify` apply the same transformation. The canonical set lives in `.kaif/skills-canonical/`; a Kimi-only installation creates no `.claude/` directory, and updates carry local skill edits into the neutral home. Edit the canonical skills and run `node .kaif/kaif-core.mjs sync`; the Kimi copies follow mechanically. Use `/skill:resume` for the KAIF entry ritual because Kimi's unprefixed `/resume` opens its own session history.
 
 **2. One user-level dispatcher connects Kimi hooks to every KAIF project.** `node .kaif/kaif-core.mjs wire-hooks --kimi` installs `<Kimi home>/kaif/kimi-hook.mjs` and updates only the marked KAIF block in Kimi's user-level `config.toml`. The command creates a timestamped backup and validates the result with `kimi doctor config`. The dispatcher finds the project from the session folder, works from subfolders and stays silent outside KAIF or when the project sets `"hooks": "off"`. Reload Kimi or start a new session after wiring.
 
@@ -40,7 +44,7 @@ What KAIF is and how to use it — the [README](https://github.com/MikalaiKryvus
 
 ### ✅ Verification
 
-A clean Russian Kimi installation passed its manifest check and `sync`, with all 37 skills and 9 reference files present and every frontmatter parsed. The three installation findings have separate red controls against their exact previous constructs. Real Kimi events proved the five formerly silent hooks, `Stop` continuation, session-local `--alive`, `PermissionRequest` with its voice artifact, and the order of the 75/80/85 % stages before compaction. The durable live-order probe returns PASS with `compactions:[]` and rejects quoted documentation and a compaction-before-close fixture. On December 5, 27 of 28 suites passed; the open failure is s01, S9 #146.
+RC1 passed all 28 suites. KUMM completed the field update from 2.9 and verified the installed core. The pilot confirmed Codex skill discovery and observed trusted hooks. The Kimi Code installation suite checks 38 delivered skills and 9 reference files. [KUMM field report](https://github.com/MikalaiKryvusha/KAIF/issues/210) · [RC2 evidence](../testcases/reports/2026-12-05_rc2-kumm-pilot.md)
 
 ---
 
@@ -55,7 +59,11 @@ For an existing deployment, say *"update KAIF"*. The update preserves project do
 <a name="русский"></a>
 ## Русский · [English](#english)
 
-**KAIF 2.10 — Confronted KAIF** готовится к выпуску в первую очередь для Codex в VS Code на Windows. В дистрибутиве RC1 — 38 навыков. При первичной установке и обновлении Codex получает задание выполнить `node .kaif/kaif-core.mjs wire-hooks --codex`. Проектные регистрации появляются для просмотра в Settings → Hooks. Монитор берёт размер окна из замера текущего чата. Автоматическую эстафету ещё предстоит принять в VS Code. Поддержка Kimi — WIP, работа приостановлена.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/main/assets/kaif-2.10-release-ru.webp" alt="KAIF 2.10 — Confronted KAIF. Главное в релизе" width="840">
+</p>
+
+**KAIF 2.10 — Confronted KAIF** готовится к выпуску в первую очередь для Codex в VS Code на Windows. RC1 содержит 38 навыков. При первичной установке и обновлении Codex получает задание выполнить `node .kaif/kaif-core.mjs wire-hooks --codex`. Проектные регистрации появляются для просмотра в Settings → Hooks. Монитор берёт размер окна из замера текущего чата. Автоматическую эстафету ещё предстоит принять в VS Code. Поддержка Kimi — WIP, работа приостановлена.
 
 Что такое KAIF и как им пользоваться — [README](https://github.com/MikalaiKryvusha/KAIF#russian). Эта страница описывает изменения версии 2.10.
 
@@ -63,7 +71,11 @@ For an existing deployment, say *"update KAIF"*. The update preserves project do
 
 ### ✨ Что нового в 2.10
 
-**1. Kimi Code получает родной проектный контур.** Установка с `--agents kimi-code` создаёт `AGENTS.md` и записывает все 37 навыков в `.kimi-code/skills/<name>/SKILL.md` вместе с reference-файлами. Копии Kimi используют корректные многострочные YAML-описания, полный текст локализованных триггеров, явные вызовы `/skill:<name>` и ссылки на ресурсы через `${KIMI_SKILL_DIR}`. Команды `check`, `sync` и `update-verify` применяют одно преобразование. Канонический набор живёт в `.kaif/skills-canonical/`; установка только для Kimi не создаёт каталог `.claude/`, а обновление переносит локальные правки навыков в нейтральный каталог. Правьте канонические навыки и запускайте `node .kaif/kaif-core.mjs sync`: копии Kimi обновятся механически. Для входа в KAIF вызывайте `/skill:resume`; команда `/resume` без префикса открывает собственную историю сессий Kimi.
+**Codex на Windows.** KAIF подключает проектные хуки для VS Code, следит за окном контекста и включает строгое ревью по команде. При расхождении статуса доверия инструкция проверяет регистр буквы диска. Обновление сохраняет сторонние ссылки при переносе навыков. После финального коммита агент проверяет Git-дерево с учётом неотслеживаемых файлов. [Подробности RC2](RELEASE_NOTES_2.10-RC2.md)
+
+**Компактный вход и знания по направлениям.** `/resume` читает ядро и ведёт к подробным заметкам через карты и указатель направлений. Зарегистрированная операция требует актуального чтения. Агент пополняет ту же заметку проверенными находками перед обычной сдачей.
+
+**1. Kimi Code получает родной проектный контур.** Установка с `--agents kimi-code` создаёт `AGENTS.md` и записывает все 38 навыков в `.kimi-code/skills/<name>/SKILL.md` вместе с reference-файлами. Копии Kimi используют корректные многострочные YAML-описания, полный текст локализованных триггеров, явные вызовы `/skill:<name>` и ссылки на ресурсы через `${KIMI_SKILL_DIR}`. Команды `check`, `sync` и `update-verify` применяют одно преобразование. Канонический набор живёт в `.kaif/skills-canonical/`; установка только для Kimi не создаёт каталог `.claude/`, а обновление переносит локальные правки навыков в нейтральный каталог. Правьте канонические навыки и запускайте `node .kaif/kaif-core.mjs sync`: копии Kimi обновятся механически. Для входа в KAIF вызывайте `/skill:resume`; команда `/resume` без префикса открывает собственную историю сессий Kimi.
 
 **2. Один пользовательский диспетчер подключает хуки Kimi ко всем проектам KAIF.** Команда `node .kaif/kaif-core.mjs wire-hooks --kimi` устанавливает `<дом Kimi>/kaif/kimi-hook.mjs` и меняет только отмеченный блок KAIF в пользовательском `config.toml` Kimi. Перед записью команда создаёт резервную копию с меткой времени, а после записи проверяет конфигурацию через `kimi doctor config`. Диспетчер находит проект от папки сессии, работает из подпапок и молчит вне KAIF или при настройке проекта `"hooks": "off"`. После подключения перезагрузите Kimi или откройте новую сессию.
 
@@ -83,7 +95,7 @@ For an existing deployment, say *"update KAIF"*. The update preserves project do
 
 ### ✅ Проверка
 
-Чистая русская установка Kimi прошла проверку манифеста и `sync`: на месте все 37 навыков и 9 reference-файлов, каждый frontmatter разобран. Три установочные находки имеют отдельные красные контроли на своих точных прежних конструкциях. Реальные события Kimi доказали пять прежде молчавших хуков, продолжение `Stop`, `--alive` своей сессии, `PermissionRequest` с голосовым артефактом и порядок ступеней 75/80/85 % до сжатия. Постоянная проба живого порядка возвращает PASS с `compactions:[]` и отклоняет как цитату документации, так и фикстуру со сжатием до закрытия. 5 декабря прошли 27 из 28 сводов. Открыта проверка s01, S9 #146.
+RC1 прошёл все 28 сводов. KUMM выполнил полевое обновление с 2.9 и проверил установленное ядро. На пилоте Codex обнаружил навыки, доверенные хуки доставили живые события. Свод установки Kimi Code проверяет поставку 38 навыков и 9 reference-файлов. [Полевой отчёт KUMM](https://github.com/MikalaiKryvusha/KAIF/issues/210) · [Проверки RC2](../testcases/reports/2026-12-05_rc2-kumm-pilot.md)
 
 ---
 

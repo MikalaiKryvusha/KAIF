@@ -53,6 +53,7 @@ export function preamble(list) {
   return `${MARKER} Before the task below, enter this project the way its main agent does: read IN FULL, from the project root, `
     + `in this order: ${list.join(' · ')}. This is the ENTRY read of /resume, not a task inside a session: the context router's "read `
     + `only the slice you need" does not apply to it — read every document named here. `
+    + `If EXPERIENCE.md exists, search it by topic and read the matching passages. `
     + `Open your report with one line quoted from that canon that bears on your task — the witness that `
     + `you read it. Bounds that hold even if the task does not repeat them: do not launch subagents of your own; do not commit and do not `
     + `push; the main agent verifies your result before it relays it. Then do the task.\n---\n`;

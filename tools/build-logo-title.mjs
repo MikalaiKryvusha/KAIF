@@ -19,10 +19,11 @@
 //   перелив     мягкая широкая засветка вдоль строки — у оригинала медь неровная по горизонтали
 //
 // КОМАНДЫ
-//   node tools/build-logo-title.mjs           # собрать логотип для версии из version.json
-//   node tools/build-logo-title.mjs --check   # КОНТРОЛЬНЫЙ прогон: переписать подпись 2.2 и
-//                                             # сверить с оригиналом; расхождение = красный
-//   node tools/build-logo-title.mjs --title "KAIF 2.4 — Name"   # произвольная подпись
+//   node tools/build-logo-title.mjs           # обложки EN/RU 16:9 для версии из version.json
+//   node tools/build-logo-title.mjs --stories <dir>  # обложки и PNG для сториз 9:16
+//   node tools/build-logo-title.mjs --check   # сверить текущие обложки с повторным рендером
+//   node tools/build-logo-title.mjs --legacy-check   # сравнить старую подпись 2.2
+//   node tools/build-logo-title.mjs --title "KAIF 2.4 — Name"   # исторический шаблон с подписью
 //
 // Требует ImageMagick 7 (`magick`) в PATH.
 // [TESTED: 2026-08-22 · --check зелёный: подпись 2.2, перенабранная с нуля, совпала с оригиналом
@@ -195,8 +196,7 @@ function bandColour(img) {
   return out.trim().split(/\s+/).map(Number);
 }
 
-function main() {
-  const argv = process.argv.slice(2);
+function buildLegacy(argv) {
   const scratch = join(tmpdir(), `kaif-logo-${process.pid}`);
   if (!existsSync(SRC_LOGO)) {
     console.error(`❌ нет исходной плиты: ${SRC_LOGO}`);
@@ -207,7 +207,7 @@ function main() {
 
   // КОНТРОЛЬНЫЙ прогон: перенабрать подпись 2.2 и сверить с оригиналом. Проверка, которая не
   // умеет упасть, ничего не доказывает — поэтому сверяются И габарит, И тон.
-  if (argv.includes('--check')) {
+  if (argv.includes('--legacy-check')) {
     const ctl = join(scratch, 'control_2.2.png');
     const r = renderTitle({ scratch, title: 'KAIF 2.2 — Yolden KAIF', plate, out: ctl });
     const origBox = mg([SRC_LOGO, '-crop', `${num(SRC_LOGO, '%w')}x300+0+1980`, '+repage',
@@ -250,4 +250,11 @@ function main() {
 
 // Гард прямого запуска: build-team-logo.mjs (2.4) импортирует renderTitle, и main при импорте
 // молча собирал бы логотип по version.json — исполняемся только когда вызваны как программа.
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const args = process.argv.slice(2);
+  if (args.includes('--title') || args.includes('--legacy-check')) buildLegacy(args);
+  else {
+    const { buildReleaseCards } = await import('./lib/release-cards.mjs');
+    await buildReleaseCards(args);
+  }
+}

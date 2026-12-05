@@ -22,6 +22,8 @@ at 90% expedite it. An explicit urgent closure order from the owner still applie
 
 In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
+When work areas are registered, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` and copy the full lines for open checks into `STATUS.md`. Include their next action.
+
 Update `STATUS.md`, tersely:
 
 - **What was done in this chat** — the facts a stranger cannot recover from git alone.
@@ -43,6 +45,8 @@ Uncommitted work-in-progress that cannot land safely: name it in the handover (f
 move) instead of finishing it — naming survives, rushing corrupts.
 
 ## Step 2. Commit and push
+
+In Claude Code, after recording open checks in `STATUS.md`, run `node .kaif/hooks/work-area-knowledge.mjs defer` with the session ID shown by the hook. Do this before the Git handoff commands.
 
 Commit through the project's staging gate and push:
 
@@ -69,6 +73,7 @@ print it: the Stop hook `stop-farewell-capture.mjs` only repeats the write, and 
 In Codex, after saving STATUS and the farewell and just before sending the farewell, run
 `node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
 the autonomous loop and identifies this thread to the Stop farewell hook.
+For open work-area checks already recorded in `STATUS.md`, add `--defer-knowledge` to that command.
 
 - **The handover.** No closure without Step 1 — that is the one thing force mode exists to protect.
 - **The staging gate.** A sweeping add that grabs the owner's stray files is not faster, it is a

@@ -4,12 +4,12 @@
   "released": "2026-11-22",
   "codename": "Confronted KAIF",
   "sha256": {
-    "KAIF-CORE.mjs": "2246e7761827451989ed022cbe8ecf7a6286c66895106102953fcf6a9531be21",
-    "KAIF-CORE-BUNDLE.md": "e567bfa28f8ad4a128584a99e07d9bf553a04082ebc5a5769986a036535c5197"
+    "KAIF-CORE.mjs": "079abf1a039f50af8dd7c0aa23f7bd90d668b8d3923dd48c2082f6468cf087eb",
+    "KAIF-CORE-BUNDLE.md": "7aa10ffa65df988f4fd499339d6e8f8d7331739fbfa25b6f193f1a7a7b16da1e"
   },
   "sourceTree": {
-    "sha256": "a01138c255207aabb9da84093cea6294e738a12b73d0ef0be886d02519fef6ab",
-    "files": 223
+    "sha256": "3f296dfe963a74a7356ac0d3c4e6ff99456cf8dc2e757fedc6d01d380ab21336",
+    "files": 224
   },
   "prerelease": null,
   "assets": {

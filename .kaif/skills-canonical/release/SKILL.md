@@ -78,8 +78,8 @@ EXP-0052). Красное = стоп. Новое живое интервью р�
 версии, alt-текст и строка таблицы истории версий. Прогон:
 
 ```bash
-node tools/build-logo-title.mjs        # подпись логотипа под версию из version.json
-node tools/build-logo-title.mjs --check  # контроль: стиль подписи не уплыл
+node tools/build-logo-title.mjs          # обложки EN и RU 16:9 для версии из version.json
+node tools/build-logo-title.mjs --check  # контроль повторного рендера
 ```
 
 Затем ПОСМОТРИ на картинку и прочитай подпись — рендер судят глаза. Оплачено полем: релиз 2.3

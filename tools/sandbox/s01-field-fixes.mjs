@@ -2,7 +2,7 @@
 // Сценарии: S1 свежая установка · S2 анонимный check при живом бандле (репро GH#1)
 // · S3 легаси: наследование agents, честный контекст, повторный прогон · S4 update:
 // ignore-first + честный лог ядра. Каждый ассерт печатает ✅/❌; ненулевой exit при провале.
-import { readFileSync, writeFileSync, appendFileSync, mkdirSync, rmSync, existsSync, cpSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, rmSync, existsSync, cpSync, readdirSync, readlinkSync, symlinkSync, renameSync } from 'node:fs';
 import { execSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { join, resolve, dirname, relative } from 'node:path';
@@ -701,6 +701,86 @@ if (oldBundle16 && oldCore16) {
      && manifest16(T16).canonicalSkills === '.kaif/skills-canonical'
      && read16(T16, '.kaif', 'backup-2.9-9.9', LEGACY16, 'resume', 'SKILL.md').includes(marker16),
      'S16 update-verify после прежнего ядра: локальная правка доехала в канон и Kimi, старый каталог снят после резервной копии', r.out.slice(-1000));
+
+  // Origin #209: the bootstrap uses the new core before the old Claude skill tree has been migrated.
+  const project = join(ROOT, 's16-bootstrap-directory-link');
+  const outsideSkill = join(ROOT, 's16-external-skill');
+  mkdirSync(join(project, '.kaif', 'install'), { recursive: true });
+  mkdirSync(outsideSkill);
+  writeFileSync(join(project, '.kaif', 'install', 'KAIF-CORE-BUNDLE.md'), oldBundle16);
+  writeFileSync(join(project, '.kaif', 'kaif-core.mjs'), oldCore16);
+  must(run, project, 'install --agents codex');
+  appendFileSync(join(project, LEGACY16, 'resume', 'SKILL.md'), `\n${marker16}\n`);
+  const sentinel = 'Third-party skill outside the deployment.\n';
+  writeFileSync(join(outsideSkill, 'SKILL.md'), sentinel);
+  const link = join(project, LEGACY16, 'external-skill');
+  symlinkSync(outsideSkill, link, process.platform === 'win32' ? 'junction' : 'dir');
+  const linkTarget = readlinkSync(link);
+  const boot = spawnSync(process.execPath, [join(REPO, 'framework', 'installer', 'KAIF-LOADER.mjs'),
+    '--source', DIST, '--baseline', OLD16, '--agents', 'codex'], { cwd: project, encoding: 'utf8' });
+  ok(boot.status === 0, 'S16 bootstrap: 2.9 updates with a directory link in the old skill tree', (boot.stderr || boot.stdout).slice(-1800));
+  if (boot.status === 0) {
+    const sameLink = existsSync(link) && readlinkSync(link) === linkTarget;
+    ok(sameLink && read16(outsideSkill, 'SKILL.md') === sentinel
+       && !existsSync(join(project, CANON16, 'external-skill'))
+       && !existsSync(join(project, '.kaif', `backup-2.9-${CUR}`, LEGACY16, 'external-skill')),
+       'S16 bootstrap: third-party link and its target survive outside the new canon and rollback copies');
+    ok(read16(project, CANON16, 'resume', 'SKILL.md').includes(marker16)
+       && manifest16(project).canonicalSkills === '.kaif/skills-canonical'
+       && !existsSync(join(project, '.kaif', 'update-journal.json')),
+       'S16 bootstrap: regular skill edits migrate and the update journal is cleared');
+
+    // A linked skill can occupy a name introduced by the upgrade. Sync must not follow it.
+    const claimed = join(project, LEGACY16, 'strict-code-review');
+    symlinkSync(outsideSkill, claimed, process.platform === 'win32' ? 'junction' : 'dir');
+    const claimedTarget = readlinkSync(claimed);
+    const markerPath = join(project, '.kaif', 'kaif.json');
+    const deployment = JSON.parse(readFileSync(markerPath, 'utf8'));
+    deployment.agents = ['codex', 'claude-code'];
+    writeJson16(markerPath, deployment);
+    const sync = run(project, 'sync');
+    ok(sync.code === 0 && readlinkSync(claimed) === claimedTarget && read16(outsideSkill, 'SKILL.md') === sentinel
+       && /sync done — mirrors written \d+, linked copies kept 1, write failures 0/.test(sync.out)
+       && existsSync(join(project, CANON16, 'strict-code-review', 'SKILL.md')),
+       'S16 sync: a third-party junction at an incoming mirror name keeps its target bytes', sync.out.slice(-1000));
+  }
+
+  for (const [label, linked] of [['root', LEGACY16], ['ancestor', '.claude']]) {
+    const project = join(ROOT, `s16-linked-${label}`);
+    const target = join(ROOT, `s16-linked-${label}-target`);
+    mkdirSync(join(project, '.kaif', 'install'), { recursive: true });
+    writeFileSync(join(project, '.kaif', 'install', 'KAIF-CORE-BUNDLE.md'), oldBundle16);
+    writeFileSync(join(project, '.kaif', 'kaif-core.mjs'), oldCore16);
+    must(run, project, 'install --agents codex');
+    const skill = join(project, LEGACY16, 'resume', 'SKILL.md');
+    appendFileSync(skill, `\n${marker16}\n`);
+    const original = readFileSync(skill);
+    const linkPath = join(project, linked);
+    renameSync(linkPath, target);
+    symlinkSync(target, linkPath, process.platform === 'win32' ? 'junction' : 'dir');
+    const before = readlinkSync(linkPath);
+    const result = spawnSync(process.execPath, [join(REPO, 'framework', 'installer', 'KAIF-LOADER.mjs'),
+      '--source', DIST, '--baseline', OLD16, '--agents', 'codex'], { cwd: project, encoding: 'utf8' });
+    const synced = result.status === 0 ? run(project, 'sync') : null;
+    const linkKept = existsSync(linkPath) && readlinkSync(linkPath) === before;
+    ok(synced?.code === 0 && linkKept && existsSync(skill) && readFileSync(skill).equals(original)
+       && read16(project, CANON16, 'resume', 'SKILL.md').includes(marker16)
+       && read16(project, '.agents', 'skills', 'resume', 'SKILL.md').includes(marker16)
+       && read16(project, '.kaif', `backup-2.9-${CUR}`, LEGACY16, 'resume', 'SKILL.md').includes(marker16)
+       && !existsSync(join(project, '.kaif/update-journal.json')),
+       `S16 bootstrap and sync: a linked legacy ${label} keeps the external tree and migrates its local edits`, (synced?.out || result.stderr || result.stdout).slice(-1000));
+    if (synced?.code === 0) {
+      const markerPath = join(project, '.kaif', 'kaif.json');
+      const deployment = JSON.parse(readFileSync(markerPath, 'utf8'));
+      deployment.agents = ['claude-code'];
+      writeJson16(markerPath, deployment);
+      writeFileSync(join(project, 'CLAUDE.md'), read16(project, 'AGENTS.md'));
+      const linked = run(project, 'check');
+      ok(linked.code === 0 && /linked skill mirror kept: \.claude\/skills\//.test(linked.out) &&
+         /agent client may still load its previous skills/.test(linked.out),
+         `S16 check: selecting Claude names the active mirrors still managed by the linked ${label}`, linked.out.slice(-1400));
+    }
+  }
 }
 
 console.log(`\n${failures ? '❌ ПРОВАЛОВ: ' + failures : '✅ все песочницы зелёные'}`);

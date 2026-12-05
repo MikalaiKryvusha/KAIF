@@ -24,6 +24,8 @@ message does not clear that obligation while the window remains above the level.
 
 In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
 
+When the project registers work areas, run `node .kaif/hooks/work-area-knowledge.mjs pending --current` before saving the handover. Close each current-session check through its notes or a reasoned repeat, using the hook's session ID if requested.
+
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
 1. **Acknowledge in one line** — "Got it: I'll soft-close after reaching a natural cut —

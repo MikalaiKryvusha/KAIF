@@ -96,6 +96,16 @@
 
 ## Записи
 
+### EXP-0224 · 2026-12-05 · ✅ · #codex #hooks #windows #field
+
+**Урок:** разные буквы диска по регистру дают разное доверие к одному проекту. В истоке Codex вернул 16 `trusted` для `d:` и 16 `untrusted` для `D:` при совпадающих `currentHash`. Из текущего чата `--alive` увидел живое событие после одобрения хуков. Тот же класс ранее назвал [KUMM #211](https://github.com/MikalaiKryvusha/KAIF/issues/211).
+
+**Repro:** в Windows передать оба написания в `cwds` одного запроса `hooks/list`, сверить хеши, затем запустить `node .kaif/hooks/context-window.mjs --alive` из чата доверенного окна.
+
+**Trigger:** standalone-каталог сообщает `untrusted` после одобрения в VS Code. Руководство диагностики обновлено в `framework/hooks/README.md`.
+
+**Not for:** разные хеши или реально неподтверждённая регистрация. Там решение принимает владелец через Codex Settings → Hooks.
+
 ### EXP-0223 · 2026-12-05 · ❌ · #codex #context-window #session
 класс: claim-before-evidence
 

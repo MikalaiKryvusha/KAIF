@@ -87,10 +87,16 @@ async function main() {
   if (mode === '--loop-off' || ev.hook_event_name === 'Interrupt' ||
       (ev.hook_event_name === 'UserPromptSubmit' && /^(?:stop|\u0441\u0442\u043e\u043f|\u043f\u0430\u0443\u0437\u0430|\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0441\u044c)(?:\s|[.!?,]|$)/iu.test(String(ev.prompt || '').trim()))) {
     mkdirSync(dir, { recursive: true });
-    writeFileSync(paused, 'paused\n');
+    writeFileSync(paused, mode === '--loop-off' ? 'disarmed\n' : 'owner-stop\n');
     rmSync(loop, { force: true }); return 0;
   }
-  if (ev.hook_event_name === 'UserPromptSubmit' || mode === '--loop-on') rmSync(paused, { force: true });
+  if (ev.hook_event_name === 'UserPromptSubmit' || mode === '--loop-on') {
+    rmSync(paused, { force: true });
+  }
+  if (ev.hook_event_name === 'UserPromptSubmit' && !/^\s*<(?:task-notification|system-reminder|agent-message)\b/i.test(String(ev.prompt || ''))) {
+    rmSync(handoverStart, { force: true });
+    rmSync(join(dir, 'handoff'), { force: true });
+  }
   if (mode === '--begin-handoff') {
     mkdirSync(dir, { recursive: true });
     if (!existsSync(handoverStart)) writeFileSync(handoverStart, JSON.stringify(handoverFiles.map(stamp)));
@@ -102,6 +108,15 @@ async function main() {
     for (const [i, file] of handoverFiles.entries()) {
       if (stamp(file) === before[i] || !readFileSync(join(root, file), 'utf8').trim())
         throw new Error('This closure still needs to save ' + file);
+    }
+    if (existsSync(new URL('./work-area-knowledge.mjs', import.meta.url))) {
+      const { pendingKnowledge, deferKnowledge } = await import('./work-area-knowledge.mjs');
+      const pending = pendingKnowledge(root, id);
+      if (pending.length) {
+        if (!process.argv.includes('--defer-knowledge'))
+          throw new Error('Resolve the pending work-area knowledge before handoff. For force closure only, record the pending entries from work-area-knowledge.mjs pending in STATUS.md and use --defer-knowledge.');
+        deferKnowledge(root, id);
+      }
     }
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'handoff'), new Date().toISOString());
