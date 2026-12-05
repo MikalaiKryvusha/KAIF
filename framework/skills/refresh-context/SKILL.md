@@ -10,6 +10,11 @@ restores it quickly and forms a current backlog.
 
 ## What to do
 
+For `$refresh-context window` in Codex, run `node .kaif/hooks/context-window.mjs --measure`
+(at the KAIF origin use `framework/hooks/`). Report the measured tokens and percentage.
+Exit 1 means the measurement is below soft closure; exit 2 means no usable measurement.
+Finish this read-only request here.
+
 1. **Re-read strategy & map:**
    - `MASTER_PLAN.md` — the master plan and phases (where we're going).
    - `PROJECT_STRUCTURE_EXTERNAL_MAP.md` — the map of modules/files and data flows (how it's built).

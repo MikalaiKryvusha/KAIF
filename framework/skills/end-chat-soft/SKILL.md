@@ -22,6 +22,8 @@ message does not clear that obligation while the window remains above the level.
 
 ## Phase A. The advance order — keep working to a natural cut
 
+In Codex, run `node .kaif/hooks/codex-context.mjs --begin-handoff` before writing either handover file (origin: `framework/hooks/`).
+
 The order usually arrives WHILE you are working ("wrap up when you're done"). Then:
 
 1. **Acknowledge in one line** — "Got it: I'll soft-close after reaching a natural cut —
@@ -160,6 +162,10 @@ the five steps BEFORE the farewell, never after it — and if a place could not 
 place and its missing retraction command instead of answering `none`.
 
 ## Notes
+
+In Codex, after saving STATUS and the farewell and just before sending the farewell, run
+`node .kaif/hooks/codex-context.mjs --handoff` (origin: `framework/hooks/`). This disarms
+the autonomous loop and identifies this thread to the Stop farewell hook.
 
 - The family in one line: **/pause — the chat continues later; /end-chat-soft — finish properly,
   then say goodbye; /end-chat-force — capture the essentials and say goodbye right now.**

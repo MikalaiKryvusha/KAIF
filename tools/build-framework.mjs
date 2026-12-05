@@ -57,6 +57,11 @@ function version() {
   return '1.0';
 }
 
+const releaseConfig = JSON.parse(readFileSync(join(ROOT, 'version.json'), 'utf8'));
+if (releaseConfig.releaseCandidate !== undefined && (!Number.isSafeInteger(releaseConfig.releaseCandidate) || releaseConfig.releaseCandidate < 1))
+  throw new Error('releaseCandidate must be a positive integer');
+const tagVersion = version() + (releaseConfig.releaseCandidate ? '-rc' + releaseConfig.releaseCandidate : '');
+
 // Release date (YYYY-MM-DD) from version.json — KAIF stamps each version with its release date.
 function released() {
   try { return JSON.parse(readFileSync(join(ROOT, 'version.json'), 'utf8')).released || ''; } catch { return ''; }
@@ -79,7 +84,7 @@ function buildIdentity() {
     const [a1, a2 = 0] = v.split('.').map(Number), [b1, b2 = 0] = version().split('.').map(Number);
     return a1 !== b1 ? a1 > b1 : a2 > b2;
   }).sort((x, y) => { const [a1, a2 = 0] = x.split('.').map(Number), [b1, b2 = 0] = y.split('.').map(Number); return a1 !== b1 ? a1 - b1 : a2 - b2; });
-  return { sourceTree: sourceTreeSha(ROOT).sha256, prerelease: newer[0] || null };
+  return { sourceTree: sourceTreeSha(ROOT).sha256, prerelease: releaseConfig.releaseCandidate ? version() : newer[0] || null };
 }
 
 // Skill count, COMPUTED from framework/skills (the bugs/09 class: a hand-written counter rots
@@ -162,7 +167,7 @@ out = '<!-- GENERATED FILE — do not edit by hand. Built from framework/_intro.
       'tools/build-framework.mjs. Edit the sources and re-run the tool. -->\n' + out;
 
 // {{VERSION}} · {{SKILL_COUNT}}
-out = out.replaceAll('{{VERSION}}', version()).replaceAll('{{RELEASED}}', released())
+out = out.replaceAll('{{VERSION}}', tagVersion).replaceAll('{{RELEASED}}', released())
          .replaceAll('{{SKILL_COUNT}}', String(skillCount()));
 
 // {{EMBED:framework/...}}
@@ -179,7 +184,7 @@ out = out.replace('{{EMBED_SKILLS}}', embedSkills());
 // together with dist/) — the classic full core lives on as the offline release asset
 // dist/KAIF-FULL.md. The Slim variant is retired (interview 002 Q7); its source
 // remains in git history.
-console.log(`✅ full core assembled — ${out.split('\n').length} lines, v${version()} (${released()}) → dist/KAIF-FULL.md`);
+console.log(`✅ full core assembled — ${out.split('\n').length} lines, v${tagVersion} (${released()}) → dist/KAIF-FULL.md`);
 
 // --- Thin KAIF (1.5) + installer machinery → dist/ ---------------------------
 // Four artifacts of the "Thin KAIF" install path (plan 13, Phase 2). Until the 1.5
@@ -197,7 +202,8 @@ let thin = readFileSync(join(FW, 'installer', '_thin-intro.md'), 'utf8').replace
 thin = thin.replace(/^<!--[\s\S]*?-->\n/, '');
 thin = '<!-- GENERATED FILE — do not edit by hand. Built from framework/installer/_thin-intro.md by ' +
        'tools/build-framework.mjs. Edit the source and re-run the tool. -->\n' + thin;
-thin = thin.replaceAll('{{VERSION}}', version()).replaceAll('{{RELEASED}}', released())
+const installSource = releaseConfig.releaseCandidate ? ` --source ${releaseConfig.origin.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/v${tagVersion}/dist` : '';
+thin = thin.replaceAll('{{VERSION}}', tagVersion).replaceAll('{{RELEASED}}', released()).replaceAll('{{INSTALL_SOURCE}}', installSource)
            .replaceAll('{{SKILL_COUNT}}', String(skillCount()));
 thin = thin.replace(/\{\{EMBED:([^}]+)\}\}/g, (_, p) => embedFile(p.trim(), 'KAIF-LOADER.mjs',
   'project root — write this ONE file verbatim, then run it (removed again by verify-final)'));
@@ -637,7 +643,7 @@ function ownerVoicePin() {
     markers: OWNER_VOICE_MARKERS,
     heads: [...new Set(OWNER_VOICE_HEAD_SOURCES.filter((f) => existsSync(join(ROOT, f)))
       .map((f) => readFileSync(join(ROOT, f), 'utf8').replace(/\r\n/g, '\n').split('\n', 1)[0]))].sort(),
-    url: `https://raw.githubusercontent.com/${repo}/v${version()}/${OWNER_VOICE_FILE}` };
+    url: `https://raw.githubusercontent.com/${repo}/v${tagVersion}/${OWNER_VOICE_FILE}` };
 }
 // 2.8 (epic UP; origin issue #92 · court F-F2): the sections NEW since the previous release, per shipped md — update-verify checks each
 // on disk whatever core ran the update (in the field the OUTGOING core writes the task and the receipt and knows nothing of them). The
@@ -675,7 +681,7 @@ function bundleBlocks() {
   const ovPath = join(FW, 'module-classes.json');
   const ovRaw = existsSync(ovPath) ? JSON.parse(readFileSync(ovPath, 'utf8').replace(/^\uFEFF/, '')) : {};
   const moduleClasses = Object.fromEntries(Object.entries(ovRaw).filter(([k]) => !k.startsWith('_')));
-  const meta = { framework: 'KAIF', version: version(), released: released(), build: buildIdentity(), templateNotes: TEMPLATE_NOTES,
+  const meta = { framework: 'KAIF', version: tagVersion, released: released(), build: buildIdentity(), templateNotes: TEMPLATE_NOTES,
     templateNotesByVersion: TEMPLATE_NOTES_BY_VERSION, deprecations: DEPRECATIONS, moves: MOVES,
     policyChanges: POLICY_CHANGES_BY_VERSION, renamesByVersion: RENAMES_BY_VERSION, moduleClasses, ownerVoice: ownerVoicePin() };
   const renderMeta = (m) => `> **FILE: \`kaif-bundle-manifest.json\`** — bundle metadata (data for KAIF-CORE, never written to disk)\n\n` +
@@ -804,13 +810,13 @@ function buildModuleMap() {
   const errors = validateOverrides(overrides, files);
   if (errors.length) { for (const e of errors) console.error('❌ ' + e); process.exit(1); }
   const moduleCount = Object.values(files).reduce((a, m) => a + m.length, 0);
-  const map = { framework: 'KAIF', version: version(), released: released(), moduleCount, files };
+  const map = { framework: 'KAIF', version: tagVersion, released: released(), moduleCount, files };
   writeFileSync(join(DIST, 'kaif-module-map.json'), JSON.stringify(map, null, 2) + '\n');
   return moduleCount;
 }
 const bundleHeader = '<!-- GENERATED FILE — the KAIF installer bundle. Built by tools/build-framework.mjs; ' +
   'fetched and parsed by KAIF-CORE.mjs. Never edit or deploy by hand. -->\n# KAIF-CORE-BUNDLE · v' +
-  version() + ` (${released()})\n\n`;
+  tagVersion + ` (${released()})\n\n`;
 const bundleBody = bundleBlocks();
 writeFileSync(join(DIST, 'KAIF-CORE-BUNDLE.md'), bundleHeader + bundleBody.join('\n'));
 
@@ -819,14 +825,15 @@ writeFileSync(join(DIST, 'KAIF-CORE-BUNDLE.md'), bundleHeader + bundleBody.join(
 //    (44 blocks) for the complete set and got a silently wrong diff (bug 19.4): the asset
 //    composition must be machine-readable, not tribal knowledge.
 const sha256 = (p) => createHash('sha256').update(readFileSync(join(DIST, p))).digest('hex');
+const identity = buildIdentity();
 writeFileSync(join(DIST, 'kaif-manifest.json'), JSON.stringify({
-  framework: 'KAIF', version: version(), released: released(), codename: codename(),
+  framework: 'KAIF', version: tagVersion, released: released(), codename: codename(),
   sha256: { 'KAIF-CORE.mjs': sha256('KAIF-CORE.mjs'), 'KAIF-CORE-BUNDLE.md': sha256('KAIF-CORE-BUNDLE.md') },
   // LP (2.7, plans/111 LP4; bugs/116 root in the shipment): the fingerprint of everything that fed this build —
   // the polygon recomputes it and refuses to run against a STALE dist (tools/lib/source-tree-sha.mjs).
   sourceTree: sourceTreeSha(ROOT),
   // 2.8 (origin #107): a build between releases names the version it pre-releases (null on a release build) — see buildIdentity()
-  prerelease: buildIdentity().prerelease,
+  prerelease: identity.prerelease,
   assets: {
     'KAIF.md': 'thin entry point (bootstrap + embedded loader); transient in the target project',
     'KAIF-CORE.mjs': 'installer machinery; lives on as .kaif/kaif-core.mjs',

@@ -43,10 +43,7 @@
 //  bundle with the predicate broken exactly the 3 order asserts red - hygiene alone never flipped this
 //  marker (TESTING_FRAMEWORK.md, hygiene is not a test)]
 //
-// PORTABILITY — `--emit <shape>`: `claude` only. OpenAI Codex reads the same output fields on
-// UserPromptSubmit, but whether ITS event carries the prompt text was not read in its live
-// documentation — so no Codex sample wires this hook (README table: "prompt field not verified").
-// A wrong guess would fail invisibly; an explicit gap stays visible.
+// Codex UserPromptSubmit supplies prompt text and accepts the default additionalContext envelope.
 // 2.9, epic HK (origin ticket #94): the /resume order names the refresh marker by its FULL path in the project root — an agent that
 // ran `cd src` stamped `src/.kaif/refresh-marker.json`, where no hook reads it.
 // [TESTED: 2026-09-28 · suite s14: the order from <root>/src/deep names the root marker by its full path; red on v2.8; mutant M26;

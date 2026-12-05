@@ -155,7 +155,7 @@ project's working language); **OTHER KAIF documents** — the project's local "h
 
 ## 6. The skill system
 
-Thirty-seven skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
+Thirty-eight skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
 mirrored into every declared agent system (§7.3). Groups:
 
 - **Session:** `resume` (read ALL canon documents, pick one main thing) · `pause` (soft-park the
@@ -177,6 +177,7 @@ mirrored into every declared agent system (§7.3). Groups:
   meta-plan with phases → operational plan of the NEXT phase only).
 - **Vision:** `revision` · `fix-vision` · `what-next` · `help-kaif` (reads THIS reference).
 - **Canon writing:** `derive-styleguide` (§13.4).
+- **Strict code review:** `strict-code-review` enables independent review of each finished code change for the current chat at the owner’s request. After fixes a fresh reviewer checks the revised diff until a round finds no confirmed defects.
 - **Code quality (2.1):** `code-revision` — the periodic reading revision of the codebase by the
   strongest model: zoned parallel reviewers armed with the project's paid-for failure classes
   (EXPERIENCE + bugs), verbatim quote per finding, adversarial skeptic with the default verdict
@@ -223,7 +224,7 @@ gates (§7.5) and self-cleans the installer.
 
 Declared via `--agents` (default: claude-code, codex, kimi-code, grok-build, cline, zoo-code). The canonical
 skill set lives in `.kaif/skills-canonical/`; mirrors derive from it mechanically (`sync` command;
-`update-verify` re-syncs automatically). Kimi Code reads native `AGENTS.md` and receives
+`update-verify` re-syncs automatically). The primary RC1 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge 16 project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
 `.kimi-code/skills/<name>/SKILL.md`: descriptions become folded YAML blocks (safe for `: ` and localized
 alias tails), invocations become `/skill:<name>`, resources use `${KIMI_SKILL_DIR}`, and references travel
 beside the skill. The Kimi-specific directory keeps its adapted text separate from Codex's `.agents/skills/`
@@ -623,7 +624,7 @@ in `farewell-capture.json` → `closedSessionIds`, so a completed closure ends l
 `stop-status-guard.mjs` (a dirty worktree or a commit within 3 h while `STATUS.md` went stale → one soft block per
 session, naming what it saw), `prompt-resume-word.mjs` (2.7, epic RS: the prompt's FIRST word is `resume` or its Russian shorthand — an imperative
 before it counts, the Russian noun as a heading with a colon does not (2.8) → the order to run `/resume` in full before the work;
-a leading "stop" → the order to stop in this turn (2.8, epic OW — an amplifier of "The owner's word mid-turn"); silent on every other message — Claude Code only,
+a leading "stop" → the order to stop in this turn (2.8, epic OW — an amplifier of "The owner's word mid-turn"); Codex and Claude Code receive the prompt text,
 other systems' prompt field not verified), `clock-now.mjs` (2.10, epic PT; origin tickets #170 · #172: one context line with the
 machine's local moment on every prompt, and on the owner's own prompt the presence mark `.kaif/owner-presence.json` that lifts the
 contour's quiet hours while fresh (#193); on `PreToolUse` of Write · Edit · MultiEdit a time placeholder — the word NOW, NOW-ISO, DATE
@@ -672,7 +673,7 @@ which merges the fragment into `.claude/settings.json` additively — the owner'
 the injection differs, so each script takes `--emit <shape>` and the SAMPLE names the shape
 explicitly — never auto-detection, because a hook must exit silently on anything unclear and a
 wrong guess would therefore fail invisibly. Four samples ship beside the reference one:
-`sample-codex-hooks.json` (identical field names — the scripts run unchanged),
+`sample-codex-hooks.json` (the project registrations merged by `wire-hooks --codex`),
 `sample-cursor-hooks.json`, `sample-copilot-hooks.json`, `sample-antigravity-hooks.json`. Grok
 Build needs none — it reads `.claude/settings.json` directly. Where a system's contract carries
 only one hook of three, the sample ships that one and says why in its own `_readme`; where a

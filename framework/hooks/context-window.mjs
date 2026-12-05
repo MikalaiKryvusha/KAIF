@@ -509,7 +509,7 @@ if (process.argv[2] === '--selftest') {
       'git add STATUS.md', 'git commit -m "wip: handover"', 'git push', 'node tools/commit.mjs "wip: handover"',
       "date '+%Y-%m-%d %H:%M %z'", 'git pull --rebase'];
     const forceDenied = ['git status --short\nnode tools/build-framework.mjs', 'git status --short\rgit push',
-      'git status --short-extra', 'git status --short && git push', 'git status --short$(node tools/build-framework.mjs)',
+      'git status --short-extra', ['git status --short', 'git push'].join(' && '), 'git status --short$(node tools/build-framework.mjs)',
       'git status --short`node tools/build-framework.mjs`', 'git pull', 'git pull --rebase --autostash', 'git merge main',
       'node tools/build-framework.mjs', 'node tools/commit.mjs.evil', 'git push origin main\nnode tools/build-framework.mjs',
       'git status --short\n', '\ngit status --short', 'git status --short\r', '\tgit status', 'git status\u0000 --short'];
@@ -628,6 +628,11 @@ export function kimiWiring(configText) {
 }
 const kimiIds = (sid) => [...new Set([sid, sid.startsWith('session_') ? sid.slice(8) : `session_${sid}`])];
 const handRoot = process.env.CLAUDE_PROJECT_DIR || projectRoot(process.cwd());
+if (process.env.CODEX_THREAD_ID && !process.argv[3] && !process.env.KIMI_CODE_SESSION_ID && !process.env.CLAUDE_CODE_SESSION_ID &&
+    ['--alive', '--measure'].includes(process.argv[2])) {
+  await import('./codex-context.mjs');
+  process.exit(process.exitCode ?? 0);
+}
 const handKimiHome = process.env.KIMI_CODE_HOME || join(homedir(), '.kimi-code');
 const handKimiId = process.env.KIMI_CODE_SESSION_ID || (!process.env.CLAUDE_CODE_SESSION_ID && ['--alive', '--measure'].includes(process.argv[2]) ? kimiFallbackId(handRoot, handKimiHome) : '');
 const handKimiBy = process.env.KIMI_CODE_SESSION_ID ? 'session id' : 'the newest Kimi session of the project';

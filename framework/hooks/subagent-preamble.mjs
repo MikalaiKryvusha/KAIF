@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Codex event: SubagentStart.
 // subagent-preamble.mjs — the "a subagent enters the project first" hook (KAIF 2.10, epic PT, step PT2; origin tickets #166 · #168;
 // optional refresh-hooks module, deployed to .kaif/hooks/). Claude Code event: PreToolUse, matcher `Agent|Task` (the tool that launches a
 // subagent; `Task` is its name before Claude Code 2.1.63).
@@ -22,7 +23,7 @@
 // The preamble is English on purpose: the subagent reads it, not the owner (AGENT_GUIDE.md → languages are routed by audience).
 // [NOT-TESTED: acceptance tools/sandbox/probes/pt2-subagent-preamble.mjs written before this code]
 import { readFileSync, existsSync, mkdirSync, appendFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 export const MARKER = '[KAIF subagent preamble v1]';
 const RESUME_SKILL = join('.kaif', 'skills-canonical', 'resume', 'SKILL.md');
@@ -84,7 +85,18 @@ try {
     // A leading U+FEFF is dropped before the parse — twin of prompt-resume-word.mjs (Windows PowerShell 5.1 pipes put it there).
     input = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
   } catch { /* unreadable stdin — nothing to answer */ }
-  if (input && input.hook_event_name === 'PreToolUse') {
+  if (input?.hook_event_name === 'SubagentStart') {
+    let root = resolve(input.cwd || '.');
+    while (!existsSync(join(root, '.kaif', 'kaif.json'))) {
+      const up = dirname(root);
+      if (up === root) process.exit(0);
+      root = up;
+    }
+    const docs = readingList(root);
+    if (docs.length) process.stdout.write(JSON.stringify({
+      hookSpecificOutput: { hookEventName: 'SubagentStart', additionalContext: preamble(docs) },
+    }));
+  } else if (input && input.hook_event_name === 'PreToolUse') {
     // origin #194 (2.10): the project the agent system names first — the event's cwd may be a subfolder or a sibling working folder,
     // and the witness below was written into a `.kaif/` of that folder
     const root = process.env.CLAUDE_PROJECT_DIR || (typeof input.cwd === 'string' && input.cwd ? input.cwd : process.cwd());

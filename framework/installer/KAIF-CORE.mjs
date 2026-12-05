@@ -348,8 +348,17 @@ const textLines = (s) => { const n = normEol(String(s)); return (n.endsWith(LF) 
 // Two-part version compare (major.minor) — ONE definition (2.6, UR3; origin #44's own correction:
 // the same closure lived twice, inside newsInterval and policyInterval, and the stale-claims
 // filter that needed it had neither in scope).
-const vnum = (v) => String(v || '0').split('.').map(Number);
-const gt = (a, b) => { const [a1, a2 = 0] = vnum(a), [b1, b2 = 0] = vnum(b); return a1 !== b1 ? a1 > b1 : a2 > b2; };
+// KAIF uses Linux-style X.Y-rcN labels. The final release sorts after every RC of the same version.
+function versionParts(value) {
+  const match = /^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-rc\.?([1-9]\d*))?$/i.exec(String(value || '0'));
+  return match && [Number(match[1]), Number(match[2] || 0), Number(match[3] || 0), match[4] ? Number(match[4]) : Infinity];
+}
+const gt = (a, b) => {
+  const left = versionParts(a), right = versionParts(b);
+  if (!left || !right) return false;
+  const i = left.findIndex((part, index) => part !== right[index]);
+  return i >= 0 && left[i] > right[i];
+};
 
 function splitModules(content) {
   const lines = content.split('\n');
@@ -512,6 +521,7 @@ function ignoreFirstWanted() {
     '.kaif/knowledge-moment.json', // the knowledge hook's weight and touched component notes per session (2.10, epic MM) — session state
     '.kaif/owner-presence.json',   // the moment of the owner's last own prompt — the contour lifts its quiet hours while fresh (2.10, #193)
     '.kaif/context-window.json',   // the context-window hook's levels already said per session (2.10, #188) — session state
+    '.kaif/codex-runtime/',
     '.kaif/test-debt.json',        // the testing hook's debt and waivers (2.10, epic HC, #175 · #176) — runtime state, not history
     '.kaif/kimi-voice.log',        // the detached Kimi permission voice's process log (2.10, criterion 37) — runtime state
     '.kaif/contour-window/',      // the owner page's own browser profile IN THE PROJECT (2.7, epic LP, origin issue #66)
@@ -963,6 +973,11 @@ function kimiSkillText(path, content, names) {
   return out;
 }
 function systemSkillText(sys, path, content, names) {
+  if (sys === 'codex') {
+    // A localized alias tail contains ": ", which is a YAML mapping separator in a plain scalar.
+    return content.replace(/^description:[ \t]+([^\r\n]+)$/m, (line, value) =>
+      /:\s/.test(value) && !/^['">|]/.test(value.trim()) ? 'description: >-\n  ' + value.trim() : line);
+  }
   return sys === 'kimi-code' ? kimiSkillText(path, content, names) : content;
 }
 
@@ -1288,6 +1303,7 @@ function writeAdaptationTask(unresolvedLive, translated, meta, values = {}) {
   // a 352-line task with 80 useful). The item names the origin ONLY on tracking: origin — fieldReportDelivery() (2.8, epic CH,
   // origin #78: there the report is delivered in the same move); an anonymous deployment's task never reaches for the origin.
   if (wantsWireHooks()) items.push(wireHooksItem());
+  if (AGENTS.includes('codex')) items.push(codexWireItem());
   if (wantsKimiHooks()) items.push(kimiWireItem());   // KA2 (2.10): Kimi Code set up on this machine
   items.push(['field-report', `MANDATORY field install report (the framework's feedback loop — written even when the install went smoothly): create \`reports/KAIF_UPDATES/<PROJECT>_KAIF_${meta.version}_INSTALL_REPORT.md\`, strictly in English, terse. Sections (genre canon: reports/README.md): 1. Chronology with numbers · 2. Friction and rakes (verbatim evidence; an explicit framework defect/improvement also gets its own ticket — skill /report-bug, templates A/B) · 3. What confused a cold agent (top 3) · 4. Final state and judge verdict (run a /fable-judge pass over the install; every number is a command's output).${fieldReportDelivery()}`]);
   items.push(['verify', 'Run `node .kaif/kaif-core.mjs verify-final` — it checks these checkpoints and self-cleans the installer. Then commit `chore: deploy KAIF`.']);
@@ -1907,6 +1923,7 @@ function writeUpdateTask(diverged, meta, contextLine, opts = {}) {
   // "nothing stops the first closing" is a printed verdict and never an absent item.
   if (ownerVoice) items.push(['owner-voice-core', ownerVoiceInstruction(ownerVoice)]);
   if (wantsWireHooks()) items.push(wireHooksItem());
+  if (AGENTS.includes('codex')) items.push(codexWireItem());
   if (wantsKimiHooks()) items.push(kimiWireItem());   // KA2 (2.10): Kimi Code set up on this machine
   const gates = {}, forecast = closingGatesForecast(meta.version, gates);
   const baselineItem = lintBaselineItem(gates.unbaselined);
@@ -2659,7 +2676,9 @@ async function cmdUpdate() {
   const base = val('--source') ? resolveSourceBase(val('--source')) : SOURCES[chan];   // bare repo URL → release assets (issue #10)
   log(`update: checking ${base}`);
   const man = JSON.parse((await fetchArtifact(base, 'kaif-manifest.json')).toString('utf8').replace(/^\uFEFF/, ''));
+  if (!versionParts(man.version)) die('Invalid KAIF version in the selected update manifest: ' + man.version);
   if (man.version === cur.version) { log(`✅ already up to date (KAIF ${cur.version})`); return; }
+  if (gt(cur.version, man.version)) die(`Selected KAIF ${man.version} is older than installed ${cur.version}.`);
   // Fail-closed on an unfinished previous update (bug 25, judge two-hop repro: clobbering the
   // task silently discarded un-merged module diffs of a translated file — forever, without a
   // trace). The task is the delivery; it must be consumed or discarded CONSCIOUSLY.
@@ -3570,6 +3589,7 @@ function templateOf(p) {
 }
 
 async function cmdUpdateVerify() {
+  wireCodexFromOlderTask();
   // The update from the previous release is run by the DEPLOYED core, whose ignore list may lack this release's
   // lines (court of 2.7, D-F1: `.kaif/contour-window/` never reached .gitignore on 2.6 -> 2.7); update-verify is
   // run by THIS core on every route, so ignore-first is re-asserted here, before any gate. Idempotent.
@@ -3631,6 +3651,9 @@ async function cmdInstall() {
   if (legacyOld && val('--mode') && ANON && (legacyOld.tracking || 'origin') !== 'anonymous') {
     die(`--mode anonymous contradicts the deployed marker (tracking: ${legacyOld.tracking || 'origin'}) — a tracked deployment cannot be anonymized by install: its origin-tied skills are already on disk, and no command performs tracked → anonymous. Re-run without --mode to keep the deployment as it is; anonymity is a fresh-deployment choice.`);
   }
+  const sameRelease = legacyOld && legacyOld.version === meta.version;
+  if (legacyOld && /-rc\d+$/i.test(meta.version) && gt(legacyOld.version, meta.version))
+    die(`Selected KAIF ${meta.version} is older than installed ${legacyOld.version}.`);
   if (legacyOld) refuseOnJournal();   // a crashed previous update/bootstrap stays LOUD until resumed
   // A legacy bootstrap must not silently WIDEN the deployment: the old default (all six
   // systems) handed a two-system project ~80 unrequested files (bug 14, a field project). Inherit the
@@ -3660,7 +3683,7 @@ async function cmdInstall() {
   // that blocked the next update as "died mid-flight" (cmdUpdate has loaded it first since 2.5)
   const earlyRehearsal = legacyOld ? loadRehearsal(legacyOld.version, meta.version) : null;
   if (legacyOld) {
-    if (legacyOld.version !== meta.version || canonicalMigrationPending()) {
+    if (!sameRelease || canonicalMigrationPending()) {
       backupTree(deploy, legacyOld.version, meta.version); // rollback material BEFORE any write
       writeUpdateJournal(legacyOld.version, meta.version, BUNDLE, 'bootstrap', deploy);   // crash journal: same contract as core-update
     }
@@ -3855,7 +3878,7 @@ async function cmdInstall() {
     // ordinary modular road — 'bootstrap'; 'legacy-bootstrap' stays reserved for the weaker
     // grounds (synthetic baseline / adopt-everything), which the receipt must confess.
     const bootRoute = cls && cls.baselineOld && !cls.baselineOld.synthetic ? 'bootstrap' : 'legacy-bootstrap';
-    if (legacyOld.version !== meta.version) {
+    if (!sameRelease) {
       writeReceipt({ from: legacyOld.version, to: meta.version, route: bootRoute,
         counters: cls ? { replaced: cls.replaced, mergedModules: cls.mergedModules, added: cls.added, kept: cls.kept, adopted: adopted.length }
                       : { adopted: adopted.length },
@@ -3873,10 +3896,10 @@ async function cmdInstall() {
     // conflicting-module diffs) was written NOWHERE, while marker, receipt and history had
     // already moved, so update-verify then went green against a FOREIGN checklist. A
     // checkpointed task from an OLDER interval takes the superseded road below, like any other.
-    if (legacyOld.version === meta.version
+    if (sameRelease
         && existsSync(UPDATE_TASK) && /^KAIF-UPDATE: /m.test(readFileSync(UPDATE_TASK, 'utf8'))) {
       log(`= kept existing ${UPDATE_TASK} (it carries recorded checkpoints — not overwritten)`);
-    } else if (existsSync(UPDATE_TASK) && legacyOld.version === meta.version) {
+    } else if (existsSync(UPDATE_TASK) && sameRelease) {
       // Bug 33 / field report Г1 — THE field data loss: a same-version re-run used to REGENERATE
       // the task even when it carried NO checkpoints yet, silently dropping its module diffs
       // and release news (the regenerated task is computed against the post-update manifest
@@ -3886,7 +3909,7 @@ async function cmdInstall() {
     } else {
       // The context line derives the REASON from the actual deployment state — "pre-1.5 project"
       // was a false model on anonymous installs, whose snapshots were removed by self-clean.
-      const rerun = legacyOld.version === meta.version;
+      const rerun = sameRelease;
       // bugs/25, bootstrap facet (judge F1): a checkpoint-less unfinished task from a PREVIOUS
       // interval carries undelivered module diffs — for anonymous deployments the bootstrap is
       // the ONLY update road, so clobbering it here would lose them without a trace. Preserve
@@ -4121,7 +4144,7 @@ function cmdCheck() {
   if (existsSync(CANONICAL_SKILLS)) {
     const skillNames = readdirSync(CANONICAL_SKILLS);
     const mirrors = { 'claude-code': (n) => [`.claude/skills/${n}/SKILL.md`, (t) => t],
-                      codex: (n) => [`.agents/skills/${n}/SKILL.md`, (t) => t],
+                      codex: (n) => [`.agents/skills/${n}/SKILL.md`, (t) => systemSkillText('codex', `${CANONICAL_SKILLS}/${n}/SKILL.md`, t, skillNames)],
                       'kimi-code': (n) => [`.kimi-code/skills/${n}/SKILL.md`, (t) => systemSkillText('kimi-code', `${CANONICAL_SKILLS}/${n}/SKILL.md`, t, skillNames)],
                       'grok-build': (n) => [`.grok/skills/${n}/SKILL.md`, (t) => t],
                       cline: (n) => [`.cline/skills/${n}/SKILL.md`, (t) => t],
@@ -4374,7 +4397,7 @@ function cmdCheck() {
           console.error(`⚠ KAIF signal with no readable delivery state: ${p} — ${ds.state === 'missing' ? 'no `**Delivered upstream:**` line (the field name is machine-read: it stays verbatim in English in any project language)' : ds.state === 'ambiguous' ? `"${ds.line.trim().slice(0, 120)}" says NOT YET and names an issue (${ds.evidence}) at once` : `"${ds.line.trim().slice(0, 120)}" is neither NOT YET nor an issue URL or #NN`}; delivered → write only \`**Delivered upstream:** <issue URL or #NN>\`; not sent → write \`**Delivered upstream:** NOT YET — <why>\` with no issue URL or #NN and run node .kaif/kaif-core.mjs report ${p}; resolved by the origin without an issue → write \`**Delivered upstream:** resolved in origin <version>\` (origin issue #65; 2.8)`);
         else if (ds.state === 'resolved') {
           // judge CH5 F4: «resolved» is silent only with substance behind it — a version, and not newer than this deployment
-          const rv = (ds.line.match(/resolved in (?:the )?origin\s+v?(\d+\.\d+)/i) || [])[1];
+          const rv = (ds.line.match(/resolved in (?:the )?origin\s+v?(\d+\.\d+(?:\.\d+)?(?:-rc\.?[1-9]\d*)?)\b/i) || [])[1];
           if (!rv) console.error(`⚠ KAIF signal resolved in origin with no version: ${p} — write \`**Delivered upstream:** resolved in origin <version>\` (the release that resolved it)`);
           else if (jm.version && gt(rv, String(jm.version))) console.error(`⚠ KAIF signal resolved in origin ${rv} — newer than this deployment (${jm.version}): the resolution has not reached this tree yet: ${p}`);
         }
@@ -4734,6 +4757,7 @@ function cmdCheckpoint() {
     log('✔ both project maps are filled: no template slot lines remain (executed by the checkpoint itself)');
   }
   if (id === 'recheck') {
+    wireCodexFromOlderTask();
     // The mirror re-sync used to live only in update-verify, leaving five agent systems on
     // contradicting skills for the whole merge window (bug 34, field report Г11) — close it here.
     resyncCopies();
@@ -4915,6 +4939,7 @@ function cmdCheckpoint() {
       verdictLine = `${tag}: wire-hooks NOT wired (${why}): ${v}`;
     }
   }
+  if (id === 'wire-codex-hooks') wireCodexHooks(true);
   if (id === 'wire-kimi-hooks') {
     // KA2 (2.10): the item EXECUTES its gate like wire-hooks — the Kimi config routes the delivered hooks through the dispatcher, the owner
     // opted out, or Kimi Code is not set up here → recorded; NOT wired → only with the words of a refusal, never silently
@@ -5272,7 +5297,83 @@ const wiringWork = (st) => [...missingScripts(st).map((s) => `not wired: ${s}`),
 const wireHooksItem = () => ['wire-hooks', 'Wire the delivered refresh hooks: run `node .kaif/kaif-core.mjs wire-hooks` now, WITHOUT asking the owner (KAIF 2.9: what KAIF delivers is wired; the owner opts out with `"hooks": "off"` in .kaif/kaif.json). The same run REMOVES the entries of hooks KAIF retired (2.9: `pretool-owner-word.mjs`, `stop-owner-answer.mjs` — origin ticket #144). The write is yours and open to your harness: if it asks, that prompt is the owner\'s click; if it REFUSES, do not work around it (never a script that writes the file for you) — record its words with `node .kaif/kaif-core.mjs checkpoint wire-hooks --verdict "<the refusal>"` and give the owner that one command in the farewell and in the field report. Name what was wired in the field report. Wired is not running: Claude Code runs a folder\'s hooks — and loads its skills and CLAUDE.md — only after the owner trusts the folder (its window «Trust this folder in Claude Code?» → «Trust folder»); in the NEXT session `node .kaif/hooks/context-window.mjs --alive` tells whether they run — exit 1 names that action for the owner.'];
 const wantsWireHooks = () => { try { if (readJson(KAIF_JSON).hooks === 'off') return false; } catch { /* no marker yet — the run\'s agent list decides */ } return AGENTS.some((a) => HOOK_SYSTEMS.includes(a)); };
 
+const codexWireItem = () => ['wire-codex-hooks', 'Run `node .kaif/kaif-core.mjs wire-hooks --codex` in this project. Checkpoint wire-codex-hooks verifies the registrations. Record review/trust and a live hook event separately in the field report. The owner can review hooks in Codex Settings > Hooks.'];
+
+// An outgoing 2.9 core writes its task before installing this core. Its task cannot name the new item.
+function wireCodexFromOlderTask() {
+  if (!existsSync(UPDATE_TASK) || !existsSync(KAIF_JSON) || readFileSync(UPDATE_TASK, 'utf8').includes('checkpoint wire-codex-hooks')) return;
+  const marker = readJson(KAIF_JSON);
+  if (existsSync('.kaif/hooks/codex-context.mjs') && marker.agents?.includes('codex')) {
+    wireCodexHooks(false);
+  }
+
+}
+
+function wireCodexHooks(checkOnly) {
+  if (readJson(KAIF_JSON).hooks === 'off') return log('= Codex hooks opted out');
+  const file = '.codex/hooks.json';
+  const config = existsSync(file) ? readJson(file) : {};
+  const object = (value) => value && typeof value === 'object' && !Array.isArray(value);
+  if (!object(config) || ('hooks' in config && !object(config.hooks))) die('Invalid ' + file);
+  config.hooks ??= {};
+  const hookDir = existsSync('.kaif/hooks/sample-codex-hooks.json') ? '.kaif/hooks' : 'framework/hooks';
+  const fragment = readJson(hookDir + '/sample-codex-hooks.json');
+  let added = 0;
+  // The earlier Codex sample split compact and clear into two groups. Only retire its
+  // exact stock handlers; unrelated commands may share either matcher.
+  if (Array.isArray(config.hooks.SessionStart)) {
+    config.hooks.SessionStart = config.hooks.SessionStart.filter(group => {
+      if (!['compact','clear'].includes(group?.matcher) || !Array.isArray(group.hooks)) return true;
+      const before = group.hooks.length;
+      group.hooks = group.hooks.filter(h => !(h?.type === 'command' && h.command === 'node .kaif/hooks/session-start-refresh.mjs' &&
+        h.timeout === 15 && h.statusMessage === 'KAIF: canon re-read order' && Object.keys(h).length === 4));
+      added += before - group.hooks.length;
+      return group.hooks.length > 0 || before === 0;
+    });
+  }
+  for (const [event, groups] of Object.entries(fragment.hooks)) {
+    const current = config.hooks[event] ??= [];
+    if (!Array.isArray(current) || current.some(g => !object(g) || !Array.isArray(g.hooks))) die('Invalid hook groups for ' + event);
+    // Keep an owner's per-source matcher and timeout. Fill compact and clear separately
+    // when an earlier project has a customized registration for one of them.
+    const splitStart = event === 'SessionStart' && current.some(g => ['compact', 'clear'].includes(g.matcher) &&
+      g.hooks.some(h => h.type === 'command' && /(?:^|\/)session-start-refresh\.mjs/.test(h.command)));
+    const required = splitStart ? groups.flatMap(g => g.matcher === 'compact|clear' ?
+      ['compact', 'clear'].map(matcher => ({ ...g, matcher })) : [g]) : groups;
+    for (const group of required) {
+      const missing = [];
+      for (const hook of group.hooks) {
+        const name = /^node \.kaif\/hooks\/([a-z-]+\.mjs)$/.exec(hook.command)?.[1];
+        const relative = hookDir + '/' + name;
+        if (!name || !existsSync(relative)) die('Missing or invalid hook script: ' + relative);
+        // A fixed launcher resolves the project marker from nested working directories. No project path is interpolated into shell code.
+        const locate = "const f=require('node:fs'),p=require('node:path');let d=process.cwd();while(!f.existsSync(p.join(d,'.kaif/kaif.json'))){const up=p.dirname(d);if(up===d)process.exit(0);d=up}";
+        const launch = `import(require('node:url').pathToFileURL(p.join(d,'${relative}')).href)`;
+        const enabled = "if(JSON.parse(f.readFileSync(p.join(d,'.kaif/kaif.json'),'utf8').replace(/^\\uFEFF/,'')).hooks==='off')process.exit(0);";
+        const command = `node -e "${locate}${enabled}${launch}"`;
+        const equivalent = current.filter(g => (g.matcher || '') === (group.matcher || ''));
+        if (equivalent.some(g => g.hooks.some(h => h.type === 'command' && h.command === command && !h.commandWindows))) continue;
+        // Upgrade the unmodified root-relative sample previously installed by hand.
+        const old = equivalent.flatMap(g => g.hooks).find(h => h.type === 'command' && !h.commandWindows &&
+          (h.command === hook.command || h.command === `node -e "${locate}${launch}"`));
+        if (old) old.command = command;
+        else missing.push({ ...hook, command });
+        added++;
+      }
+      if (missing.length) current.push({ ...group, hooks: missing });
+    }
+  }
+  if (!added) return log('= Codex project hooks wired');
+  if (checkOnly) die(`${added} Codex hook registrations need wiring: run node .kaif/kaif-core.mjs wire-hooks --codex`);
+  mkdirSync(dirname(file), { recursive: true });
+  const tmp = file + '.' + process.pid + '.tmp';
+  try { writeFileSync(tmp, JSON.stringify(config, null, 2) + '\n'); renameSync(tmp, file); }
+  finally { rmSync(tmp, { force: true }); }
+  log(`+ wired ${added} Codex registrations in ${file}; review hooks in Codex`);
+}
+
 function cmdWireHooks() {
+  if (has('--codex')) return wireCodexHooks(false);
   if (has('--kimi')) return cmdWireKimiHooks();   // KA2 (2.10): Kimi Code's user-level config, below
   const st = hookWiringState();
   const localNote = (s) => { if (s.retiredLocal && s.retiredLocal.length) console.error(`⚠ ${HOOK_SETTINGS_LOCAL} (personal, never edited by KAIF) still runs a hook KAIF retired: ${s.retiredLocal.join(' · ')} — remove that entry by hand`); };
@@ -5510,7 +5611,7 @@ const COMMANDS = {
   report:          { fn: cmdReport,       mutating: true, desc: 'deliver a KAIF-defect ticket to the origin via gh (standing authorization, issue #15) and write the URL into it; --dry-run calls nothing', flags: { '--dry-run': false }, pos: 1 },
   'project-name':  { fn: cmdProjectName,  mutating: true, desc: "record the project's CANONICAL name (identity is the owner's; heals the marker and the fill map)", flags: { '--name-file': true }, pos: 1 },
   sync:            { fn: cmdSync,         mutating: true, desc: `re-sync per-system skill mirrors from ${CANONICAL_SKILLS}/`, flags: { '--baseline': true }, pos: 0 },
-  'wire-hooks':    { fn: cmdWireHooks,    mutating: true, desc: 'wire the delivered refresh hooks into .claude/settings.json — additive, the owner\'s entries kept, a repeat run changes nothing; "hooks": "off" in .kaif/kaif.json opts out (2.9, issue #115); --kimi wires Kimi Code\'s user-level config.toml through one dispatcher (backup first, `kimi doctor config` before the swap; 2.10)', flags: { '--kimi': false }, pos: 0 },
+  'wire-hooks':    { fn: cmdWireHooks,    mutating: true, desc: 'wire the delivered refresh hooks into .claude/settings.json — additive, the owner\'s entries kept, a repeat run changes nothing; "hooks": "off" in .kaif/kaif.json opts out (2.9, issue #115); --kimi wires Kimi Code\'s user-level config.toml through one dispatcher (backup first, `kimi doctor config` before the swap; 2.10)', flags: { '--kimi': false, '--codex': false }, pos: 0 },
   'adopt-current': { fn: cmdAdoptCurrent, mutating: true, desc: 'rebuild the snapshot after a manual migration', flags: {}, pos: 0 },
 };
 

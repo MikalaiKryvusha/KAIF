@@ -160,12 +160,13 @@ ok(r.code !== 0 && /install/.test(r.out),
 
 // G3: sync --dry-run — до фикса флаг игнорируется и синхронизация РЕАЛЬНАЯ
 const MIRROR = join(D0, '.agents', 'skills', 'resume', 'SKILL.md');
+const expectedCodexResume = readFileSync(MIRROR, 'utf8');
 writeFileSync(MIRROR, 'JUNK MIRROR CONTENT\n');
 r = run(D0, 'sync --dry-run');
 ok(r.code !== 0 && /dry-run/.test(r.out), 'G3 (KCam Г10): неизвестный флаг `--dry-run` у sync — отказ', r.out.slice(-200));
 ok(readFileSync(MIRROR, 'utf8') === 'JUNK MIRROR CONTENT\n', 'G3: отказ означает НОЛЬ действий — зеркало не синхронизировано');
 r = run(D0, 'sync');
-ok(r.code === 0 && readFileSync(MIRROR, 'utf8') === readFileSync(join(D0, '.kaif', 'skills-canonical', 'resume', 'SKILL.md'), 'utf8'),
+ok(r.code === 0 && readFileSync(MIRROR, 'utf8') === expectedCodexResume,
    'G3-инвариант: голый sync синхронизирует как прежде');
 
 // G6: canon-lint без конфигурации — SKIPPED с кодом 3, не зелёный ноль
@@ -380,9 +381,10 @@ ok(r.code !== 0 && /not both/.test(r.out),
 
 // G13: recheck закрывает окно дрейфа зеркал (KCam Г11: решение фазы — recheck зовёт sync)
 const MIR1 = join(D1, '.agents', 'skills', 'resume', 'SKILL.md');
+const expectedRecheckResume = readFileSync(MIR1, 'utf8');
 writeFileSync(MIR1, 'JUNK MIRROR CONTENT\n');
 r = run(D1, 'checkpoint recheck');
-ok(r.code === 0 && readFileSync(MIR1, 'utf8') === readFileSync(join(D1, '.kaif', 'skills-canonical', 'resume', 'SKILL.md'), 'utf8'),
+ok(r.code === 0 && readFileSync(MIR1, 'utf8') === expectedRecheckResume,
    'G13 (KCam Г11): checkpoint recheck сперва синхронизирует зеркала, потом гоняет check', r.out.slice(-250));
 
 // ── G20: у репозитория ОДИН коммит-маршрут — тот, на котором стоит гейт (круг R2) ──────────

@@ -161,6 +161,15 @@ export function handle(ev, st, root, rules, now, { kimi = false } = {}) {
   }
   if (name !== 'PostToolUse') return { out: null, state: s };
   const say = (text) => ({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } });
+  if (tool === 'apply_patch' && typeof ev.tool_input?.command === 'string') {
+    let result = { state: s, out: null };
+    for (const match of ev.tool_input.command.matchAll(/^\*\*\* (?:Add File: |Update File: |Move to: )(.+)$/gm)) {
+      const file = resolve(ev.cwd || root, match[1].trim());
+      const next = handle({ ...ev, tool_name: 'Edit', tool_input: { file_path: file } }, result.state, root, rules, now);
+      result = { state: next.state, out: next.out || result.out };
+    }
+    return result;
+  }
   if (WRITE_TOOLS.has(tool)) {
     // Kimi's Write / Edit name the file `path`, relative to the session folder (live wire of 2026-11-21: {"path":"src/app.mjs",…};
     // bugs/146 of the origin) — without it a Kimi write was never a debt and the stop never asked for a run
