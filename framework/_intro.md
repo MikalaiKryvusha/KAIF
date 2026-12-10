@@ -218,9 +218,9 @@ unpacking, copy each verbatim, replacing the command placeholders (`<BUILD_COMMA
 |-------|------|---------|
 | `resume` | session start | Read the docs, pick the one main thing, announce, begin. |
 | `pause` | session end | Update STATUS & README, build, commit, push, report. |
-| `autoloop` | autonomy | Grind a pool of autonomous tasks in a self-restarting series. |
-| `dayloop` | autonomy | Continuous autonomous work while the human is busy (no time stop). |
-| `nightloop` | autonomy | Autonomous work until a wake time / the human returns. |
+| `autoloop` | autonomy | Work through a queue or until a named time. External recovery is optional. |
+| `dayloop` | autonomy | Compatibility command for the queue condition of `autoloop`. |
+| `nightloop` | autonomy | Compatibility command for the timed condition of `autoloop`. |
 | `refresh-context` | hygiene | Re-read the master plan, maps, and guidance; rebuild the backlog. |
 | `check-backlog` | hygiene | Walk the knowledge dirs, tag finished work DONE, return the open list. |
 | `experience` | knowledge | Capture a lesson into `EXPERIENCE.md`, or recall relevant lessons before a task. |

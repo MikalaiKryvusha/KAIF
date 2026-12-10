@@ -205,10 +205,10 @@ Table 3 — The skills
 | `/pause` | Soft-park the chat: reach a logical stopping point, keep the tree green, continue later in the current chat — no pushes, no ceremony. |
 | `/end-chat-soft` | Softly close the chat: finish the current work to a natural cut, then unhurriedly update `STATUS.md`, rebuild artifacts, commit AND push, hand over to the next chat. |
 | `/end-chat-force` | Urgently close the chat right now: capture only what must not be lost (status + handover), commit AND push; the skipped ceremonies become an explicit debt line. |
-| `/autoloop` | A long autonomous series over the backlog; every item ends with a mandatory judge pass. |
-| `/dayloop` | Daytime autonomous work while the owner is busy — with brief progress pings in chat. |
-| `/nightloop` | Autonomous work until morning; the morning report leads with outcomes. |
-| `/guarded-loop` | An autonomous loop under a watchdog: external wake-ups every N minutes, a heartbeat file proving real progress, a restart policy with an escalation cap. |
+| `/autoloop` | Work through an approved queue or until a named time. Verify each completed item. |
+| `/dayloop` | Compatibility command for queue mode. |
+| `/nightloop` | Compatibility command for timed mode. The default wake time is the next 09:00 local time. |
+| `/guarded-loop` | Compatibility command for timed mode with an external watchdog. The default duration is one hour. |
 | `/refresh-context` | Re-read the master plan, the maps and the open backlog mid-marathon — rebuild the big picture. |
 | `/check-backlog` | Audit `bugs/` + `ideas/` + `plans/`: list what is open, tag the finished `DONE`. |
 | `/experience` | Capture a lesson into `EXPERIENCE.md` — or recall lessons by tags before a task. |
@@ -264,7 +264,15 @@ Use `$pause` to park work in the current chat. Use `$end-chat-soft` to finish a 
 
 ### 5.3. Autonomy loops
 
-Use `$autoloop`, `$dayloop`, or `$nightloop` for approved work the agent can continue across several tasks. Each task has a verification step. Where an external watchdog is configured, `$guarded-loop` records progress for it. In Codex, the context monitor can direct the current chat to prepare the handover when its window approaches the limit.
+Use `$autoloop` for an approved series of tasks. The agent starts in one thread and checks each item before taking the next one.
+
+| How to start | What the agent does | When it stops |
+|---|---|---|
+| `$autoloop` or `$dayloop` | Works through tasks it can finish and verify with the available tools. | When the eligible queue is empty. |
+| `$autoloop` with a time or duration, or `$nightloop` | Keeps the deadline in its handover. `$nightloop` defaults to the next 09:00 local time. | When the queue is empty or the deadline starts the closing routine. |
+| Add an external watchdog, or use `$guarded-loop` | Records completed steps so a local watchdog can recover from an interruption. | Follows the chosen end condition and disarms the watchdog at completion. |
+
+An explicit stop ends the run. When Codex reaches its context boundary, the agent prepares a handover with the next task and any active deadline.
 
 ### 5.4. Execution discipline
 
@@ -636,10 +644,10 @@ Use it, copy it, modify it, ship it — including on the framework's own project
 | `/pause` | Мягко припарковать чат: дойти до логической точки, оставить дерево зелёным, продолжить позже в текущем чате — без пушей и церемоний. |
 | `/end-chat-soft` | Мягко закрыть чат: доделать текущую работу до логического среза, затем неторопливо обновить `STATUS.md`, пересобрать артефакты, закоммитить И запушить, передать эстафету другим чатам. |
 | `/end-chat-force` | Срочно закрыть чат прямо сейчас: зафиксировать только то, что нельзя потерять (статус + эстафета), закоммитить И запушить; пропущенные церемонии становятся явной строкой долга. |
-| `/autoloop` | Длинная автономная серия по беклогу; каждый пункт завершается обязательным judge-проходом. |
-| `/dayloop` | Дневная автономная работа, пока владелец занят; в чат идут короткие сводки. |
-| `/nightloop` | Автономная работа до утра; утренний отчёт — результатом вперёд. |
-| `/guarded-loop` | Автономный цикл под сторожем: внешние пробуждения каждые N минут, heartbeat-файл реального прогресса, политика рестартов с потолком эскалации. |
+| `/autoloop` | Работа по согласованной очереди до конца или до заданного времени. Агент проверяет каждый выполненный пункт. |
+| `/dayloop` | Совместимая команда для работы до конца очереди. |
+| `/nightloop` | Совместимая команда для работы до срока. По умолчанию до следующих 09:00 по местному времени. |
+| `/guarded-loop` | Совместимая команда для работы до срока с внешним сторожем. Срок по умолчанию составляет один час. |
 | `/refresh-context` | Перечитать мастер-план, карты и открытый беклог посреди марафона — восстановить картину. |
 | `/check-backlog` | Ревизия `bugs/` + `ideas/` + `plans/`: что открыто, сделанному — тег `DONE`. |
 | `/experience` | Зафиксировать урок в `EXPERIENCE.md` — или вспомнить уроки по тегам перед задачей. |
@@ -695,7 +703,15 @@ Use it, copy it, modify it, ship it — including on the framework's own project
 
 ### 5.3. Автономные циклы
 
-Вызовите `$autoloop`, `$dayloop` или `$nightloop`, чтобы поручить агенту серию согласованных задач. Каждая задача заканчивается проверкой результата. При настроенном внешнем стороже `$guarded-loop` записывает для него ход работы. Когда окно Codex приближается к пределу, контроллер предлагает агенту подготовить эстафету.
+Вызовите `$autoloop`, чтобы поручить агенту серию согласованных задач. Агент начинает в одном потоке и проверяет каждый результат перед переходом к следующему пункту.
+
+| Как запустить | Что делает агент | Когда завершает работу |
+|---|---|---|
+| `$autoloop` или `$dayloop` | Выполняет задачи, которые может закончить и проверить доступными средствами. | Когда исчерпаны задачи для самостоятельной работы. |
+| `$autoloop` со сроком или `$nightloop` | Хранит срок в эстафете. Для `$nightloop` по умолчанию действуют следующие 09:00 по местному времени. | Когда исчерпана очередь или наступил срок начала закрытия. |
+| Подключите внешнего сторожа или вызовите `$guarded-loop` | Записывает, какие шаги выполнены. По этим отметкам сторож может возобновить работу после обрыва. | По выбранному условию. По завершении работы агент отключает сторожа. |
+
+Прямая команда остановки завершает цикл. На границе окна Codex агент передаёт в новый чат следующую задачу и действующий срок.
 
 ### 5.4. Дисциплина исполнения
 

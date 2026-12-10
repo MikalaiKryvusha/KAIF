@@ -220,7 +220,9 @@ r = run(TB, `update --source ${SRC99} --baseline ${OLD}`);
 ok(r.code === 0, 'B update →9.9 exit 0', r.out.slice(-400));
 ok(/hand-filled slots recognized \(2\): <BUILD_COMMAND>, <TEST_HARNESS>/.test(r.out), 'B1: лог называет заполнения, ВЫВЕДЕННЫЕ с диска (2: <BUILD_COMMAND>, <TEST_HARNESS>)', r.out.split('\n').filter((l) => /hand-filled/.test(l)).join(' | ').slice(0, 300));
 const taskB = readTask(TB);
-ok(!/autoloop\/SKILL\.md/.test(taskB), 'B2 (критерий 2 — `fills: /autoloop kept out of merge-modules`): /autoloop «шаблон + заполнения» НЕ в задании', taskB.split('\n').filter((l) => /autoloop/.test(l)).join(' | ').slice(0, 300));
+// A nightloop diff can cite the common autoloop skill without asking for an autoloop merge.
+const mergeAddressesB = taskB.split('\n').filter(line => /^(?:### \.kaif\/|\- \*\*merge-(?:modules|diverged)\*\*)/.test(line));
+ok(!mergeAddressesB.some(line => /autoloop\/SKILL\.md/.test(line)), 'B2 (критерий 2 — `fills: /autoloop kept out of merge-modules`): /autoloop «шаблон + заполнения» НЕ в задании на слияние', mergeAddressesB.join(' | ').slice(0, 300));
 const alAfter = readFileSync(AL, 'utf8');
 ok(alAfter.includes('UPSTREAM ADDITION 9.9 (autoloop)'), 'B2: апстримная правка /autoloop приехала механически');
 ok((alAfter.match(/npm run build/g) || []).length === 1 && !alAfter.includes('<BUILD_COMMAND>'), 'B2: заполнение сохранено ровно один раз, литерала слота нет', `npm run build ×${(alAfter.match(/npm run build/g) || []).length}`);

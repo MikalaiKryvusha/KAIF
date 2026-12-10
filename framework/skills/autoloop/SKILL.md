@@ -1,126 +1,51 @@
 ---
 name: autoloop
-description: Run the agent in a LONG autonomous series over a pool of AUTONOMOUS tasks (tasks that need no human and no special resources). The agent picks a task from the pool, writes code, builds, tests on the harness, fixes, commits, and takes the next one. Invoked by the human ("run the autonomous loop", "work on your own", "autopilot", "autoloop", "grind the backlog", "work while I step away", "работай сам", "автопилот", "погриндь беклог") AND by the agent on its own initiative when there is an autonomous backlog, no active interactive task, and the environment is ready (the agent enters the mode and self-restarts after each task).
+description: Run approved autonomous backlog work until the queue is empty or until a named time or duration. Use for "work on your own", "grind the backlog", "run until 22:00", "работай сам", "работай до утра" or a related compatibility command. An optional external watchdog recovers from interrupted sessions.
 ---
 
-# /autoloop — long autonomous work over a task pool
+# /autoloop — autonomous work
 
-The human steps away / doesn't want to intervene. The agent's job: **enter a self-directed loop and
-grind the pool of AUTONOMOUS tasks** one by one, until the pool is empty or a blocker appears. Between
-tasks — short chat reports so the human can glance in and see progress.
+Use one procedure for the whole run. Select an end condition and record it once in the run's handover notes.
+
+| Mode | Entry | End condition |
+|---|---|---|
+| Queue | `/autoloop`, or the existing `/dayloop` entry | The approved autonomous queue is empty. |
+| Timed | `/autoloop` with a time or duration, or `/nightloop` | Reach the named time, or exhaust the approved queue. For `/nightloop` alone use the next 09:00 local time. |
+
+An external watchdog is an option for either mode. Load [watchdog setup](references/watchdog.md) when recovery is requested. The existing `/guarded-loop` entry selects timed mode with recovery and defaults to one hour. All compatibility entries continue in this procedure.
 
 ## 🔁 Self-invoke and self-restart (the agent starts itself)
 
-In Codex, arm this thread when entering the authorized loop with
-`node .kaif/hooks/codex-context.mjs --loop-on` (at the KAIF origin use `framework/hooks/`).
-The project's Stop hook returns the next continuation while armed. Run the same script with
-`--loop-off` at completion, at a genuine blocker, on an owner stop, or before handing over
-through a closing skill. An Interrupt also disarms the thread. Manual window measurements
-use `context-window.mjs --measure`; see the project's hook README for the five levels.
-
-The agent may and SHOULD invoke this skill **on its own initiative** (via the Skill tool), without
-waiting for an explicit command, when ALL conditions hold:
-- there are open tasks in the AUTONOMOUS pool (`STATUS.md` → "🤖 Autonomous backlog pool");
-- there is no active interactive task/question from the human right now (they stepped away / granted autonomy);
-- the environment is ready (build works; any needed devices/services are available).
-
-Moreover, **the loop self-restarts**: having finished one task (commit + short report), the agent
-proceeds to the next iteration of this same skill — **immediately invokes `/autoloop` again** and takes
-the next task, without waiting for a command. So the series runs long and continuously. Stop ONLY by the
-conditions in "When to STOP" below.
-
-> ⛔ **ANTI-PATTERN (don't do this):** finish a task and "ask the human: continue or stop?" when the
-> pool STILL has a task. That violates the skill. "Long session", "late", "lots of context", "risk of a
-> limit", "tired" — are NOT stop conditions. If the pool has an autonomous task — invoke `/autoloop`
-> yourself and continue. Stop EXCLUSIVELY by the list below. Context and limits are the harness's
-> concern, not a reason to break the autonomous series.
-
-> Don't abuse it: self-invocation is for the autonomous pool. If the human gave a specific interactive
-> task — do that, don't run off into a loop. If they explicitly said "stop / enough / pause" — stop.
-
-> 🧠 Work by `PHILOSOPHY.md` (SIMPLE, KISS, Occam) and `BUG_FIXING_FRAMEWORK.md` (3 attempts → stop →
-> `/bug-research`). Comment your code. Narrate in the chat what you're doing.
+Enter the loop on the owner's instruction or on your own when the project authorizes autonomy, STATUS lists eligible work, no interactive task is active and the needed resources are ready. In Codex enter with `node .kaif/hooks/codex-context.mjs --loop-on` (origin: `framework/hooks/`). Use `--loop-off` at completion, owner stop or before handover. Continue with the next item within the same loop identity and preserve its original bounds.
 
 ## The autonomy boundary (hard limit)
 
-Some tasks need the human (their hands, eyes, accounts, decisions on UX/brand/architecture) or special
-resources the agent can't access right now. **Do NOT take those tasks — defer them, take another.** Keep
-the boundary explicit in `STATUS.md`'s autonomous pool: list only tasks verifiable WITHOUT the human and
-without those resources.
+Take items the agent can execute and verify with the available harness. Defer a choice about vision or an action that requires the owner, recording it at its durable address. Continue with unblocked items. Retain all authorization boundaries for deployments, releases and external messages.
 
 ## Step 0. Setup (once at the start)
 
-1. Read: `STATUS.md` (the "🤖 Autonomous backlog pool" section), `PHILOSOPHY.md`, `AGENT_GUIDE.md`,
-   `BUG_FIXING_FRAMEWORK.md`, `EXPERIENCE.md` (recall lessons — grep by tag), the relevant `ideas/*`
-   and `bugs/*`.
-2. Check the environment is ready (build toolchain, devices/services — see `HOUSE_RULES.md` → "Stands, environments and devices").
-3. Assemble/refresh the working pool list from STATUS. Tell the human in one paragraph: what's in the
-   pool, which task you start with, and why.
+1. Read STATUS, the applicable project guidance and the relevant experience. Choose the initial item from the approved queue.
+2. Resolve a timed request from the local clock and record the absolute deadline with its offset. If an external watchdog is requested, arm it through the documented local harness and confirm it is active.
+3. Start in one thread. Use a short fresh-context brief for a delegate only when the task benefits from one and the owner or project explicitly allows it. Respect the project's concurrent-thread limit. Evidence gatherers return evidence. The main thread writes changes, decides and talks to the owner.
 
 ## The cycle (repeat per task)
 
-1. **Pick** the next autonomous task from the pool (priority from STATUS). Verify it can be checked
-   WITHOUT the human/special resources. If not — defer, take the next.
-2. **Understand it simply** (PHILOSOPHY) — state it in 1–2 sentences. For bugs — open/create a `bugs/` doc.
-3. **Implement** in a targeted way, with comments. Don't over-complicate. Execute the item by the fable
-   loop (`/fable-method`; `/fable-loop` for substantive items) — its gates and forced artifacts
-   (`INTENT`/`AUTH`/`TWINS`/`PENDING`) apply inside the cycle too. A HEAVY item with no plan yet →
-   build the ladder first (`/plan-epic`: research → meta-plan), then execute phase by phase.
-4. **Build** (`<BUILD_COMMAND>`). If errors — fix them, don't commit broken state.
-5. **Deploy/run** as your project requires.
-6. **Verify autonomously** on the harness (`<TEST_HARNESS>`). Look at the result carefully — don't
-   wishful-think; verify objectively.
-7. **Fix cycle** on a bug: fix → build → test → logs (fresh by timestamp). The **3-attempts** rule →
-   `/bug-research` (no code) → then fix.
-8. **Judge pass — MANDATORY before "done"**: run `/fable-judge` over the finished item — re-run the
-   claimed checks, diff what actually changed against the item's scope. REFUTED → back to work, not to
-   "done"; after 3 failed fix-judge cycles, record it honestly in `STATUS.md`/`bugs/` and take another task.
-9. **Capture knowledge**: for bugs — reflection in `bugs/NN_*.md`; for features — status/date in
-   `ideas/*`; update `STATUS.md`. After a meaningful success or failure, append the approach-level lesson
-   to `EXPERIENCE.md` (skill: `/experience`) — don't wait for the human. Then say the knowledge line:
-   `KNOWLEDGE: <what the item taught about the project · the document it is written in>` or `KNOWLEDGE: nothing new` (2.10, epic MM).
-10. **Commit** a small commit (don't lose progress): `<COMMIT_COMMAND>` (style from `AGENT_GUIDE.md`,
-   with the Co-Authored-By trailer). **The one-step rule:** one meaningful change = one full gate run
-   (build + tests + checks) = one commit — never batch half a day of work into one commit: a big diff
-   can't be honestly reviewed even by its author, and when the judge finds trouble, the rollback is one
-   file instead of a session. `git diff --stat` before committing — anything you didn't intend, stop.
-11. **Short chat report** (1–3 lines): what you did, what you verified, what's next. → next task.
+1. Select the next eligible item and name its acceptance check. Read the relevant plan. For an unplanned heavy item, use `/plan-epic`.
+2. Work by `/fable-method`. Use `/fable-loop` for one substantive item only when the deployment permits its orchestration. Build with `<BUILD_COMMAND>` where applicable, run `<TEST_HARNESS>` through the product's normal entry point and read the outcome.
+3. Run `/fable-judge` before marking the item done. A refuted result goes back to work. A repeatedly blocked item gets a recorded blocker and the next eligible item can proceed.
+4. Save progress and the next action in STATUS. Record knowledge where it lives and say `KNOWLEDGE: <finding and document>` or `KNOWLEDGE: nothing new`. Commit the verified slice with `<COMMIT_COMMAND>`; inspect the exact staged paths. Append a watchdog pulse for completed progress when armed.
+5. Give a short factual update and continue. A drive-by idea goes to its appropriate backlog. Record a new owner decision in its document before acting on it. For a switch, save `PARKED:` first.
 
 ## Self-pacing (so the loop runs LONG)
 
-- Go task after task without stopping for confirmations (unless a task is destructive).
-- The context-refresh rule applies inside the series (`AGENT_GUIDE.md` → Context refresh): more than
-  60 minutes since the last refresh, or a HEAVY item next — re-read the core and update the witness
-  (`/refresh-context` executes both) before taking the item.
-- Waiting on a background operation (a long build, a test run, a scout) — do NOT end the turn: in the same turn take the next item or
-  step that does not collide with it (a document, a plan, a report, a code read); none — watch it within the turn. Before a named time the
-  turn ends only by "When to STOP the loop" (the KAIF owner, rendered from Russian: "the agent was told to work autonomously — and it stands
-  and does not work!"). Don't ping the human.
-- If you need to "continue on a timer", use the harness's loop mechanism (`ScheduleWakeup`/`/loop`) with
-  a reasonable interval, passing this same skill back so the cycle resumes.
-
-> 📥 **The human wrote mid-loop — classify first** (the drive-by rule, `AGENT_GUIDE.md`): a drive-by idea/bug not about the
-> current task goes to `ideas/`/`bugs/` (source noted) with a one-line confirmation, and the loop
-> CONTINUES; only a direct interactive request or an explicit "stop/switch" interrupts the series. A message delivered MID-TURN is the same word — the system signs its author (`AGENT_GUIDE.md` → "The owner's word mid-turn"): "stop" ends the loop in this turn; "switch" writes a `PARKED:` line in `STATUS.md` first.
+Use relevant context for the task. Follow the measured context-window hook and the project's refresh requirements. At closure, preserve the current item, the original deadline and outstanding checks in the handover. While a background operation runs, take an independent step or monitor its result in the current turn. Keep a single thread by default and avoid repeatedly loading unchanged documents.
 
 ## When to STOP the loop (and report to the human)
 
-- The owner NAMED an end time for this run and it has arrived → **start `/end-chat-soft`**; until
-  that time — normal pace, no early finish out of deadline fear (`AGENT_GUIDE.md` → Working until
-  a named time). At the start of each iteration take the clock by a probe (`date '+%Y-%m-%d %H:%M %z'`), never by feel; before any closing
-  ceremony print `BOUNDARY: now <that probe> · named <the owner's time> · pool <empty | N items>` — the clock decides (origin issue #96).
-- The autonomous pool is exhausted (everything left needs the human/resources).
-- A serious UI/UX/brand/architecture fork the agent must NOT decide alone → file an `/interview` and
-  pause. (A project running the `/owner-reviews` contour queues the interview to its "N accumulated"
-  batch page instead — invariant I7 — and moves on to unblocked work; the loop pauses only when
-  nothing unblocked remains.)
-- Something destructive/irreversible (a release, a deletion, a force-push) — don't do it alone, ask.
-
-At the end of the loop — a summary: what got done across the series (list of commits), what was deferred
-and why, what to propose next. The commits along the way guarantee no progress is lost.
+- In a timed run, take a real clock reading. Print `BOUNDARY: now <ISO> · armed until <ISO> · pool <empty | N items>` before closing. Reaching the deadline starts `/end-chat-soft`.
+- Finish if the eligible pool is empty, the owner says stop or switches tasks, the measured window calls for handover, or a blocker leaves no eligible work. When a measured closure will continue the run elsewhere, preserve the deadline and the next action.
+- Finish to a natural cut, disarm the thread and the watchdog when the run ends, and report completed items and the exact outstanding work.
 
 ## Notes
 
-- Do NOT publish releases, do NOT force-push, do NOT delete others' work — that's outside autonomy.
-- Keep the tree clean before committing; generated artifacts are gitignored.
-- Read only FRESH logs (verify by timestamp).
+Use the installed project's paths and commands. At the KAIF origin, the watchdog helper lives in `tools/guarded-watchdog.mjs`.
