@@ -2,13 +2,13 @@
   "framework": "KAIF",
   "version": "2.11",
   "released": "2026-12-10",
-  "codename": "",
+  "codename": "Oriented KAIF",
   "sha256": {
     "KAIF-CORE.mjs": "8f2dab6d15591f72e23faf10b1f92526372558101649e11481971552d8754707",
-    "KAIF-CORE-BUNDLE.md": "e2488821f0caafd32d09c390697c917d9b977f257e9f5b8c9aba7f1f970950d7"
+    "KAIF-CORE-BUNDLE.md": "1c257f8f1e93dbd08805b91ba064bb932180c81399267d2a59ef0185bd475bd9"
   },
   "sourceTree": {
-    "sha256": "0f17a58cd57c8d1a4ff99999720e0f7587eadd95f0fc784a16b75b920ac702c3",
+    "sha256": "e2c286748a1f70eaa88861612fd076cad984b857e08508a7751e111183a8ac94",
     "files": 230
   },
   "prerelease": null,

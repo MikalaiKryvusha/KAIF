@@ -9,11 +9,11 @@
   "version": "2.11",
   "released": "2026-12-10",
   "build": {
-    "sourceTree": "0f17a58cd57c8d1a4ff99999720e0f7587eadd95f0fc784a16b75b920ac702c3",
+    "sourceTree": "e2c286748a1f70eaa88861612fd076cad984b857e08508a7751e111183a8ac94",
     "prerelease": null
   },
   "templateNotes": [
-    "Release title: KAIF 2.11",
+    "Release codename for this version: KAIF 2.11 — Oriented KAIF (owner’s choice, chat, 2026-12-10).",
     "CODEX: test debt stays in the agent context. Outstanding debt survives Stop and can prompt the agent once in the next active turn. Matching runs remove the corresponding entries. Existing hook registrations keep their current definitions. Codex project configuration adds missing defaults for Sol, high reasoning effort and one spawned thread, while preserving explicit values.",
     "CLAUDE CODE: the first measured 75% silences the hourly refresh timer for that session. When your own hook owns closure, set contextWindow.claudePolicy to \"project\" in .kaif/kaif.json. The shipped hook then records measurement and liveness.",
     "AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.",
@@ -22,11 +22,12 @@
     "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path.",
     "RESUME: cancellation works after a dash and on the first nonblank line below the command when it names resume explicitly. Preserve local invocation adapters when merging the hook. An instruction about the task still runs after the entry ritual.",
     "LEGACY SKILLS: after an update from a version that used .claude/skills as the canon, run node .kaif/kaif-core.mjs sync before relying on the inventory in the old update task. Read the corrected inventory and the migrated-skill review, then run check. For offline projects pass --baseline with the previous release artifacts to sync.",
-    "VOICE CALLS: a direct call from the primary or only workspace introduces the project using contour.spokenProjectName. A named workspace introduces its session. Pass only the request to --call. See owner-reviews I28b."
+    "VOICE CALLS: a direct call from the primary or only workspace introduces the project using contour.spokenProjectName. A named workspace introduces its session. Pass only the request to --call. See owner-reviews I28b.",
+    "2.11 REISSUE: test accounting verifies installed copies when Node flags precede the script (#231). An interactive Codex Stop at the logical cut starts soft closure (#233). A fresh owner instruction can finish its turn while the handover stays pending (#234). Existing 2.11 deployments can re-run the bootstrap loader to receive the revised files."
   ],
   "templateNotesByVersion": {
     "2.11": [
-      "Release title: KAIF 2.11",
+      "Release codename for this version: KAIF 2.11 — Oriented KAIF (owner’s choice, chat, 2026-12-10).",
       "CODEX: test debt stays in the agent context. Outstanding debt survives Stop and can prompt the agent once in the next active turn. Matching runs remove the corresponding entries. Existing hook registrations keep their current definitions. Codex project configuration adds missing defaults for Sol, high reasoning effort and one spawned thread, while preserving explicit values.",
       "CLAUDE CODE: the first measured 75% silences the hourly refresh timer for that session. When your own hook owns closure, set contextWindow.claudePolicy to \"project\" in .kaif/kaif.json. The shipped hook then records measurement and liveness.",
       "AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.",
@@ -35,7 +36,8 @@
       "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path.",
       "RESUME: cancellation works after a dash and on the first nonblank line below the command when it names resume explicitly. Preserve local invocation adapters when merging the hook. An instruction about the task still runs after the entry ritual.",
       "LEGACY SKILLS: after an update from a version that used .claude/skills as the canon, run node .kaif/kaif-core.mjs sync before relying on the inventory in the old update task. Read the corrected inventory and the migrated-skill review, then run check. For offline projects pass --baseline with the previous release artifacts to sync.",
-      "VOICE CALLS: a direct call from the primary or only workspace introduces the project using contour.spokenProjectName. A named workspace introduces its session. Pass only the request to --call. See owner-reviews I28b."
+      "VOICE CALLS: a direct call from the primary or only workspace introduces the project using contour.spokenProjectName. A named workspace introduces its session. Pass only the request to --call. See owner-reviews I28b.",
+      "2.11 REISSUE: test accounting verifies installed copies when Node flags precede the script (#231). An interactive Codex Stop at the logical cut starts soft closure (#233). A fresh owner instruction can finish its turn while the handover stays pending (#234). Existing 2.11 deployments can re-run the bootstrap loader to receive the revised files."
     ],
     "1.5": [
       "fable family vendored: /fable-method, /fable-loop, /fable-judge, /fable-domain (execution discipline; judge pass MANDATORY in the loops and /release)",
@@ -20307,12 +20309,21 @@ process.exit(0);
 // Codex events: UserPromptSubmit, PreToolUse, PostToolUse, PreCompact, Stop, Interrupt.
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { EXPEDITE, FORCE, SOFT, WARN, closingStage, contextFailed, handoffSaved, handoverTool, markRefreshOff,
+import { CUT, EXPEDITE, FORCE, SOFT, WARN, closingStage, contextFailed, handoffSaved, handoverTool, markRefreshOff,
   measurement, readJson, recordContextFailure, rootOf, runtimeDir, skipCodexRefresh, stageOf, transcriptOf,
   uuid } from './codex-window-state.mjs';
 
 const compactionStop = 'KAIF context control failed to finish before Codex requested automatic compaction. Open a new chat and resume from STATUS.md.';
 const compactedAlready = 'KAIF context control failed: this chat compacted before handover. Open a new chat and resume from the last saved state.';
+const loopContinuation = 'Continue the authorized KAIF task from its next executable step. Verify the result. Disarm --loop-off when complete, blocked on the owner, interrupted, or handing over.';
+
+function readOwnerTurn(file) {
+  try { return readFileSync(file, 'utf8'); }
+  catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
 
 async function main() {
   const mode = process.argv[2];
@@ -20325,23 +20336,27 @@ async function main() {
   const dir = runtimeDir(root, id);
   const loop = join(dir, 'autonomous'), seen = join(dir, 'last-event.json');
   const paused = join(dir, 'paused');
+  const allowedTurn = join(dir, 'owner-turn');
   const handoverFiles = ['STATUS.md', 'FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md'];
   const handoverStart = join(dir, 'handover-start.json');
   const stamp = file => statSync(join(root, file), { bigint: true, throwIfNoEntry: false })?.mtimeNs.toString() ?? null;
   if (mode === '--loop-off' || ev.hook_event_name === 'Interrupt' ||
       (ev.hook_event_name === 'UserPromptSubmit' && /^(?:stop|\u0441\u0442\u043e\u043f|\u043f\u0430\u0443\u0437\u0430|\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0441\u044c)(?![\p{L}\p{N}_-])/iu.test(String(ev.prompt || '').trim()))) {
     mkdirSync(dir, { recursive: true });
-    if (mode !== '--loop-off') writeFileSync(paused, 'owner-stop\n');
-    else if (!existsSync(paused)) writeFileSync(paused, 'disarmed\n');
-    rmSync(loop, { force: true }); return 0;
+    if (mode !== '--loop-off') {
+      writeFileSync(paused, 'owner-stop\n');
+      rmSync(allowedTurn, { force: true });
+    } else if (!existsSync(paused)) writeFileSync(paused, 'disarmed\n');
+    rmSync(loop, { force: true });
+    return 0;
   }
-  const ownerPrompt = ev.hook_event_name === 'UserPromptSubmit' && !/^\s*<(?:task-notification|system-reminder|agent-message)\b/i.test(String(ev.prompt || ''));
+  const prompt = typeof ev.prompt === 'string' ? ev.prompt.trim() : '';
+  const ownerPrompt = ev.hook_event_name === 'UserPromptSubmit' && prompt !== '' && prompt !== loopContinuation &&
+    !/^(?:<(?:task-notification|system-reminder|agent-message)\b|KAIF Codex:)/i.test(prompt);
   if (ownerPrompt || mode === '--loop-on') rmSync(paused, { force: true });
-  if (ownerPrompt) {
-    rmSync(handoverStart, { force: true });
-  }
   if (mode === '--begin-handoff') {
     mkdirSync(dir, { recursive: true });
+    rmSync(allowedTurn, { force: true });
     if (!existsSync(handoverStart)) writeFileSync(handoverStart, JSON.stringify(handoverFiles.map(stamp)));
     return 0;
   }
@@ -20433,33 +20448,49 @@ async function main() {
       return 0;
     }
     const stage = stageOf(sample);
-    const closing = closingStage(prior, stage);
+    const atCut = event === 'Stop' && stage?.[0] === CUT && !existsSync(loop);
+    const measuredClosing = closingStage(prior, stage);
+    const closing = atCut ? Math.max(measuredClosing, SOFT) : measuredClosing;
     const detail = sample && `KAIF Codex: ${sample.used} / ${sample.win} tokens (${Math.round(100 * sample.used / sample.win)}% used); ${sample.win - sample.used} remaining.`;
+    const handoverReason = closing >= FORCE ? 'Execute $end-chat-force and save the handover.' :
+      'Finish $end-chat-soft and save the handover.';
     if (manualMeasure) {
-      const observed = detail ? detail + (stage ? ' ' + stage[1] : '') : 'Current Codex window measurement unavailable.';
+      const action = closing >= SOFT && !(stage?.[0] >= SOFT) ? handoverReason : stage?.[1];
+      const observed = detail ? [detail, action].filter(Boolean).join(' ') : 'Current Codex window measurement unavailable.';
       console.log(observed);
       if (mode === '--measure-force') return closing >= FORCE ? 0 : sample ? 1 : 2;
-      return !sample ? 2 : stage && stage[0] >= SOFT ? 0 : 1;
+      return !sample ? 2 : closing >= SOFT ? 0 : 1;
     }
     if (mode) return 2;
+    // Let a fresh owner instruction finish its turn while keeping the handover pending.
+    const turn = typeof ev.turn_id === 'string' ? ev.turn_id : '';
+    const canDefer = closing >= SOFT;
+    if (event === 'UserPromptSubmit') {
+      if (ownerPrompt && canDefer) writeFileSync(allowedTurn, turn);
+      else rmSync(allowedTurn, { force: true });
+    }
+    const ownerContinues = canDefer && readOwnerTurn(allowedTurn) === turn;
     if (stage?.[0] >= WARN && !existsSync(join(dir, 'refresh-off'))) markRefreshOff(dir);
     const sameWindow = prior.win === sample?.win && prior.model === (ev.model || prior.model);
     let level = sameWindow ? Math.min(prior.level || 0, stage?.[0] || 0) : 0;
     let msg = '';
-    if (stage && stage[0] > level) { level = stage[0]; msg = detail + ' ' + stage[1]; }
-    const handoverReason = closing >= FORCE ? 'Execute $end-chat-force and save the handover.' :
-      'Finish $end-chat-soft and save the handover.';
+    if (stage && stage[0] > level) {
+      level = stage[0];
+      msg = detail + (ownerContinues ? ' Finish the owner’s current request, then return to the pending handover.' : ' ' + stage[1]);
+    }
     if (event === 'PreToolUse') {
-      if (closing && (closing >= EXPEDITE || !existsSync(handoverStart)) && !handoverTool(ev, root)) {
+      if (closing && !ownerContinues && (closing >= EXPEDITE || !existsSync(handoverStart)) && !handoverTool(ev, root)) {
         console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: event, permissionDecision: 'deny',
           permissionDecisionReason: 'KAIF Codex: the measured window requires handover. ' + handoverReason } }));
       }
       return 0;
     }
     if (event === 'Stop') {
+      rmSync(allowedTurn, { force: true });
       if (stage?.[0] >= SOFT) msg = detail + ' ' + stage[1];
+      else if (atCut && !measuredClosing && !existsSync(handoverStart)) msg = detail + ' Start $end-chat-soft now.';
       else if (closing || existsSync(handoverStart)) msg = 'KAIF Codex: a handover is pending. ' + handoverReason;
-      else if (existsSync(loop)) msg ||= 'Continue the authorized KAIF task from its next executable step. Verify the result. Disarm --loop-off when complete, blocked on the owner, interrupted, or handing over.';
+      else if (existsSync(loop)) msg ||= loopContinuation;
       else { msg = ''; level = Math.min(level, prior.level || 0); }
     }
     const tmp = seen + '.tmp';
@@ -20489,10 +20520,10 @@ import { basename, dirname, join, relative, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { createInterface } from 'node:readline';
 
-export const WARN = 75, SOFT = 85, EXPEDITE = 90, FORCE = 95;
+export const WARN = 75, CUT = 80, SOFT = 85, EXPEDITE = 90, FORCE = 95;
 const steps = [
   [WARN, 'Window warning. Continue the current work. Automatic canon refresh is now off in this thread.'],
-  [80, 'Bring the current work to a logical cut.'],
+  [CUT, 'Bring the current work to a logical cut.'],
   [SOFT, 'Start $end-chat-soft now.'],
   [EXPEDITE, 'Expedite $end-chat-soft now. Carry any outstanding test debt into the handover.'],
   [FORCE, 'Execute $end-chat-force immediately. Carry any outstanding test debt into the handover.'],
@@ -22497,6 +22528,10 @@ handlers are preserved. Review the project registrations in Codex Settings > Hoo
 new chat use `node .kaif/hooks/context-window.mjs --alive` to check observed execution.
 Use `--measure` for current-thread usage. At 75/80/85/90/95 percent of the reported window
 the actions are warning, logical cut, soft closure, expedited soft closure and forced closure.
+An interactive Stop between the logical-cut and soft-close thresholds starts soft closure. A new
+instruction from the owner can finish its turn and preserves the handover in progress.
+Starting a handover or ending the turn ends that allowance. Synthetic prompts cannot grant it.
+An explicit stop still pauses the thread, and automatic compaction is still refused.
 The first measured 75% ends automatic canon refresh for that thread, including after a later
 prompt or compaction. Explicit owner refresh commands continue to apply. During an expedited
 handover the test and STATUS guards leave the work to the closing skill. Pending tests stay in
@@ -24152,9 +24187,9 @@ export function cleared(command, debt, rules, ranInstalled = () => null) {
     // Generic debts may predate the project's first test harness (#223).
     const kind = d.kind === 'code' && !key.startsWith('deploy:') ? kindOf(key, rules) || d.kind : d.kind;
     const k = rules.kinds.find((x) => x.name === kind);
-    const hit = (seg) => (k && k.runs.length) ? k.runs.some((r) => r.test(seg)) : (!key.startsWith('deploy:') && runsFile(seg, key));
-    const installed = k?.runs.length ? null : ranInstalled(key);
-    if (installed ?? segments.some(hit)) out.push(key);
+    const hit = (seg) => k?.runs.length ? k.runs.some((r) => r.test(seg)) :
+      !key.startsWith('deploy:') && (ranInstalled(key, seg) ?? runsFile(seg, key));
+    if (segments.some(hit)) out.push(key);
   }
   return out;
 }
@@ -24163,14 +24198,21 @@ export function cleared(command, debt, rules, ranInstalled = () => null) {
 // `grep`, a commit tool's `--only`, another script with the same name in another folder — is not a run (light judge of session 98).
 const RUNNER = /(?:^|[\s;&|(])(?:node|python3?|py|bash|sh|zsh|pwsh|powershell(?:\.exe)?|deno(?:\s+run)?|bun|ruby|php|tsx|ts-node|go\s+run)(?=\s)/i;
 const FLAG_WITH_VALUE = /^-(?:X|W|r|-require|-import|-loader)$/;   // a flag whose next word is its value, never the script
+function scriptArgument(tail) {
+  const words = (tail.trim().match(/"[^"]*"|'[^']*'|\S+/g) || []).map((w) => w.replace(/^["']|["']$/g, ''));
+  let i = 0;
+  while (i < words.length && words[i].startsWith('-')) {
+    const flag = words[i];
+    i += FLAG_WITH_VALUE.test(flag) ? 2 : 1;
+    if (flag === '--') break;
+  }
+  return words[i] || '';
+}
 export function runsFile(cmd, rel) {
   for (const seg of String(cmd || '').split(/;|&&|\|\||\||\n/)) {
     const m = seg.match(RUNNER);
     if (!m) continue;
-    const words = (seg.slice(m.index + m[0].length).trim().match(/"[^"]*"|'[^']*'|\S+/g) || []).map((w) => w.replace(/^["']|["']$/g, ''));
-    let i = 0;
-    while (i < words.length && words[i].startsWith('-')) i += FLAG_WITH_VALUE.test(words[i]) ? 2 : 1;
-    const w = (words[i] || '').replace(/^\.\//, '');
+    const w = scriptArgument(seg.slice(m.index + m[0].length)).replace(/^\.\//, '');
     if (w && (w === rel || w.endsWith('/' + rel) || w === basename(rel))) return true;
   }
   return false;
@@ -24195,22 +24237,26 @@ function installedRun(ev, root) {
   const output = typeof result === 'string' ? result : result?.output;
   const success = exit === 0 || (exit == null && typeof output === 'string' &&
     /^Chunk ID:[^\r\n]*\r?\nWall time:[^\r\n]*\r?\nProcess exited with code 0(?:\r?\n|$)/.test(output));
-  if (typeof command !== 'string' || /[;&><$\x60\r\n]/.test(command)) return () => null;
+  if (typeof command !== 'string') return () => null;
   const pipe = command.split('|');
-  if (pipe.length > 2 || (pipe.length === 2 && !/^\s*(?:Get-Content|cat|type)\s+[^|]+$/i.test(pipe[0]))) return () => null;
-  const invoked = /^\s*node(?:\.exe)?[ \t]+(?:"([^"]+)"|'([^']+)'|([^ \t"']+))(?=[ \t]|$)/i.exec(pipe.at(-1));
-  if (!invoked) return () => null;
-  const script = invoked[1] || invoked[2] || invoked[3];
-  if (script.startsWith('-')) return () => null;
+  const direct = !/[;&><$\x60\r\n]/.test(command) && (pipe.length === 1 ||
+    (pipe.length === 2 && /^\s*(?:Get-Content|cat|type)\s+[^|]+$/i.test(pipe[0])));
   const cwd = ev.tool_input.workdir || ev.tool_input.cwd || ev.cwd || root;
   if (typeof cwd !== 'string') return () => null;
-  const file = resolve(cwd, script.replace(/\\/g, '/'));
-  return key => {
-    const deployment = installedDeployment(key, file);
-    if (!deployment) return null;
-    if (!success || result?.isError === true || !existsSync(join(deployment, DEPLOYMENT))) return false;
-    try { return readFileSync(file).equals(readFileSync(join(root, key))); }
-    catch { return false; }
+  return (key, segment) => {
+    for (const part of segment.split('|')) {
+      const invoked = /^\s*node(?:\.exe)?[ \t]+/i.exec(part);
+      if (!invoked) continue;
+      const script = scriptArgument(part.slice(invoked[0].length));
+      if (!script) continue;
+      const file = resolve(cwd, script);
+      const deployment = installedDeployment(key, file);
+      if (!deployment) continue;
+      if (!direct || !success || result?.isError === true || !existsSync(join(deployment, DEPLOYMENT))) return false;
+      try { return readFileSync(file).equals(readFileSync(join(root, key))); }
+      catch { return false; }
+    }
+    return null;
   };
 }
 const listOf = (debt) => { const ks = Object.keys(debt); return ks.slice(0, LIST_MAX).join(', ') + (ks.length > LIST_MAX ? ` and ${ks.length - LIST_MAX} more` : ''); };

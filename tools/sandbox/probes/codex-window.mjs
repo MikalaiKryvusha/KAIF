@@ -131,6 +131,64 @@ try {
   })));
   assert.equal(overlap.filter(s => s.includes('logical cut')).length, 1);
   nextThread();
+  sample(84000, 100000);
+  event('PostToolUse');
+  loop('--loop-on');
+  assert.match(event('Stop').reason, /Continue the authorized KAIF task/, 'an armed loop can keep running below soft closure');
+  assert.equal(manual('--measure').status, 1);
+  nextThread();
+  sample(79999, 100000);
+  assert.match(event('PostToolUse').hookSpecificOutput.additionalContext, /warning/);
+  assert.deepEqual(event('Stop'), {}, 'the warning alone permits an ordinary Stop');
+  sample(84000, 100000);
+  assert.match(event('PostToolUse').hookSpecificOutput.additionalContext, /logical cut/);
+  assert.deepEqual(command('npm run test:core'), {}, 'work can continue as far as the logical cut');
+  assert.match(event('Stop').reason ?? '', /Start \$end-chat-soft/, 'an ordinary Stop at the cut starts handover');
+  const cutMeasure = manual('--measure');
+  assert.equal(cutMeasure.status, 0, 'the soft-close skill can enter after the cut');
+  assert.match(cutMeasure.stdout, /end-chat-soft/);
+  assert.equal(command('npm run test:core').hookSpecificOutput.permissionDecision, 'deny');
+  loop('--begin-handoff');
+  event('UserPromptSubmit', { prompt: 'Include the two fixes in the handover' });
+  assert.deepEqual(command('npm run test:core'), {}, 'a new instruction preserves the handover already started');
+  event('UserPromptSubmit', { prompt: 'stop' });
+  assert.equal(event('Stop').continue, false, 'the explicit owner stop still wins');
+  event('UserPromptSubmit', { prompt: 'Finish the handover' });
+  assert.deepEqual(command('npm run test:core'), {});
+  writeFileSync(join(root, 'STATUS.md'), 'Next step after the cut');
+  writeFileSync(join(root, 'FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md'), 'Saved after the cut');
+  loop('--handoff');
+  assert.equal(event('Stop').continue, false, 'a completed handover lets the thread finish');
+  for (const used of [87000, 92000, 95000]) {
+    nextThread();
+    sample(used, 100000);
+    event('PostToolUse');
+    const turn = randomUUID();
+    const ordinaryTool = (turn_id = turn) => event('PreToolUse', { turn_id, tool_name: 'PowerShell',
+      tool_input: { command: 'Copy-Item firmware.bin F:/firmware.bin' } });
+    const denied = turn_id => ordinaryTool(turn_id).hookSpecificOutput?.permissionDecision;
+    for (const prompt of ['', '<task-notification>work done', '<system-reminder>continue', 'KAIF Codex: a handover is pending.']) {
+      event('UserPromptSubmit', { turn_id: turn, prompt });
+      assert.equal(denied(), 'deny', 'only a real owner instruction authorizes the turn');
+    }
+    loop('--begin-handoff');
+    event('UserPromptSubmit', { turn_id: turn, prompt: 'Copy the verified firmware image to the card now.' });
+    assert.deepEqual(ordinaryTool(), {}, 'a fresh owner order proceeds during handover at ' + used / 1000 + '%');
+    assert.equal(denied(randomUUID()), used >= 90000 ? 'deny' : undefined, 'the override does not carry to a different turn');
+    assert.match(event('Stop', { turn_id: turn }).reason, /end-chat-soft|Expedite|end-chat-force/);
+    if (used >= 90000) assert.equal(denied(), 'deny', 'the allowance ends at Stop');
+    const next = randomUUID();
+    event('UserPromptSubmit', { turn_id: next, prompt: 'Verify the copy and then finish the handover.' });
+    assert.deepEqual(ordinaryTool(next), {});
+    loop('--begin-handoff');
+    if (used >= 90000) assert.equal(denied(next), 'deny', 'starting the handover ends the allowance');
+    event('UserPromptSubmit', { turn_id: next, prompt: 'stop' });
+    assert.equal(event('Stop', { turn_id: next }).continue, false);
+    assert.equal(event('PreCompact', { turn_id: next, trigger: 'auto' }).continue, false);
+    event('UserPromptSubmit', { turn_id: randomUUID(), prompt: 'Inspect the failed closure.' });
+    assert.equal(denied(next), 'deny', 'an actual compaction failure cannot be overridden');
+  }
+  nextThread();
   loop('--loop-on');
   assert.equal(event('Stop').decision, 'block');
   event('Interrupt');
@@ -149,6 +207,31 @@ try {
   writeFileSync(farewell, 'Prepared farewell');
   const stop = { session_id: id, cwd: root, transcript_path: path, hook_event_name: 'Stop', last_assistant_message: 'Final farewell' };
   const statePath = join(root, '.kaif', 'test-debt.json');
+  const source = 'framework/hooks/sample.mjs';
+  const installed = join(root, 'installed', '.kaif');
+  const workdir = join(installed, 'hooks');
+  mkdirSync(workdir, { recursive: true });
+  mkdirSync(join(root, 'framework', 'hooks'), { recursive: true });
+  writeFileSync(join(installed, 'kaif.json'), '{}');
+  writeFileSync(join(root, source), 'console.log("current source");');
+  const installedRun = (argv, script, expected) => {
+    writeFileSync(statePath, JSON.stringify({ debt: { [source]: { kind: 'code', at: '2026-12-10T10:00:00Z' } } }));
+    writeFileSync(join(workdir, 'sample.mjs'), script);
+    const execution = spawnSync(process.execPath, [...argv, 'sample.mjs'], { cwd: workdir, encoding: 'utf8' });
+    assert.equal(execution.status, 0, execution.stderr);
+    assert.match(execution.stdout, expected);
+    refresh('PostToolUse', 'test-after-code.mjs', {
+      turn_id: randomUUID(), tool_name: 'Bash',
+      tool_input: { command: ['node', ...argv, 'sample.mjs'].join(' '), workdir },
+      tool_response: { exit_code: execution.status, output: execution.stdout },
+    });
+    return Object.hasOwn(JSON.parse(readFileSync(statePath, 'utf8')).debt, source);
+  };
+  const stale = 'console.log("stale installed copy");';
+  assert.equal(installedRun([], stale, /stale installed copy/), true);
+  assert.equal(installedRun(['--no-warnings'], stale, /stale installed copy/), true, 'Node flags must not bypass the installed-copy check');
+  assert.equal(installedRun(['--no-warnings', '--'], 'console.log("current source");', /current source/), false);
+
   const debt = { 'src/app.mjs': { kind: 'code', at: '2026-12-05T00:00:00.000Z' } };
   writeFileSync(statePath, JSON.stringify({ debt, lastStop: '' }));
   sample(60000, 100000);

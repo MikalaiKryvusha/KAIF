@@ -5728,10 +5728,10 @@
       {
         "signature": "### Codex installation and update",
         "class": "static",
-        "sha256": "6867c7e78358d94bfd210fa87a7f2ab3c9a3bed24aa195c45abc4d786701f99c",
+        "sha256": "f6f26c0a96316857f2de1fec7aa32ad406cd0d77ae72ac2119b840af81a9629d",
         "lines": [
           12,
-          42
+          46
         ]
       },
       {
@@ -5739,8 +5739,8 @@
         "class": "static",
         "sha256": "ddfd6544e46b475b704198659f533b0138116f74b76cebc9bbc3100eebd8734c",
         "lines": [
-          43,
-          158
+          47,
+          162
         ]
       },
       {
@@ -5748,8 +5748,8 @@
         "class": "static",
         "sha256": "3db77844f8df79ae149316d5b69b99c97544f858a53c0672c3cc381a4df6b87e",
         "lines": [
-          159,
-          223
+          163,
+          227
         ]
       },
       {
@@ -5757,8 +5757,8 @@
         "class": "static",
         "sha256": "02df51d30f02883c701f32796f6e62ab3c6cfe69cf005e61fee824313deecda4",
         "lines": [
-          224,
-          360
+          228,
+          364
         ]
       }
     ],

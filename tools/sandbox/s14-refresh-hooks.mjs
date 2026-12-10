@@ -247,6 +247,14 @@ ok(JSON.stringify((frag.hooks?.PreToolUse || []).map((g) => [g.matcher, (g.hooks
   ok(d.status === 0 && (d.stdout || '') === '', 's14 HC8: после прогона самого файла остановка проходит', `${d.status} «${(d.stdout || '').slice(0, 200)}»`);
 }
 
+{
+  const replay = spawnSync(process.execPath, [join(REPO, 'tools', 'sandbox', 'probes', 'codex-window.mjs'),
+    join(S, '.kaif', 'hooks')], { encoding: 'utf8', timeout: 60000 });
+  ok(replay.status === 0 && replay.stdout.includes('PASS:'),
+     's14 Codex: installed hooks replay the logical cut, owner turn and test credit (#231, #233, #234)',
+     `${replay.status} ${(replay.stdout || '').slice(-300)} ${(replay.stderr || '').slice(-500)}`);
+}
+
 // ---------------------------------------------------------------- поведение: clock-now (2.10, эпик PT, PT1; #170 · #172, критерий 24)
 // Развёрнутый хук часов (а не исходник `framework/hooks/`) — тот, что получит поле: исполнимая приёмка шага, написанная ДО кода
 // (`tools/sandbox/probes/pt1-clock-now.mjs`, семь случаев контракта researches/41), и самопроверка хука (знак зоны обоих полушарий,

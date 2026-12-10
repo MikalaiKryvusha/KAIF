@@ -235,7 +235,7 @@ writeFileSync(join(DIST, 'KAIF-CORE.mjs'), coreSrc);
 // were the single most-reported field defect (bug 10: six of eight 1.6 reports misled).
 const TEMPLATE_NOTES_BY_VERSION = {
   '2.11': [
-    'Release title: KAIF 2.11',
+    'Release codename for this version: KAIF 2.11 — Oriented KAIF (owner’s choice, chat, 2026-12-10).',
     'CODEX: test debt stays in the agent context. Outstanding debt survives Stop and can prompt the agent once in the next active turn. Matching runs remove the corresponding entries. Existing hook registrations keep their current definitions. Codex project configuration adds missing defaults for Sol, high reasoning effort and one spawned thread, while preserving explicit values.',
     'CLAUDE CODE: the first measured 75% silences the hourly refresh timer for that session. When your own hook owns closure, set contextWindow.claudePolicy to "project" in .kaif/kaif.json. The shipped hook then records measurement and liveness.',
     'AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.',
@@ -245,6 +245,7 @@ const TEMPLATE_NOTES_BY_VERSION = {
     'RESUME: cancellation works after a dash and on the first nonblank line below the command when it names resume explicitly. Preserve local invocation adapters when merging the hook. An instruction about the task still runs after the entry ritual.',
     'LEGACY SKILLS: after an update from a version that used .claude/skills as the canon, run node .kaif/kaif-core.mjs sync before relying on the inventory in the old update task. Read the corrected inventory and the migrated-skill review, then run check. For offline projects pass --baseline with the previous release artifacts to sync.',
     'VOICE CALLS: a direct call from the primary or only workspace introduces the project using contour.spokenProjectName. A named workspace introduces its session. Pass only the request to --call. See owner-reviews I28b.',
+    '2.11 REISSUE: test accounting verifies installed copies when Node flags precede the script (#231). An interactive Codex Stop at the logical cut starts soft closure (#233). A fresh owner instruction can finish its turn while the handover stays pending (#234). Existing 2.11 deployments can re-run the bootstrap loader to receive the revised files.',
   ],
   '1.5': [
     'fable family vendored: /fable-method, /fable-loop, /fable-judge, /fable-domain (execution discipline; judge pass MANDATORY in the loops and /release)',

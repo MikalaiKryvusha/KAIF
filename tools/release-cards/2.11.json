@@ -9,7 +9,7 @@
       ["Codex", "VS Code · Windows"],
       ["Claude Code", "Context tools"]
     ],
-    "highlights": ["Quiet test reminders", "Agent defaults for Codex", "One autonomous procedure", "Project consolidation", "Polished Russian on request", "One Claude closure monitor"]
+    "highlights": ["Quiet test reminders", "Codex handover fixes", "One autonomous procedure", "Project consolidation", "Polished Russian on request", "One Claude closure monitor"]
   },
   "ru": {
     "edition": "Криник АИ Фреймворк",
@@ -20,6 +20,6 @@
       ["Codex", "VS Code · Windows"],
       ["Claude Code", "Контроль окна"]
     ],
-    "highlights": ["Тихие напоминания о тестах", "Настройки субагентов Codex", "Общий автономный цикл", "Консолидация знаний", "Чистый русский по запросу", "Один монитор Claude"]
+    "highlights": ["Тихие напоминания о тестах", "Исправления эстафеты Codex", "Общий автономный цикл", "Консолидация знаний", "Чистый русский по запросу", "Один монитор Claude"]
   }
 }
