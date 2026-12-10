@@ -2,8 +2,8 @@
   "name": "KAIF",
   "major": 2,
   "minor": 11,
-  "codename": "",
+  "codename": "Oriented KAIF",
   "released": "2026-12-10",
   "origin": "https://github.com/MikalaiKryvusha/KAIF",
-  "build": 879
+  "build": 880
 }
