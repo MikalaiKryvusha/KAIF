@@ -33,11 +33,11 @@
 
 **Следующий вход.** Пройти `/resume`, открыть [приёмку 2.11](testcases/reports/2026-12-10_kaif_2.11_publication.md) и проверить новые полевые отчёты стабильной версии. Тег выпуска `v2.11`, коммит `2c09b7c`. Планы 168 и 169 закрыли сборку и публикацию. Полевые открытые проверки 2.10 по направлениям и эстафете описаны в [планах 158](plans/158_epic136_CX4_codex_update.md) и [159](plans/159_EPIC_rc2_entry_and_knowledge.md). Для обновления с локального RC1 или RC2 базисы сохранены в `F:/Temp/KAIF-2.11-RC1-2026-12-10/dist` и `F:/Temp/KAIF-2.11-RC2-2026-12-10/dist`.
 
-**Счётчик тестового долга на входе в закрытие.** `node framework/hooks/test-after-code.mjs --status` показал 16 записей, перечень приведён ниже. Функциональные прогоны и их следы записаны в отчётах RC1, RC2, полировки и публикации. В свежем чате сверить счётчик с ними и проверить распознавание конкретных вызовов.
+**Счётчик тестового долга при закрытии.** `node framework/hooks/test-after-code.mjs --status` показал 16 записей на входе и 13 после завершающих проверок. Функциональные прогоны и их следы записаны в отчётах RC1, RC2, полировки и публикации. В свежем чате сверить остаток с ними и проверить распознавание конкретных вызовов.
 
-- Ядро и упакованные хуки: `framework/installer/KAIF-CORE.mjs`, `framework/hooks/{subagent-preamble,prompt-refresh-timer,session-start-refresh,stop-status-guard,codex-window-state,prompt-resume-word,test-after-code}.mjs`.
-- Контур и технические проверки: `framework/tools/contour/{review,core}.mjs`, `tools/check-framework.mjs`, `tools/sandbox/s21-update-route.mjs`.
-- Артефакты витрины: `tools/release-cards/card.html`, `tools/lib/release-cards.mjs`, `tools/build-team-logo.mjs`, `tools/readme-pdf.mjs`.
+- Ядро и упакованные хуки: `framework/installer/KAIF-CORE.mjs`, `framework/hooks/{subagent-preamble,prompt-refresh-timer,session-start-refresh,stop-status-guard,codex-window-state,prompt-resume-word}.mjs`.
+- Контур и технические проверки: `framework/tools/contour/{review,core}.mjs`, `tools/sandbox/s21-update-route.mjs`.
+- Артефакты витрины: `tools/release-cards/card.html`, `tools/lib/release-cards.mjs`, `tools/build-team-logo.mjs`.
 
 KNOWLEDGE: длинное обновление и диагностика локализации — [EXP-0226](EXPERIENCE.md), узнаваемое представление — [домашние правила §7](HOUSE_RULES.md#7-постоянные-правила-владельца) и I28b поставки, проверка ссылок PDF — [баг 175](bugs/175_readme_pdf_preview_links.md).
 
