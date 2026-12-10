@@ -1,16 +1,16 @@
 <!-- GENERATED FILE — the KAIF installer bundle. Built by tools/build-framework.mjs; fetched and parsed by KAIF-CORE.mjs. Never edit or deploy by hand. -->
-# KAIF-CORE-BUNDLE · v2.11 (2026-12-10)
+# KAIF-CORE-BUNDLE · v2.11-rc1 (2026-12-10)
 
 > **FILE: `kaif-bundle-manifest.json`** — bundle metadata (data for KAIF-CORE, never written to disk)
 
 ``````json
 {
   "framework": "KAIF",
-  "version": "2.11",
+  "version": "2.11-rc1",
   "released": "2026-12-10",
   "build": {
-    "sourceTree": "eb2c96207fa338c06923f83cb7893d5ddb6a5429d26727cde0b5b8326d2acbef",
-    "prerelease": null
+    "sourceTree": "9b81de175b86a8305a6ac36d902b71b4c0f23de8e5e5cc5d4cea0ae96f2e388d",
+    "prerelease": "2.11"
   },
   "templateNotes": [
     "Release title: KAIF 2.11",
@@ -18,7 +18,8 @@
     "CLAUDE CODE: the first measured 75% silences the hourly refresh timer for that session. When your own hook owns closure, set contextWindow.claudePolicy to \"project\" in .kaif/kaif.json. The shipped hook then records measurement and liveness.",
     "AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.",
     "SKILLS: sleep-project-consolidation produces one report and applies specific approved changes. russian-writing loads the two included Russian references on an explicit language or style request. Both skills ship with their local resources.",
-    "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final."
+    "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.",
+    "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path."
   ],
   "templateNotesByVersion": {
     "2.11": [
@@ -27,7 +28,8 @@
       "CLAUDE CODE: the first measured 75% silences the hourly refresh timer for that session. When your own hook owns closure, set contextWindow.claudePolicy to \"project\" in .kaif/kaif.json. The shipped hook then records measurement and liveness.",
       "AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.",
       "SKILLS: sleep-project-consolidation produces one report and applies specific approved changes. russian-writing loads the two included Russian references on an explicit language or style request. Both skills ship with their local resources.",
-      "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final."
+      "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.",
+      "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path."
     ],
     "1.5": [
       "fable family vendored: /fable-method, /fable-loop, /fable-judge, /fable-domain (execution discipline; judge pass MANDATORY in the loops and /release)",
@@ -209,6 +211,15 @@
       "Update machinery is CRASH-SAFE (field issues #19/#15): `update` writes a journal before its first mutation, a run killed mid-flight leaves a traceable tree, and the NEW `resume` command finishes what the dead run started; wiring kaif:* scripts SPLICES your package.json byte-exact instead of reserializing it (#16); the anonymous→origin transition is an explicit recorded step (#8); a bare github.com/owner/repo in --source resolves to release assets (#10); --lang Russian gets a code hint instead of a silent English tree (#3); the final install line counts what landed on DISK, not what the plan promised (#20); after the first network call the machinery never hard-exits — one error, not a libuv assertion on top (#10).",
       "The adaptation task now INSTALLS the owner-voice portrait decision (field issue #4): an owner-voice item with an EXECUTING checkpoint stands BEFORE goal-plan — the portrait question is settled before the first owner-facing text; the legal \"none\" outcome is the recorded `no voice portrait` line in AGENT_GUIDE. Language routing is now by AUDIENCE, never by directory (#6): \"does the OWNER read this?\" — epic meta-plans, MASTER_PLAN/STATUS, everything in interviews/ are owner-side; recon and executor detail stay English.",
       "Release codename for this version: KAIF 2.3 — Subjected KAIF"
+    ],
+    "2.11-rc1": [
+      "Release title: KAIF 2.11",
+      "CODEX: test debt stays in the agent context. Outstanding debt survives Stop and can prompt the agent once in the next active turn. Matching runs remove the corresponding entries. Existing hook registrations keep their current definitions. Codex project configuration adds missing defaults for Sol, high reasoning effort and one spawned thread, while preserving explicit values.",
+      "CLAUDE CODE: the first measured 75% silences the hourly refresh timer for that session. When your own hook owns closure, set contextWindow.claudePolicy to \"project\" in .kaif/kaif.json. The shipped hook then records measurement and liveness.",
+      "AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.",
+      "SKILLS: sleep-project-consolidation produces one report and applies specific approved changes. russian-writing loads the two included Russian references on an explicit language or style request. Both skills ship with their local resources.",
+      "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.",
+      "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path."
     ]
   },
   "deprecations": [
@@ -397,7 +408,7 @@
       "# Портрет голоса владельца KAIF — публичный слепок правил",
       "# Ядро голоса и мышления владельца KAIF — публичный слепок"
     ],
-    "url": "https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.11/AUTHOR_STYLOMETRY.md"
+    "url": "https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.11-rc1/AUTHOR_STYLOMETRY.md"
   },
   "sources": {
     ".kaif/_explain-page-template.html": "framework/templates/_explain-page-template.html",
@@ -1000,9 +1011,9 @@ observation — the judge hunts that too (the tested-on-hygiene-alone hunt).
 
 **KAIF adds a sixth obligation — at step 4 (act) and step 7 (report), for a claim ALREADY PUBLISHED:
 A FALSEHOOD IS CORRECTED WHERE IT STANDS.** The fifth obligation bounds a claim at its BIRTH; this one
-bounds how long a born falsehood survives once it is known. The trigger is an EVENT, not a step: the minute a
-past statement of yours is identified as false — by the owner's word, by a measurement, by a later run — <!-- attribution-ok: a trigger of the rule, no decision of the owner is claimed -->
-whatever you are doing at the time. Five steps, in this order, BEFORE the work continues:
+bounds how long a confirmed error survives. A challenge starts a check. Read the exact turn, report or test record and cite its location.
+If the record supports the original statement or the evidence is insufficient, report that finding. A confirmed error triggers the steps below.
+Apply the following five steps in order before continuing work.
 
 1. **Stop the current task.** The truth arrives in the middle of something else, and "right after this task"
    is exactly how the falsehood outlives the session.
@@ -22789,6 +22800,8 @@ name elsewhere in a command (`git add`, `cat`, a commit tool) is not a run; a pr
 `node .kaif/hooks/test-after-code.mjs --waive "<why>"`: the reason is
 kept for the judge. A subagent's events are not judged (`agent_id`). State — `.kaif/test-debt.json`.
 
+At the framework origin, `node framework/hooks/test-after-code.mjs --run-installed <source> <deployed-copy> [args...]` runs a known installed counterpart from its own project root. It forwards standard input and output, checks byte identity before and after the run, and records the matching source debt only after a successful run. Use this entry for a client whose tool result carries raw stdout.
+
 Reading the table: a ❌ is a statement about that system's published contract, not about the
 module. Where a system carries one hook out of three, wire that one — a partial mechanical
 contour plus the markdown ritual is strictly better than the ritual alone, and the ritual is
@@ -24031,6 +24044,8 @@ process.exit(0);
 //   node .kaif/hooks/test-after-code.mjs                    # a Claude Code event on stdin
 //   node .kaif/hooks/test-after-code.mjs --status            # the debt now
 //   node .kaif/hooks/test-after-code.mjs --waive "<why>"     # no run is possible (no device): the debt is dropped WITH the reason, kept for the judge
+//   node framework/hooks/test-after-code.mjs --run-installed <source> <installed-copy> [args...]
+//     Runs a verified copy in its deployment, observes exit status and clears its unchanged source debt.
 //   node .kaif/hooks/test-after-code.mjs --selftest
 // State — `.kaif/test-debt.json` (ignore-first: never in the project tree's history). Any internal error → exit 0 silently.
 // The lines are English on purpose: the agent reads them, not the owner.
@@ -24049,6 +24064,7 @@ process.exit(0);
 //  deploy judged per segment (light judge, s98) — these three fixes are proven by hygiene only (--selftest 22 cases, eight mutants),
 //  the live probe above ran on the hook before them; report testcases/reports/2026-11-06_s98-hc8-testing-hook.md]
 import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, mkdtempSync, rmSync, rmdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { join, dirname, resolve, relative, isAbsolute, basename, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -24118,17 +24134,19 @@ export function withoutHeredocBodies(cmd) {
 export const segmentsOf = (command) => withoutHeredocBodies(String(command || '').replace(/[\\`][^\S\n]*\r?\n/g, ' '))
   .split('\\').join('/').split(/;|&&|\|\||\n/).filter((s) => s.trim());
 // The debt keys a command clears, from the debt as it stands
-export function cleared(command, debt, rules) {
+export function cleared(command, debt, rules, ranInstalled = () => null) {
   // hygiene is judged per SEGMENT of a chained command: `node --check x && node x` is a check AND a run (origin session 98, live —
   // the whole chain was read as hygiene and the real run in its second half did not count)
   const segments = segmentsOf(command).filter((s) => !rules.hygiene.some((r) => r.test(s)));
+  if (!segments.length) return [];
   const out = [];
   for (const [key, d] of Object.entries(debt)) {
     // Generic debts may predate the project's first test harness (#223).
     const kind = d.kind === 'code' && !key.startsWith('deploy:') ? kindOf(key, rules) || d.kind : d.kind;
     const k = rules.kinds.find((x) => x.name === kind);
     const hit = (seg) => (k && k.runs.length) ? k.runs.some((r) => r.test(seg)) : (!key.startsWith('deploy:') && runsFile(seg, key));
-    if (segments.some(hit)) out.push(key);   // a deploy debt clears only by its kind's runs; a source file without runs — by running it
+    const installed = k?.runs.length ? null : ranInstalled(key);
+    if (installed ?? segments.some(hit)) out.push(key);
   }
   return out;
 }
@@ -24148,6 +24166,44 @@ export function runsFile(cmd, rel) {
     if (w && (w === rel || w.endsWith('/' + rel) || w === basename(rel))) return true;
   }
   return false;
+}
+function installedDeployment(key, file) {
+  let installed;
+  if (key === 'framework/installer/KAIF-CORE.mjs') installed = '.kaif/kaif-core.mjs';
+  else {
+    const source = /^framework\/((?:hooks|tools)\/(?:[\w.-]+\/)*[\w.-]+\.mjs)$/.exec(key);
+    if (!source || source[1].split('/').some(part => part === '.' || part === '..')) return null;
+    installed = '.kaif/' + source[1];
+  }
+  const normalized = file.split(sep).join('/');
+  return normalized.endsWith('/' + installed) ? normalized.slice(0, -installed.length) : null;
+}
+
+// Some clients provide an exit status with the tool result. For those clients
+// the post-tool event can credit a direct execution of the installed artifact.
+function installedRun(ev, root) {
+  const command = ev.tool_input?.command, result = ev.tool_response;
+  const exit = result?.exit_code ?? result?.exitCode;
+  const output = typeof result === 'string' ? result : result?.output;
+  const success = exit === 0 || (exit == null && typeof output === 'string' &&
+    /^Chunk ID:[^\r\n]*\r?\nWall time:[^\r\n]*\r?\nProcess exited with code 0(?:\r?\n|$)/.test(output));
+  if (typeof command !== 'string' || /[;&><$\x60\r\n]/.test(command)) return () => null;
+  const pipe = command.split('|');
+  if (pipe.length > 2 || (pipe.length === 2 && !/^\s*(?:Get-Content|cat|type)\s+[^|]+$/i.test(pipe[0]))) return () => null;
+  const invoked = /^\s*node(?:\.exe)?[ \t]+(?:"([^"]+)"|'([^']+)'|([^ \t"']+))(?=[ \t]|$)/i.exec(pipe.at(-1));
+  if (!invoked) return () => null;
+  const script = invoked[1] || invoked[2] || invoked[3];
+  if (script.startsWith('-')) return () => null;
+  const cwd = ev.tool_input.workdir || ev.tool_input.cwd || ev.cwd || root;
+  if (typeof cwd !== 'string') return () => null;
+  const file = resolve(cwd, script.replace(/\\/g, '/'));
+  return key => {
+    const deployment = installedDeployment(key, file);
+    if (!deployment) return null;
+    if (!success || result?.isError === true || !existsSync(join(deployment, DEPLOYMENT))) return false;
+    try { return readFileSync(file).equals(readFileSync(join(root, key))); }
+    catch { return false; }
+  };
 }
 const listOf = (debt) => { const ks = Object.keys(debt); return ks.slice(0, LIST_MAX).join(', ') + (ks.length > LIST_MAX ? ` and ${ks.length - LIST_MAX} more` : ''); };
 const signature = (debt) => { const ks = Object.keys(debt).sort(); return ks.join('|') + '@' + ks.map((k) => debt[k].at).sort().pop(); };
@@ -24212,7 +24268,7 @@ function accountForRun(ev, st, root, rules, now, kimi) {
   }
   if (SHELL_TOOLS.has(tool)) {
     const command = String((ev.tool_input || {}).command || '');
-    const done = cleared(command, s.debt, rules);
+    const done = cleared(command, s.debt, rules, installedRun(ev, root));
     for (const k of done) delete s.debt[k];
     // a deploy is judged per segment too (`npm run build && pwsh deploy.ps1` deploys); the key names what was deployed — the matched
     // text of the command, never the pattern
@@ -24257,7 +24313,50 @@ function updateState(root, update) {
 }
 const configOf = (root) => { const m = readJson(join(root, DEPLOYMENT)) || {}; return (m.testHook && typeof m.testHook === 'object') ? m.testHook : {}; };
 
+// Codex can send raw stdout with no exit code. This entry point receives the
+// process status itself, with the expected bytes checked before and after.
+function runInstalled(root, key, file, args) {
+  const deployment = installedDeployment(key, file);
+  if (!deployment || !existsSync(join(deployment, DEPLOYMENT))) throw new Error('expected a matching file under an installed KAIF project');
+  const source = join(root, key);
+  const bytes = readFileSync(source);
+  const identical = () => bytes.equals(readFileSync(file)) && bytes.equals(readFileSync(source));
+  if (!identical()) throw new Error('installed copy differs from the current source');
+  const before = load(root).debt?.[key];
+  const result = spawnSync(process.execPath, [file, ...args], { cwd: deployment, stdio: 'inherit' });
+  if (result.error) throw result.error;
+  if (result.status !== 0) return result.status ?? 1;
+  if (!identical()) throw new Error('the source or copy changed during the run; repeat the test');
+  const rules = rulesOf(configOf(root));
+  const kind = kindOf(key, rules);
+  const command = ['node', file, ...args].join(' ');
+  if (before && !rules.hygiene.some(pattern => pattern.test(command)) &&
+      !rules.kinds.some(rule => (rule.name === kind || rule.name === before.kind) && rule.runs.length)) {
+    const { credited } = updateState(root, state => {
+      const current = state.debt?.[key];
+      if (current?.at !== before.at || current?.kind !== before.kind) return { credited: false, state };
+      const debt = { ...state.debt };
+      delete debt[key];
+      return { credited: true, state: { ...state, debt } };
+    });
+    if (credited) console.log('KAIF recorded the successful installed run for ' + key + '.');
+  }
+  return 0;
+}
+
 const argv = process.argv.slice(2);
+if (argv[0] === '--run-installed') {
+  try {
+    const [, source, copy, ...args] = argv;
+    if (!source || !copy) throw new Error('usage: --run-installed <source> <installed-copy> [args...]');
+    const root = projectRoot(process.cwd());
+    const key = relative(root, resolve(source)).split(sep).join('/');
+    process.exit(runInstalled(root, key, resolve(copy), args));
+  } catch (error) {
+    console.error('KAIF installed run: ' + error.message);
+    process.exit(2);
+  }
+}
 if (argv[0] === '--selftest') {
   let bad = 0; const ok = (c, n) => { if (!c) { bad++; console.log('  x ' + n); } else console.log('  v ' + n); };
   const R = mkdtempSync(join(tmpdir(), 'kaif-test-after-code-'));
@@ -24329,6 +24428,24 @@ if (argv[0] === '--selftest') {
       'deploy:deploy-pack.ps1': { kind: 'code', at: T } };
     ok(cleared('node tools/run-game.mjs', legacyDebt, P).join() === 'game/Viewer.cs',
       '#223: a configured harness clears only its matching old generic debt');
+    {
+      const source = 'framework/hooks/probe.mjs', copy = '.kaif/hooks/probe.mjs';
+      mkdirSync(dirname(join(R, source)), { recursive: true });
+      mkdirSync(dirname(join(R, copy)), { recursive: true });
+      writeFileSync(join(R, DEPLOYMENT), '{}');
+      writeFileSync(join(R, source), 'console.log(42);\n');
+      writeFileSync(join(R, copy), 'console.log(41);\n');
+      const state = { debt: { [source]: { kind: 'code', at: T }, 'framework/hooks/other.mjs': { kind: 'code', at: T } } };
+      const probe = (command, code, cwd = R) => handle({ hook_event_name: 'PostToolUse', tool_name: 'PowerShell', cwd,
+        tool_input: { command }, tool_response: { exit_code: code } }, state, R, D, T).state.debt;
+      ok(probe('node ' + copy, 0)[source] && probe('node probe.mjs', 0, join(R, '.kaif/hooks'))[source],
+        'an outdated installed file cannot clear source debt, including execution by basename');
+      writeFileSync(join(R, copy), readFileSync(join(R, source)));
+      ok(!probe('node "' + join(R, copy) + '"', 0)[source] && probe('node ' + copy, 0)['framework/hooks/other.mjs'],
+        'a successful run of the identical installed file clears only its source debt');
+      ok(probe('node ' + copy, 2)[source] && probe('node ' + copy + ' --check', 0)[source] &&
+        probe('node ' + copy, undefined)[source], 'run accounting keeps debt for failure, hygiene and missing receipts');
+    }
     s = session(P);
     ok(s.sh('pwsh deploy-pack.ps1 -DryRun') === null && /RUN it/.test(ctx(s.sh('pwsh deploy-pack.ps1 -Target live'))) && s.debt['deploy:deploy-pack.ps1']
       && s.debt['deploy:deploy-pack.ps1'].kind === 'game', 'a real deploy is debt of its kind; a dry run is not');

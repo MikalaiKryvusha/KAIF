@@ -2,6 +2,7 @@
   "name": "KAIF",
   "major": 2,
   "minor": 11,
+  "releaseCandidate": 1,
   "codename": "",
   "released": "2026-12-10",
   "origin": "https://github.com/MikalaiKryvusha/KAIF",

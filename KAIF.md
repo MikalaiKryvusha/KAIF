@@ -1,5 +1,5 @@
 <!-- GENERATED FILE — do not edit by hand. Built from framework/installer/_thin-intro.md by tools/build-framework.mjs. Edit the source and re-run the tool. -->
-# KAIF — Krinik AI Framework · the entry point · v2.11
+# KAIF — Krinik AI Framework · the entry point · v2.11-rc1
 
 > **You are reading an installer bootstrap.** KAIF is a context-resilient, autonomy-disciplined
 > operating framework for the human–AI tandem: externalized memory, accumulated knowledge, bounded
@@ -51,7 +51,7 @@ content of the `FILE:` block below (verbatim — the label is law). Then print:
 **Step 3 — hand over.** Run (substituting the owner's parameters; omit what they didn't set):
 
 ```bash
-node KAIF-LOADER.mjs --lang <code>
+node KAIF-LOADER.mjs --lang <code> --source https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.11-rc1/dist
 ```
 
 The loader fetches the machinery from the origin (sha256-verified), and the machinery deploys KAIF
@@ -245,4 +245,4 @@ The framework then runs on its skills: `/resume`, `/pause`, the autonomous loops
 
 MIT License — © 2026 **Mikalai Kryvusha (KOT KRINIK)**. The execution-discipline skills (`fable-*`) are
 vendored from [fable-method](https://github.com/Sahir619/fable-method) © Sahir619, MIT.
-v2.11 · released 2026-12-10 · origin https://github.com/MikalaiKryvusha/KAIF
+v2.11-rc1 · released 2026-12-10 · origin https://github.com/MikalaiKryvusha/KAIF

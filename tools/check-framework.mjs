@@ -1789,7 +1789,11 @@ if (existsSync(distDir)) {
     const metaMatch = bundle.match(/> \*\*FILE: `kaif-bundle-manifest\.json`\*\*[^\n]*\r?\n\r?\n``````json\r?\n([\s\S]*?)\r?\n``````/);
     if (!metaMatch) errors.push('bundle manifest block not found for the template-notes check');
     else {
-      const notes = (JSON.parse(metaMatch[1]).templateNotes || []).join('\n');
+      const releaseMeta = JSON.parse(metaMatch[1]);
+      const notes = (releaseMeta.templateNotes || []).join('\n');
+      if (vjson.releaseCandidate && (!releaseMeta.templateNotes?.length ||
+        JSON.stringify(releaseMeta.templateNotesByVersion?.[releaseMeta.version]) !== JSON.stringify(releaseMeta.templateNotes)))
+        errors.push('the outgoing updater cannot select the template notes for ' + releaseMeta.version + ' — use the exact RC version key');
       if (!notes.includes(expectCodenameLine))
         errors.push(`templateNotes do not name the current release ("${expectCodenameLine}") — rewrite TEMPLATE_NOTES in tools/build-framework.mjs for THIS release`);
       const foreign = [...notes.matchAll(/KAIF \d+\.\d+ — [^\n(]+/g)].map((m) => m[0].trim()).filter((s) => s !== expectCodenameLine);

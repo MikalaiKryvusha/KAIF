@@ -325,6 +325,8 @@ name elsewhere in a command (`git add`, `cat`, a commit tool) is not a run; a pr
 `node .kaif/hooks/test-after-code.mjs --waive "<why>"`: the reason is
 kept for the judge. A subagent's events are not judged (`agent_id`). State — `.kaif/test-debt.json`.
 
+At the framework origin, `node framework/hooks/test-after-code.mjs --run-installed <source> <deployed-copy> [args...]` runs a known installed counterpart from its own project root. It forwards standard input and output, checks byte identity before and after the run, and records the matching source debt only after a successful run. Use this entry for a client whose tool result carries raw stdout.
+
 Reading the table: a ❌ is a statement about that system's published contract, not about the
 module. Where a system carries one hook out of three, wire that one — a partial mechanical
 contour plus the markdown ritual is strictly better than the ritual alone, and the ritual is

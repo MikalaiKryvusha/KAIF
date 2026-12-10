@@ -241,6 +241,7 @@ const TEMPLATE_NOTES_BY_VERSION = {
     'AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.',
     'SKILLS: sleep-project-consolidation produces one report and applies specific approved changes. russian-writing loads the two included Russian references on an explicit language or style request. Both skills ship with their local resources.',
     'FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.',
+    'RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path.',
   ],
   '1.5': [
     'fable family vendored: /fable-method, /fable-loop, /fable-judge, /fable-domain (execution discipline; judge pass MANDATORY in the loops and /release)',
@@ -692,8 +693,12 @@ function bundleBlocks() {
   const ovPath = join(FW, 'module-classes.json');
   const ovRaw = existsSync(ovPath) ? JSON.parse(readFileSync(ovPath, 'utf8').replace(/^\uFEFF/, '')) : {};
   const moduleClasses = Object.fromEntries(Object.entries(ovRaw).filter(([k]) => !k.startsWith('_')));
+  // The outgoing core selects news by version interval. An RC sorts before its
+  // stable version, so its notes must also be addressable by the exact RC tag.
+  const releaseNotes = releaseConfig.releaseCandidate
+    ? { ...TEMPLATE_NOTES_BY_VERSION, [tagVersion]: TEMPLATE_NOTES } : TEMPLATE_NOTES_BY_VERSION;
   const meta = { framework: 'KAIF', version: tagVersion, released: released(), build: buildIdentity(), templateNotes: TEMPLATE_NOTES,
-    templateNotesByVersion: TEMPLATE_NOTES_BY_VERSION, deprecations: DEPRECATIONS, moves: MOVES,
+    templateNotesByVersion: releaseNotes, deprecations: DEPRECATIONS, moves: MOVES,
     policyChanges: POLICY_CHANGES_BY_VERSION, renamesByVersion: RENAMES_BY_VERSION, moduleClasses, ownerVoice: ownerVoicePin() };
   const renderMeta = (m) => `> **FILE: \`kaif-bundle-manifest.json\`** — bundle metadata (data for KAIF-CORE, never written to disk)\n\n` +
     FENCE + 'json\n' + JSON.stringify(m, null, 2) + '\n' + FENCE + '\n';

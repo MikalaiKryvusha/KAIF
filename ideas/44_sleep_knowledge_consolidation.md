@@ -1,9 +1,11 @@
 # Идея 44 — Навык /sleep-project-consolidation
 
-> **Создан:** 2026-12-10.
+> **Создан:** 2026-12-10 12:29 +03:00, первая запись в Git.
 > **Родитель:** [KAIF #226](https://github.com/MikalaiKryvusha/KAIF/issues/226).
-> **Статус:** ✅ Реализовано в 2.11 по решению №182. Имя команды — `/sleep-project-consolidation`. Один итоговый отчёт. [Пилот T5](../testcases/reports/2026-12-10_kaif_2.11_consolidation_and_russian_skills.md).
+> **Статус:** ✅ Реализовано в 2.11 по решению №182. Имя команды — `/sleep-project-consolidation`. Один итоговый отчёт.
 > **Вовне:** —
+
+[Пилот T5](../testcases/reports/2026-12-10_kaif_2.11_consolidation_and_russian_skills.md).
 
 ## Вектор цели (Achieve)
 

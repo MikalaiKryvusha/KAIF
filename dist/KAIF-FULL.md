@@ -1,5 +1,5 @@
 <!-- GENERATED FILE — do not edit by hand. Built from framework/_intro.md + framework/* by tools/build-framework.mjs. Edit the sources and re-run the tool. -->
-# KAIF — Krinik AI Framework · the self-extracting core · v2.11
+# KAIF — Krinik AI Framework · the self-extracting core · v2.11-rc1
 
 > **You are reading an installer.** This document describes the KAIF framework **and** unpacks it into a
 > project. If you are an AI agent asked to *"unpack KAIF"* — your job is in **§8**. Read this document,
@@ -521,9 +521,9 @@ observation — the judge hunts that too (the tested-on-hygiene-alone hunt).
 
 **KAIF adds a sixth obligation — at step 4 (act) and step 7 (report), for a claim ALREADY PUBLISHED:
 A FALSEHOOD IS CORRECTED WHERE IT STANDS.** The fifth obligation bounds a claim at its BIRTH; this one
-bounds how long a born falsehood survives once it is known. The trigger is an EVENT, not a step: the minute a
-past statement of yours is identified as false — by the owner's word, by a measurement, by a later run — <!-- attribution-ok: a trigger of the rule, no decision of the owner is claimed -->
-whatever you are doing at the time. Five steps, in this order, BEFORE the work continues:
+bounds how long a confirmed error survives. A challenge starts a check. Read the exact turn, report or test record and cite its location.
+If the record supports the original statement or the evidence is insufficient, report that finding. A confirmed error triggers the steps below.
+Apply the following five steps in order before continuing work.
 
 1. **Stop the current task.** The truth arrives in the middle of something else, and "right after this task"
    is exactly how the falsehood outlives the session.
@@ -8817,7 +8817,7 @@ document that states the current version writes only `MAJOR.MINOR`. On deploy th
 `.kaif/kaif.json`:
 
 ```json
-{ "framework": "KAIF", "version": "2.11", "released": "2026-12-10",
+{ "framework": "KAIF", "version": "2.11-rc1", "released": "2026-12-10",
   "origin": "https://github.com/MikalaiKryvusha/KAIF", "tracking": "origin",
   "sphere": "programming", "agent": "claude-code" }
 ```

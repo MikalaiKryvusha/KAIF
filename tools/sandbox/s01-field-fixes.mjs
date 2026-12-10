@@ -857,6 +857,15 @@ if (oldBundle16 && oldCore16) {
       'Codex defaults: first install provides project settings');
     const adaptation = readFileSync(join(project, 'KAIF_ADAPTATION_TASK.md'), 'utf8').split('\n').find(line => line.startsWith('- **verify**'));
     ok(/checkpoint verify.*verify-final/.test(adaptation), '#215: checkpoint verify precedes verify-final in the install task item');
+    const canon = join(project, '.kaif/skills-canonical/resume/SKILL.md');
+    const mirror = join(project, '.agents/skills/resume/SKILL.md');
+    for (const path of [canon, mirror]) writeFileSync(path, readFileSync(path, 'utf8').replace(/\r?\n/g, '\r\n'));
+    let checkout = run(project, 'check');
+    ok(checkout.code === 0 && !/mirror drifted from canon/.test(checkout.out), '#215: CRLF checkout leaves the mirror check clean');
+    appendFileSync(mirror, '\r\nLOCAL MIRROR CHANGE\r\n');
+    checkout = run(project, 'check');
+    ok(/mirror drifted from canon: \.agents\/skills\/resume\/SKILL\.md/.test(checkout.out), '#215: a real mirror edit is still named');
+    must(run, project, 'sync');
     const shapes = [
       ['header + string with a decoy', "note = '''\r\n[agents]\r\nignored\r\n'''\r\n[agents] # ours\r\nenabled = false\r\nmax_threads = 2\r\n[features]\r\nvoice = false\r\n",
         ['[agents] # ours\r\ndefault_subagent_model = "gpt-6.2-sol"\r\n', 'enabled = false\r\nmax_threads = 2\r\n[features]'], 'max_concurrent_threads_per_session'],

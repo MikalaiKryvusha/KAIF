@@ -1,6 +1,6 @@
 {
   "framework": "KAIF",
-  "version": "2.11",
+  "version": "2.11-rc1",
   "released": "2026-12-10",
   "moduleCount": 845,
   "files": {
@@ -98,7 +98,7 @@
       {
         "signature": "### Task execution discipline — the fable loop",
         "class": "static",
-        "sha256": "29937788beae3c13f6a397764f9f44b3eec2ef34a92a127b8371c17df1a3b916",
+        "sha256": "e3996811882f9c9788acf31cc2786b589cc079910ffa260c282e2530357f1fdc",
         "lines": [
           295,
           409
@@ -5755,10 +5755,10 @@
       {
         "signature": "## Other agent systems",
         "class": "static",
-        "sha256": "653866e45b218c92e509070e441c9993d12262092e9a0a7682f9ef47c9f6a063",
+        "sha256": "eb203cbe2a3c9652f9264c0c4b5f4b872aa02f52c30aa38ad96c80f83f38391e",
         "lines": [
           224,
-          355
+          357
         ]
       }
     ],

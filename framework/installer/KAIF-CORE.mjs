@@ -4386,7 +4386,7 @@ function cmdCheck() {
     for (const n of skillNames) {
       const canonPath = `${CANONICAL_SKILLS}/${n}/SKILL.md`;
       if (!okOnDisk(canonPath)) continue;
-      const canonText = readFileSync(canonPath, 'utf8');
+      const canonText = normEol(readFileSync(canonPath, 'utf8'));
       for (const sys of AGENTS) {
         if (!mirrors[sys]) continue;
         const [p, transform] = mirrors[sys](n);
@@ -4397,7 +4397,10 @@ function cmdCheck() {
         }
         // One line per drifted mirror flooded the mid-update check with 44 warnings (bug 30.5,
         // field: "normal state until re-sync") — show a sample, summarize the rest.
-        if (okOnDisk(p) && readFileSync(p, 'utf8') !== transform(canonText)) { if (drifted < 3) console.error(`⚠ mirror drifted from canon: ${p}`); drifted++; }
+        if (okOnDisk(p) && normEol(readFileSync(p, 'utf8')) !== normEol(transform(canonText))) {
+          if (drifted < 3) console.error(`⚠ mirror drifted from canon: ${p}`);
+          drifted++;
+        }
       }
     }
     if (drifted) console.error(`⚠ ${drifted} mirror copies lag the canon${drifted > 3 ? ` (${drifted - 3} more not listed)` : ''} — normal until re-sync; run \`node .kaif/kaif-core.mjs sync\` (update-verify re-syncs automatically)`);
