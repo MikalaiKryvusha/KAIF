@@ -5,10 +5,10 @@
   "codename": "",
   "sha256": {
     "KAIF-CORE.mjs": "8f2dab6d15591f72e23faf10b1f92526372558101649e11481971552d8754707",
-    "KAIF-CORE-BUNDLE.md": "2324216fc438d2d4ff6e7e069d7d2a6ae93b16460c911a0da5f879561e480f2a"
+    "KAIF-CORE-BUNDLE.md": "e2488821f0caafd32d09c390697c917d9b977f257e9f5b8c9aba7f1f970950d7"
   },
   "sourceTree": {
-    "sha256": "d4e4f05bd0864f08e0e4f4a803b14075b89dadd8613cf4651ae2b2a0e019c24a",
+    "sha256": "0f17a58cd57c8d1a4ff99999720e0f7587eadd95f0fc784a16b75b920ac702c3",
     "files": 230
   },
   "prerelease": null,

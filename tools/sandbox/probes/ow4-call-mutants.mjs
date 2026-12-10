@@ -8,7 +8,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const SRC = 'framework/tools/contour';
 const M = [
-  ['the name removed from the call (the #98 threat)', 'review.mjs', '  if (!cfg.session) return phrase;', '  return phrase;', ['call phrase: «<owner>, this is dev two']],
+  ['the seat name removed from the call (the #98 threat)', 'review.mjs',
+    "  const caller = cfg.session && cfg.session !== 'main' ? spokenSession(cfg.session, cfg) : fallbackCaller;",
+    '  const caller = fallbackCaller;', ['call phrase: named seat introduces itself']],
   ['the workspace not read (a linked workspace unnamed)', 'core.mjs', '  if (st.isFile()) {', '  if (false) {', ['session name: a linked workspace']],
   ['the window title without the session', 'review.mjs', "(cfg.session ? ' · ' + esc(cfg.session) : '') + '</title>'", "'</title>'", ['page window title']],
 ];

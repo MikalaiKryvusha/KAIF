@@ -16,7 +16,7 @@ let bad = 0;
 const ok = (c, name) => { console.log((c ? '  v ' : '  x ') + name); if (!c) bad++; };
 try {
   mkdirSync(join(r, '.kaif'), { recursive: true });
-  writeFileSync(join(r, '.kaif', 'kaif.json'), JSON.stringify({ language: 'ru', contour: { callName: 'Кит', ownerName: 'Кит Ли' } }));
+  writeFileSync(join(r, '.kaif', 'kaif.json'), JSON.stringify({ language: 'ru', contour: { callName: 'Кит', ownerName: 'Кит Ли', spokenProjectName: 'Проба' } }));
   const stubOut = join(r, 'stub.json');
   const stub = join(r, 'stub-voice.mjs');
   writeFileSync(stub, `import { writeFileSync } from 'node:fs';\nwriteFileSync(${JSON.stringify(stubOut)}, JSON.stringify({ argv: process.argv.slice(2), logged: process.env.KAIF_VOICE_LOGGED || null }));\n`);
@@ -30,9 +30,11 @@ try {
   ok(files.length === 1 && /^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}_вставь-пожалуйста-ключ-стенда\.txt$/.test(files[0]),
     'one file in voice/, named <stamp with seconds>_<the meaning without the address>: ' + files.join(', '));
   const said = files[0] ? readFileSync(join(r, 'voice', files[0]), 'utf8') : '';
-  ok(said.startsWith('Кит, ') && said.includes('вставь, пожалуйста, ключ стенда.') && !said.startsWith('Кит, Кит'), 'the file holds the phrase as spoken, the address once: ' + said.trim());
+  ok(said.trim() === 'Кит, это Проба. Вставь, пожалуйста, ключ стенда.',
+    'the file holds the address and project introduction once: ' + said.trim());
   const st = existsSync(stubOut) ? JSON.parse(readFileSync(stubOut, 'utf8')) : null;
-  ok(!!st && st.logged === '1' && st.argv.includes('--play'), 'the voice tool ran with KAIF_VOICE_LOGGED=1 (no second log): ' + JSON.stringify(st));
+  ok(!!st && st.logged === '1' && st.argv.includes('--play') && st.argv[0] === said.trim(),
+    'the voice tool received the same phrase with KAIF_VOICE_LOGGED=1 (no second log): ' + JSON.stringify(st));
 } finally { rmSync(r, { recursive: true, force: true }); }
 console.log(bad ? '✖ voice-log-call-route: ' + bad + ' red' : '✔ voice-log-call-route: green');
 process.exit(bad ? 1 : 0);

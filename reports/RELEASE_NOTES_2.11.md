@@ -5,7 +5,7 @@
 ## English · [Русский](#русский)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/main/assets/kaif-2.11-release-en.webp" alt="KAIF 2.11" width="840">
+  <img src="https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.11/assets/kaif-2.11-release-en.webp" alt="KAIF 2.11" width="840">
 </p>
 
 **KAIF 2.11** simplifies autonomous work, keeps testing reminders inside Codex and adds skills for consolidating project knowledge and writing polished Russian.
@@ -18,6 +18,8 @@
 
 **New skills.** `$sleep-project-consolidation` reviews accumulated work and returns one report. The agent applies individual changes after approval. `$russian-writing` reads rules and a writing guide from the installed copy when a user requests polished Russian.
 
+**Voice calls.** The primary workspace introduces itself by the project's spoken name. Named workspaces introduce themselves by their session names. The agent passes the request and KAIF adds the greeting.
+
 **Field fixes.** Cancel `resume` after a dash or name it explicitly on the next nonblank line. A newly configured harness can clear an older generic test debt when its run matches. A clean installation records the final checkpoint before running the verifier. On updates from a legacy skill directory, the new core points the agent to `sync` before the manifest check. The update task then lists skills by name, and localized skill comparisons remain available for review.
 
 ### Installation and updating
@@ -26,7 +28,7 @@ Follow the [installation guide](https://github.com/MikalaiKryvusha/KAIF#2-instal
 
 ### Verification and limits
 
-The verification uses Windows with Codex, clean installations and updates from 2.10. Claude Code closure was checked through installed hook commands. The new skills were discovered by the client and exercised in local pilots. Implicit model selection of the Russian writing skill and an overnight run after a real connection loss remain outside those pilots. Kimi Code remains WIP.
+The verification uses Windows with Codex, clean installations and updates from 2.9, 2.10 and 2.11 RC2. Claude Code closure was checked through installed hook commands. The new skills were discovered by the client and exercised in local pilots. Implicit model selection of the Russian writing skill and an overnight run after a real connection loss remain outside those pilots. Kimi Code remains WIP.
 
 ---
 
@@ -35,7 +37,7 @@ The verification uses Windows with Codex, clean installations and updates from 2
 ## Русский · [English](#english)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/main/assets/kaif-2.11-release-ru.webp" alt="KAIF 2.11" width="840">
+  <img src="https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.11/assets/kaif-2.11-release-ru.webp" alt="KAIF 2.11" width="840">
 </p>
 
 **KAIF 2.11** упрощает автономную работу, передаёт тестовые напоминания внутри Codex и добавляет навыки консолидации знаний и чистого русского языка.
@@ -48,6 +50,8 @@ The verification uses Windows with Codex, clean installations and updates from 2
 
 **Новые навыки.** `$sleep-project-consolidation` разбирает накопленную работу и даёт один отчёт. Агент применяет отдельные изменения после согласования. Когда пользователь просит красивый русский язык, `$russian-writing` читает ядро и методичку из установленной копии.
 
+**Голосовой вызов.** Из основной копии агент представляется именем проекта, из именованного рабочего места — именем сеанса. Агент передаёт просьбу, а KAIF добавляет обращение и представление.
+
 **Полевые исправления.** Команду `resume` можно отменить после тире или явно назвать её в первой непустой строке ниже. Прогон нового харнесса гасит старый тестовый долг по совпавшим файлам. При чистой установке агент записывает последнюю контрольную точку до запуска финальной проверки. При обновлении со старого расположения навыков новое ядро подсказывает `sync` перед сверкой манифеста. Задание показывает изменения по именам навыков и оставляет переводы на содержательное ревью.
 
 ### Установка и обновление
@@ -56,4 +60,4 @@ The verification uses Windows with Codex, clean installations and updates from 2
 
 ### Проверка и границы поддержки
 
-Проверки включают работу Codex на Windows, чистые установки и обновление с 2.10. Закрытие Claude Code проверялось через установленные команды хуков. Клиент обнаружил новые навыки, их сценарии прошли локальные пробы. Автоматический выбор навыка русского языка реальной моделью и ночной прогон с реальным обрывом связи остаются за пределами этих проб. Адаптер Kimi Code находится в состоянии WIP.
+Проверки включают работу Codex на Windows, чистые установки и обновления с 2.9, 2.10 и 2.11 RC2. Закрытие Claude Code проверялось через установленные команды хуков. Клиент обнаружил новые навыки, их сценарии прошли локальные пробы. Автоматический выбор навыка русского языка реальной моделью и ночной прогон с реальным обрывом связи остаются за пределами этих проб. Адаптер Kimi Code находится в состоянии WIP.

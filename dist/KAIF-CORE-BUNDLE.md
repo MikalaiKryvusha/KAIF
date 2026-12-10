@@ -9,7 +9,7 @@
   "version": "2.11",
   "released": "2026-12-10",
   "build": {
-    "sourceTree": "d4e4f05bd0864f08e0e4f4a803b14075b89dadd8613cf4651ae2b2a0e019c24a",
+    "sourceTree": "0f17a58cd57c8d1a4ff99999720e0f7587eadd95f0fc784a16b75b920ac702c3",
     "prerelease": null
   },
   "templateNotes": [
@@ -21,7 +21,8 @@
     "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.",
     "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path.",
     "RESUME: cancellation works after a dash and on the first nonblank line below the command when it names resume explicitly. Preserve local invocation adapters when merging the hook. An instruction about the task still runs after the entry ritual.",
-    "LEGACY SKILLS: after an update from a version that used .claude/skills as the canon, run node .kaif/kaif-core.mjs sync before relying on the inventory in the old update task. Read the corrected inventory and the migrated-skill review, then run check. For offline projects pass --baseline with the previous release artifacts to sync."
+    "LEGACY SKILLS: after an update from a version that used .claude/skills as the canon, run node .kaif/kaif-core.mjs sync before relying on the inventory in the old update task. Read the corrected inventory and the migrated-skill review, then run check. For offline projects pass --baseline with the previous release artifacts to sync.",
+    "VOICE CALLS: a direct call from the primary or only workspace introduces the project using contour.spokenProjectName. A named workspace introduces its session. Pass only the request to --call. See owner-reviews I28b."
   ],
   "templateNotesByVersion": {
     "2.11": [
@@ -33,7 +34,8 @@
       "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.",
       "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path.",
       "RESUME: cancellation works after a dash and on the first nonblank line below the command when it names resume explicitly. Preserve local invocation adapters when merging the hook. An instruction about the task still runs after the entry ritual.",
-      "LEGACY SKILLS: after an update from a version that used .claude/skills as the canon, run node .kaif/kaif-core.mjs sync before relying on the inventory in the old update task. Read the corrected inventory and the migrated-skill review, then run check. For offline projects pass --baseline with the previous release artifacts to sync."
+      "LEGACY SKILLS: after an update from a version that used .claude/skills as the canon, run node .kaif/kaif-core.mjs sync before relying on the inventory in the old update task. Read the corrected inventory and the migrated-skill review, then run check. For offline projects pass --baseline with the previous release artifacts to sync.",
+      "VOICE CALLS: a direct call from the primary or only workspace introduces the project using contour.spokenProjectName. A named workspace introduces its session. Pass only the request to --call. See owner-reviews I28b."
     ],
     "1.5": [
       "fable family vendored: /fable-method, /fable-loop, /fable-judge, /fable-domain (execution discipline; judge pass MANDATORY in the loops and /release)",
@@ -7154,12 +7156,11 @@ die anyway, let it also die on a timer"* — that false symmetry is exactly what
   browser refuses, the page honestly says "please close me" — never a silent "hangs as it was".
 - **I28. The voice call by name is the DEFAULT level,** not an option for the brave: a voice built
   but switched off by a setting exists only on paper.
-- **I28b. The call names the caller** (2.8, origin issue #98: a field owner with three windows of one project could not tell which
-  one called). With more than one workspace of the project (a `/team-deployment` team, parallel worktrees) every call — the voice,
-  the console banner `CALL · <session>:`, the page window's title — names the calling session right after the owner: «<owner>, this
-  is <session>. …». The name is derived, never typed per call: `KAIF_SESSION_NAME`, else the workspace directory
-  (`<project>-team-<role>` → `<role>`), `main` for the main copy; one workspace — no name; spoken by the language pack
-  (`dev2` → «dev two»). A request for the owner's hands or a quick answer outside a page goes by the same call —
+- **I28b. The call names the caller.** In the primary or only workspace, a direct voice call says «<owner>, this is <project>. …».
+  It uses `contour.spokenProjectName` or the project name. A named workspace says its session name, taken from
+  `KAIF_SESSION_NAME` or the workspace directory (`<project>-team-<role>` → `<role>`, spoken in the deployment language).
+  The technical `main` label is available in the console banner and page title. An interactive page call already names its project
+  in the message. A request for the owner's hands or a quick answer outside a page goes by the same call —
   `review.mjs --call "<what is needed>"` (`--dry-run` prints it without sound) — never as a line left in the chat (origin issue #95).
   The tool adds the owner's name itself: write only the request (a text that opens with the name still gets it once — 2.10, #191).
 - **I29. One document — one window.** A lock with pid and address; a second launch prints the live
@@ -10683,7 +10684,7 @@ export function loadContourConfig(root) {
     quietFrom: c.quietFrom || null, quietTo: c.quietTo || null, // I6: none by default
     closeQuietMs: Number(c.closeQuietMs) > 0 ? Number(c.closeQuietMs) : null, // LP (2.7, #66): `--close` refuses while the owner typed less than this ago (default in the generator: 180 s)
     markerFound: existsSync(resolve(root, KAIF_JSON)),
-    session: sessionName(root), // OW4 (2.8): the calling session — named in every call and in the page window's title
+    session: sessionName(root), // OW4 (2.8): workspace identity for the banner and title, with named seats spoken
   };
 }
 
@@ -11912,12 +11913,12 @@ export function pcmOfWav(buf) {
   }
   return null;
 }
-// OW4 (2.8, #98): «<owner>, this is <session>. …» — the calling session right after the owner's name, in every call; no session, no change
-// [TESTED: 2026-09-25 20:15–20:24 · selftest «this is dev two»; the origin's dry run named «main» in the Russian pack's words; s22 F — «dev two» /
-//  «main» in the Russian pack on two deployed workspaces; mutant «the name removed» red exactly on its case; report testcases/reports/2026-09-25_ow4-call-names-session.md]
-export function introduce(phrase, cfg) {
-  if (!cfg.session) return phrase;
-  const intro = T(cfg).call.from(spokenSession(cfg.session, cfg)), head = cfg.callName + ', ';
+// A named workspace identifies itself. The technical "main" label belongs in the
+// banner. A direct call supplies the project name because its body does not carry it.
+export function introduce(phrase, cfg, fallbackCaller = null) {
+  const caller = cfg.session && cfg.session !== 'main' ? spokenSession(cfg.session, cfg) : fallbackCaller;
+  if (!caller) return phrase;
+  const intro = T(cfg).call.from(caller), head = cfg.callName + ', ';
   if (!phrase.startsWith(head)) return intro + '. ' + phrase;
   const rest = phrase.slice(head.length);
   return head + intro + '. ' + rest.charAt(0).toUpperCase() + rest.slice(1);
@@ -11933,7 +11934,7 @@ export function callDoor(root, text, { dryRun = false, log = console.log, signal
   const body = String(text).trim();
   const names = [...new Set([cfg.callName, shortName(cfg.ownerName)].map((n) => String(n || '').trim()).filter(Boolean))];
   const lead = names.length ? new RegExp('^(?:' + names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\d])[\\s,.:;!—–-]*', 'iu') : null;
-  const phrase = introduce(cfg.callName + ', ' + (lead ? body.replace(lead, '') : body), cfg);
+  const phrase = introduce(cfg.callName + ', ' + (lead ? body.replace(lead, '') : body), cfg, cfg.spokenProjectName);
   if (dryRun) {
     log('CALL' + (cfg.session ? ' · ' + cfg.session : '') + ' (dry run, no sound): ' + phrase);
     // 2.10 TK7 (c), #165: what the engine would get and what the sound would be made of — said, not played
@@ -11950,7 +11951,7 @@ export function callDoor(root, text, { dryRun = false, log = console.log, signal
 }
 
 // ── The call phrase — a PURE function (its content is judged by the selftest, not by ear) ─────
-export function callPhrase(ctx, cfg) { return introduce(callPhraseBare(ctx, cfg), cfg); } // OW4: the session named in every call
+export function callPhrase(ctx, cfg) { return introduce(callPhraseBare(ctx, cfg), cfg); } // the page's message already names the project
 function callPhraseBare(ctx, cfg) {
   const t = T(cfg), o = cfg.callName, p = cfg.spokenProjectName; // the voice says the spoken form
   if (ctx.notice) return t.call.notice(o, p, ctx.title);
@@ -14348,19 +14349,19 @@ export async function selftest(log = console.log) {
       'session name, spoken: dev2 → "dev two" · dev12 → "dev twelve" · the Russian pack\'s words and numbers (OW4, #98)');
     const named = { ...cfg, session: 'dev2' };
     ok(callPhrase({ notice: true, title: 'Report' }, named).startsWith('Jane, this is dev two. A Probe Project notice')
-      && callPhrase({ notice: true, title: 'Report' }, cfg).startsWith('Jane, a Probe Project notice'),
-      'call phrase: «<owner>, this is dev two. …» when the session is named; unchanged when there is one workspace (OW4, #98)');
+      && [cfg, { ...cfg, session: 'main' }].every((c) => callPhrase({ notice: true, title: 'Report' }, c).startsWith('Jane, a Probe Project notice')),
+      'call phrase: named seat introduces itself; a solo or primary page names the project in its message once');
     ok(pageShell(named, { title: 'T', kind: 'k', heading: '', main: '', questions: [] }).includes('<title>Probe Project · T · dev2</title>')
       && pageShell(cfg, { title: 'T', kind: 'k', heading: '', main: '', questions: [] }).includes('<title>Probe Project · T</title>'),
       'page window title: « · dev2» when the session is named (OW4, #98)');
     const dl = []; const dp = callDoor(root, 'the test phone needs unlocking', { dryRun: true, log: (l) => dl.push(l) });
     // 2.10 TK7 (c), #165: the dry run also says what the engine would get and the sound's composition — two more lines, still no sound
-    ok(dp === 'Jane, the test phone needs unlocking' && dl.length === 3 && /^CALL \(dry run, no sound\): Jane, the test phone/.test(dl[0])
+    ok(dp === 'Jane, this is Probe Project. The test phone needs unlocking' && dl.length === 3 && /^CALL \(dry run, no sound\): Jane, this is Probe Project/.test(dl[0])
       && /^ {2}spoken: /.test(dl[1]) && /^ {2}sound: /.test(dl[2]),
-      'call door --dry-run: the phrase, what the engine would get and the sound\'s composition printed, no sound; one workspace — no session named (OW4, #95; TK7 #165)');
+      'call door --dry-run: project introduction, phrase and sound printed without sound');
     // 2.10 TK10 (a), origin #191: a text that already opens with the owner's name (any case, any punctuation after it) — the name once
     const once = ['Jane, the phone.', 'jane — the phone.', 'Jane the phone.'].map((s) => callDoor(root, s, { dryRun: true, log: () => {} }));
-    ok(once.every((p) => /^Jane, the phone\.$/.test(p)) && callDoor(root, 'Janet called.', { dryRun: true, log: () => {} }) === 'Jane, Janet called.',
+    ok(once.every((p) => p === 'Jane, this is Probe Project. The phone.') && callDoor(root, 'Janet called.', { dryRun: true, log: () => {} }) === 'Jane, this is Probe Project. Janet called.',
       '#191 name once: «Jane, …» · «jane — …» · «Jane …» → one «Jane,»; «Janet» is another word, not the name');
     // the owner's own first name at the head, when callName is another name — the address once, never «Kit, Mark, …» (judge, session 97)
     {
@@ -14368,7 +14369,7 @@ export async function selftest(log = console.log) {
       writeFileSync(join(cn, '.kaif', 'kaif.json'), JSON.stringify({ framework: 'KAIF', version: '2.10', language: 'en', projectName: 'Probe',
         contour: { ownerName: 'Mark Lee (ML)', callName: 'Kit' } }) + '\n');
       const two = ['Mark, the phone.', 'Kit — the phone.', 'the phone.'].map((s) => callDoor(cn, s, { dryRun: true, log: () => {} }));
-      ok(two.every((p) => /^Kit, the phone\.$/.test(p)),
+      ok(two.every((p) => p === 'Kit, this is Probe. The phone.'),
         '#191 owner\'s own name once: callName «Kit», owner «Mark Lee» — «Mark, …» · «Kit — …» · «…» → one «Kit,», no «Mark»');
     }
     // 2.10 TK10 (a), origin #190: the default spoken address is the first word without the alias; contour.callName still wins
@@ -25549,8 +25550,8 @@ Approval binds to the SHA-256 of the NORMALISED body (BOM stripped, CRLF/CR → 
 ONE sound, played once (2.10, #165): 1 s of silence (the device wakes up on the first samples), beeps 880/160 → 660/160 → 990/260 ms at full level, 2 s of pause, the voice already rendered (the system voice into a file; a rich tool through `--out <wav>`, else the beeps and then the tool speaks; a tool that renders the beeps itself declares `KAIF_VOICE_BEEPS=embedded`); the banner first — after the page is up, never before. The phrase reaches the engine as words of the deployment language — numbers as words (a fraction as one value, a Roman numeral as its value, a numeral of no known value as a word — never an empty phrase), an abbreviation letter by letter, Latin transliterated (`--call --dry-run` prints what it would get). The voice is chosen by the deployment language (`.kaif/kaif.json` →
 `language`) first, timbre second; when no matching engine exists the call line says so ("system voice — engine not installed") and the contour drops to beeps + banner rather than speaking noise. The
 rich engine is a MACHINE resource reached through the environment (`KAIF_VOICE_TOOL`, `KAIF_VOICE`, `KAIF_SAPI_VOICE`) — never a path inside the project. Quiet hours override every level; the window
-may cross midnight. **The call names the calling session** when the project has more than one workspace («<owner>, this is <session>. …», `CALL · <session>:`, the window title; `KAIF_SESSION_NAME`,
-else the workspace directory) — and `review.mjs --call "<what is needed>" [--dry-run]` carries a request for the owner's hands outside a page (2.8, #95 · #98). **What the agent says aloud is kept in the project** (2.10, decision №156 of the origin): every `--call` phrase, and every phrase the agent speaks itself, lands as a text file `voice/<YYYY-MM-DD_HH-MM-SS>_<meaning>.txt` (`contour.voiceLog` names another folder) — the moment is the machine's clock at the moment of speaking, the meaning is the agent's text (without the address); the agent WRITES the phrase file first and speaks it with `node .kaif/tools/contour/voice-soft.mjs --file <it> --play` (a stale or minute-only stamp is renamed, a file outside the folder is copied in). `voice-soft.mjs` is also the shipped SOFT VOICE: a rich engine of the machine (`KAIF_VOICE_RENDER` — a command prefix called with `<text> <out.wav> <voice>`, else `KAIF_VOICE_BASE_TOOL`) renders, ffmpeg tunes — 1 s of silence, the three beeps ×2.5 in the same file, 2 s, the speech at tempo 0.90, bass +6 dB at 140 Hz, the highs cut at 4200 Hz — numbers the KAIF owner set by ear; point the contour at it with `KAIF_VOICE_TOOL=<its absolute path>` and `KAIF_VOICE_BEEPS=embedded`; no engine → exit 2 and the system voice (I35).
+may cross midnight. **A direct call introduces the project** in the primary or only workspace, using `contour.spokenProjectName`. A named workspace introduces its session (`KAIF_SESSION_NAME` or its workspace name). The technical `main` label appears in the console banner and page title. A page call names the project in its message.
+Use `review.mjs --call "<what is needed>" [--dry-run]` for a request outside a page (2.8, #95 · #98). **What the agent says aloud is kept in the project** (2.10, decision №156 of the origin): every `--call` phrase, and every phrase the agent speaks itself, lands as a text file `voice/<YYYY-MM-DD_HH-MM-SS>_<meaning>.txt` (`contour.voiceLog` names another folder) — the moment is the machine's clock at the moment of speaking, the meaning is the agent's text (without the address); the agent WRITES the phrase file first and speaks it with `node .kaif/tools/contour/voice-soft.mjs --file <it> --play` (a stale or minute-only stamp is renamed, a file outside the folder is copied in). `voice-soft.mjs` is also the shipped SOFT VOICE: a rich engine of the machine (`KAIF_VOICE_RENDER` — a command prefix called with `<text> <out.wav> <voice>`, else `KAIF_VOICE_BASE_TOOL`) renders, ffmpeg tunes — 1 s of silence, the three beeps ×2.5 in the same file, 2 s, the speech at tempo 0.90, bass +6 dB at 140 Hz, the highs cut at 4200 Hz — numbers the KAIF owner set by ear; point the contour at it with `KAIF_VOICE_TOOL=<its absolute path>` and `KAIF_VOICE_BEEPS=embedded`; no engine → exit 2 and the system voice (I35).
 
 ## 7. Faces and flags (the shipped generator)
 

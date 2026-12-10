@@ -278,22 +278,28 @@ ok(r.code === 0 && /interview_055_prior\.md:5: .*ВИТРИНА/.test(r.out) && 
 rmSync(join(P, 'interviews', 'interview_055_prior.md'), { force: true });
 rmSync(join(P, AQ_DOC), { force: true });
 
-// ================================================================ F: зов называет зовущую сессию (OW4, тикеты #95 · #98)
-console.log('\n=== s22 F: два рабочих места одного проекта — зов из каждого называет своё, одно рабочее место — никого ===');
+// ================================================================ F: голосовое представление проекта и рабочего места (OW4)
+console.log('\n=== s22 F: основной и одиночный вызов представляют проект, именованное место представляется своим именем ===');
 {
-  const W1 = join(ROOT, 'callws'), W2 = join(ROOT, 'callws-team-dev2');
-  for (const w of [W1, W2]) cpSync(join(P, '.kaif'), join(w, '.kaif'), { recursive: true });
+  const W0 = join(ROOT, 'callws-solo'), W1 = join(ROOT, 'callws'), W2 = join(ROOT, 'callws-team-dev2');
+  for (const w of [W0, W1, W2]) {
+    cpSync(join(P, '.kaif'), join(w, '.kaif'), { recursive: true });
+    const markerFile = join(w, '.kaif', 'kaif.json');
+    const marker = JSON.parse(readFileSync(markerFile, 'utf8'));
+    marker.contour = { ...marker.contour, spokenProjectName: 'Кайф Проба' };
+    writeFileSync(markerFile, JSON.stringify(marker, null, 2) + '\n');
+  }
   mkdirSync(join(W1, '.git', 'worktrees', 'callws-team-dev2'), { recursive: true }); // the main copy: .git is a directory listing the other workspace
   writeFileSync(join(W2, '.git'), 'gitdir: ../callws/.git/worktrees/callws-team-dev2\n');  // the linked workspace: .git is a file
   const r1 = runGen(W1, ['--call', 'нужен пароль от тестового телефона', '--dry-run']);
-  ok(r1.code === 0 && /CALL · main \(dry run, no sound\): .+, это мейн\. Нужен пароль от тестового телефона/.test(r1.out),
-     's22 F: --call --dry-run из основной копии (её .git/worktrees называет другое место) — «…, это мейн.», баннер «CALL · main» (OW4, #98)', 'exit ' + r1.code + ': ' + r1.out.slice(-200));
+  ok(r1.code === 0 && /CALL · main \(dry run, no sound\): .+, это Кайф Проба\. Нужен пароль от тестового телефона/.test(r1.out),
+     's22 F: основная копия произносит настроенное имя проекта при наличии worktree, баннер хранит техническое имя', 'exit ' + r1.code + ': ' + r1.out.slice(-200));
   const r2 = runGen(W2, ['--call', 'нужен пароль от тестового телефона', '--dry-run']);
   ok(r2.code === 0 && /CALL · dev2 \(dry run, no sound\): .+, это дев два\. Нужен пароль от тестового телефона/.test(r2.out),
      's22 F: --call --dry-run из рабочего места «callws-team-dev2» — «…, это дев два.», баннер «CALL · dev2» (OW4, #98)', 'exit ' + r2.code + ': ' + r2.out.slice(-200));
-  const r0 = runGen(P, ['--call', 'нужен пароль от тестового телефона', '--dry-run']);
-  ok(r0.code === 0 && /^CALL \(dry run, no sound\): .+, нужен пароль от тестового телефона/m.test(r0.out) && !/это (мейн|дев)/.test(r0.out),
-     's22 F: развёртывание с одним рабочим местом — зов без имени сессии (называть некого), звука нет (OW4)', 'exit ' + r0.code + ': ' + r0.out.slice(-200));
+  const r0 = runGen(W0, ['--call', 'нужен пароль от тестового телефона', '--dry-run']);
+  ok(r0.code === 0 && /^CALL \(dry run, no sound\): .+, это Кайф Проба\. Нужен пароль от тестового телефона/m.test(r0.out),
+     's22 F: одиночная копия также произносит имя проекта, звука нет', 'exit ' + r0.code + ': ' + r0.out.slice(-200));
 }
 
 // ================================================================ C: маршрут обновления (критерий 4)

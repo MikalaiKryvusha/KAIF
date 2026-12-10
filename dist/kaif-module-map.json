@@ -3636,10 +3636,10 @@
       {
         "signature": "## The invariants (normative — a contour without them falls apart)",
         "class": "static",
-        "sha256": "cc072fa3df76ad56a9903fa6c7d997021270c51c9467723b6a7316cb604ccf09",
+        "sha256": "e99c9bd926b8f6ff68cf9c9e92b6b6d46c7c57923ddb7f1610c6d9b26dce7866",
         "lines": [
           52,
-          387
+          386
         ]
       },
       {
@@ -3647,8 +3647,8 @@
         "class": "static",
         "sha256": "1edebb7d2168dd526493ddfeac95e106a3be3ece95f3995e3c88a9fce0e6025d",
         "lines": [
-          388,
-          399
+          387,
+          398
         ]
       },
       {
@@ -3656,8 +3656,8 @@
         "class": "static",
         "sha256": "9225ee6511c6030c3bc8d4e222b0e1211f39fa79be309ec4d78f98849955930f",
         "lines": [
-          400,
-          454
+          399,
+          453
         ]
       },
       {
@@ -3665,8 +3665,8 @@
         "class": "static",
         "sha256": "312f6feba4353d40ad090b0c79da84cbd2875c2cf33657dc3519e890ff8536e1",
         "lines": [
-          455,
-          466
+          454,
+          465
         ]
       },
       {
@@ -3674,8 +3674,8 @@
         "class": "static",
         "sha256": "c480f72e2316547ed24eae8aefda3b39312b14e3b5cdfe362e5993e1e91c1cf5",
         "lines": [
-          467,
-          581
+          466,
+          580
         ]
       },
       {
@@ -3683,8 +3683,8 @@
         "class": "static",
         "sha256": "0b9388849b72578dc3226d0d363c54ffed63e371a68e0bab3521c135ac4b7643",
         "lines": [
-          582,
-          615
+          581,
+          614
         ]
       },
       {
@@ -3692,8 +3692,8 @@
         "class": "static",
         "sha256": "a08fe3cdfe221f99dec5f9a3e2abd4dc25605c19368c38fc7d2a09b81f4329bf",
         "lines": [
-          616,
-          631
+          615,
+          630
         ]
       },
       {
@@ -3701,8 +3701,8 @@
         "class": "static",
         "sha256": "7d0c6bca67d53cecfeb0be735c18fd7acee8b75c2a211279529d11811ebd22aa",
         "lines": [
-          632,
-          702
+          631,
+          701
         ]
       },
       {
@@ -3710,8 +3710,8 @@
         "class": "static",
         "sha256": "5e2985ee5e5c92b97244766f1cbec12c8858705acfb102ea9ad54a5153358f3c",
         "lines": [
-          703,
-          727
+          702,
+          726
         ]
       },
       {
@@ -3719,8 +3719,8 @@
         "class": "static",
         "sha256": "d3259396275bf6d9b575b5a97962adca2cf30eb2fbeb6fab635ea95352dcdf65",
         "lines": [
-          728,
-          747
+          727,
+          746
         ]
       },
       {
@@ -3728,8 +3728,8 @@
         "class": "static",
         "sha256": "be35db4b7bc8b4ecbc12cc27278688532723515886e448beeab38c714b716219",
         "lines": [
-          748,
-          759
+          747,
+          758
         ]
       }
     ],
@@ -6217,7 +6217,7 @@
       {
         "signature": "## 6. The call — sound first, voice by language",
         "class": "static",
-        "sha256": "88a74a3c0e360fbc9563ec4b27e21608f534290df453543a35f6e961cc3cd057",
+        "sha256": "2f6cd1779a6b7658ad0ad4fe20e33210a2e9441e2cfba18b162435885427713a",
         "lines": [
           87,
           94
