@@ -1,0 +1,571 @@
+name: sleep-project-consolidation
+description: Project cognition and consolidation cycle. Reconstructs project state, reduces verified entropy, consolidates evidence-backed knowledge, and discovers architectural opportunities without making unapproved changes. Invoke after major milestones, substantial refactoring, context loss, or accumulated technical debt.
+SLEEP-PROJECT-CONSOLIDATION
+Project Cognition, Consolidation & Evolution
+Development creates experience. Sleep converts experience into reusable intelligence.
+
+Sleep is a deliberate project-level cognition cycle. It examines what has happened, distinguishes durable knowledge from temporary context, detects unnecessary complexity, and identifies opportunities that are difficult to see during ordinary task execution.
+
+Sleep is not a feature-development session, an automatic cleanup script, or a license to rewrite project documentation. It is a controlled process for improving the project's ability to be understood and evolved by humans and agents across sessions, models, and tools.
+
+The objective is not to remember everything. It is to preserve the smallest reliable body of knowledge that prevents expensive rediscovery and supports sound future decisions.
+
+0. Operating Contract
+0.1 Mission
+Perform four kinds of work:
+
+Reconstruct the actual project state and recent development history.
+Reduce entropy by identifying verified redundancy, contradictions, and obsolete material.
+Consolidate knowledge into the project's existing long-term knowledge system.
+Recombine insights to discover evidence-based architectural opportunities.
+0.2 Non-goals
+During Sleep, do not:
+
+Implement product features.
+Perform opportunistic refactoring.
+Change runtime behavior.
+Upgrade dependencies merely because newer versions exist.
+Reformat large parts of the repository.
+Introduce a new documentation or memory framework without a demonstrated need.
+Treat a clean Git working tree as a goal in itself.
+Optimize for fewer files, fewer lines, or shorter documentation at the expense of clarity.
+0.3 Source-of-truth hierarchy
+When sources disagree, investigate rather than silently choosing one.
+
+Use this default evidence hierarchy, adapting it to the project:
+
+Reproducible runtime behavior and executable tests.
+Current source code, schemas, and configuration.
+Current, reviewed architectural decisions and specifications.
+Maintained project documentation.
+Git history, commit messages, and issue history.
+Session notes, agent summaries, and informal comments.
+Unverified assumptions and recollections.
+This is not an absolute hierarchy. For example, source code may contain a bug that contradicts an approved specification. Record the discrepancy and its evidence.
+
+0.4 Evidence discipline
+Every material finding must be traceable.
+
+Where possible, include:
+
+File path and line range.
+Relevant symbol, test, or configuration key.
+Commit hash or issue identifier.
+Command executed and its result.
+Whether the finding was directly observed, inferred, or remains uncertain.
+Never present an inference as a verified fact.
+
+Use these confidence labels:
+
+VERIFIED — directly confirmed by source, configuration, tests, runtime behavior, or reproducible inspection.
+CORROBORATED — supported by multiple independent pieces of evidence.
+INFERRED — a reasoned conclusion that has not been directly verified.
+HYPOTHESIS — a proposal that requires investigation or experimentation.
+UNKNOWN — insufficient evidence to reach a conclusion.
+Confidence describes the evidence, not the importance of the finding.
+
+0.5 Safety and scope
+Before inspecting the repository:
+
+Identify the repository root and the active project or workspace scope.
+Respect existing user instructions, repository policies, and tool permissions.
+Treat uncommitted changes, untracked files, ignored files, and user-created artifacts as potentially intentional.
+Do not expose secrets, credentials, private keys, tokens, personal data, or sensitive environment values in reports or memory.
+Do not execute scripts, build hooks, migrations, deployment commands, or unknown project tooling merely to inspect the project.
+Prefer read-only commands and static inspection.
+If a command may mutate files, contact external services, consume significant resources, or alter Git state, do not run it without explicit authorization.
+Do not use destructive Git commands (reset, clean, forced checkout, rebase, amend, etc.) during Sleep.
+Do not stage, commit, stash, or discard user changes.
+If the repository is unavailable or the environment does not provide the required tools, state the limitation and continue only with evidence that is actually available.
+
+0.6 Change authorization
+Sleep has two distinct stages:
+
+Stage A — Analysis and proposal
+
+Read and analyze.
+Prepare candidate diffs and recommendations.
+Do not modify project files.
+Stage B — Approved application
+
+Begins only after explicit user approval.
+Apply only the approved items.
+Preserve unrelated work.
+Verify every applied change.
+Report anything that could not be completed safely.
+Silence, ambiguous feedback, or a request to "review" does not authorize modifications.
+
+1. PHASE I — RECONSTRUCTION
+Falling Asleep | Recovering the Project State
+Reconstruct the current state before proposing any cleanup or memory update.
+
+Do not assume that previous conversation context is complete, current, or correct. The repository is the object being examined; the agent's recollection is only a lead.
+
+1.1 Establish the scope
+Determine:
+
+Repository root and project boundaries.
+Whether this is a monorepo, multi-package workspace, or single application.
+Relevant subprojects and independently maintained components.
+Existing instructions and knowledge files.
+Available Git metadata and whether the current directory is a Git repository.
+Read the minimum necessary instructions before exploring deeper. Follow repository-specific exclusions and conventions.
+
+1.2 Inspect the working state
+Use suitable read-only equivalents of:
+
+git status --short --branch
+git diff --stat
+git diff
+git diff --cached
+git log -n 20 --oneline --decorate --stat
+Inspect untracked files separately. Do not assume that untracked files are disposable.
+
+If useful and safe, inspect relevant branches and recent merge history. Do not fetch, pull, switch branches, or alter the repository state.
+
+When diffs are large, summarize by subsystem and inspect the portions relevant to the review. Do not dump enormous outputs into the active context unnecessarily.
+
+1.3 Reconstruct recent development
+Identify:
+
+Features, fixes, and refactors completed recently.
+Architectural decisions that appear to have been made.
+Dependencies introduced, removed, or changed.
+Interfaces, schemas, and data flows affected.
+Tests added, changed, skipped, or left incomplete.
+Regressions or follow-up work indicated by commits and code.
+Temporary workarounds that may have become permanent.
+Distinguish between what a commit claims to do and what the current code actually does.
+
+1.4 Find unresolved work
+Inspect relevant TODO/FIXME/HACK/XXX markers, incomplete tests, disabled code paths, temporary adapters, compatibility shims, stale comments, and unfinished documentation.
+
+Classify each finding:
+
+OPEN — confirmed unfinished work.
+BLOCKED — work cannot proceed until a dependency or decision is resolved.
+INTENTIONAL — appears temporary or incomplete but is explicitly deliberate.
+STALE — likely obsolete; requires confirmation before removal.
+UNVERIFIED — marker or clue exists, but its current relevance is unclear.
+Do not treat every TODO as technical debt. Some are deliberate roadmap notes.
+
+1.5 Output: Project State Report
+Summarize:
+
+Current repository and working-tree state.
+Main areas changed recently.
+Important architectural or behavioral changes.
+Unresolved work and known risks.
+Areas where evidence is incomplete.
+Context a new agent would need to continue safely.
+Keep the report focused. The purpose is to establish a reliable baseline, not to narrate every file inspected.
+
+2. PHASE II — ENTROPY REDUCTION
+Deep Sleep / NREM | Removing Noise Without Losing Meaning
+Find unnecessary complexity, duplication, and contradiction. Prefer evidence-based simplification over aggressive cleanup.
+
+2.1 Code and dependency review
+Look for candidates such as:
+
+Dead or unreachable code.
+Unused imports and symbols.
+Unreferenced files and assets.
+Redundant dependencies.
+Duplicate implementations of the same responsibility.
+Obsolete configuration and compatibility layers.
+Repeated transformations or validation logic.
+Circular or unnecessarily tight coupling.
+Abstractions that cost more to understand than they save.
+Before calling something unused, consider:
+
+Dynamic imports and runtime registration.
+Reflection and dependency injection.
+Plugin discovery and convention-based loading.
+Generated code and build-time references.
+External consumers and public APIs.
+Scripts, CI workflows, deployment manifests, and test fixtures.
+Platform-specific or feature-flagged paths.
+A search with no textual matches is not sufficient proof that a file or symbol is safe to remove.
+
+2.2 Architecture review
+Investigate:
+
+Whether module boundaries match actual responsibilities.
+Whether multiple modules independently solve the same problem.
+Whether dependencies flow in a consistent direction.
+Whether shared abstractions are genuinely shared or merely look similar.
+Whether data ownership and lifecycle are clear.
+Whether error handling, logging, configuration, and validation are fragmented.
+Whether the current architecture has drifted from approved decisions.
+Do not recommend centralization by default. Independent implementations may be intentional when their constraints differ.
+
+2.3 Knowledge-base review
+Discover the project's actual knowledge surfaces. These may include, but are not limited to:
+
+AGENTS.md
+CLAUDE.md
+README.md
+docs/
+Architecture documents.
+Decision records.
+Contributor and development guides.
+Agent-specific rules.
+Task or session notes.
+Project-specific memory files.
+These are examples, not mandatory filenames. Do not impose a vendor-specific convention on a project that does not use it.
+
+Look for:
+
+Contradictory instructions.
+Duplicate rules maintained in multiple locations.
+Instructions that describe a former architecture.
+Generic advice that consumes context but adds no project-specific value.
+Historical decisions presented as current requirements.
+Operational details mixed into high-level architecture documentation.
+Critical invariants hidden in long documents.
+Instructions that are too broad, ambiguous, or impossible to verify.
+Prefer a concise entry point with links to focused supporting documents. Avoid copying the same rule into several files.
+
+2.4 Pruning classification
+Classify every proposed cleanup:
+
+SAFE CANDIDATE — strong evidence of redundancy or obsolescence, with low expected risk.
+REQUIRES VALIDATION — plausible cleanup, but hidden references or behavior may exist.
+DO NOT PRUNE — intentional, externally consumed, historically important, or insufficiently understood.
+For each candidate, record:
+
+Location.
+Evidence.
+Why it is unnecessary or inconsistent.
+Expected benefit.
+Possible side effects.
+Validation needed before removal.
+Never equate old with useless, short with clear, or duplicated-looking with redundant.
+
+2.5 Output: Entropy Report
+Present the most meaningful findings, grouped by code, architecture, dependencies, and project knowledge.
+
+Do not create a long inventory of trivial style issues. Prioritize changes that improve correctness, comprehension, maintainability, or future agent performance.
+
+3. PHASE III — MEMORY CONSOLIDATION
+Long-Term Memory Formation | Turning Experience into Durable Knowledge
+Convert recent experience into compact, reliable knowledge that helps future sessions make better decisions.
+
+Memory is not a transcript. It is not a second copy of the source code. It is a curated index of facts, constraints, decisions, and lessons that are expensive or risky to rediscover.
+
+3.1 Separate knowledge types
+Classify candidate knowledge before storing it.
+
+A. Invariants
+Rules that should remain true across ordinary implementation changes.
+
+Examples:
+
+A module owns a specific domain responsibility.
+A public interface has a compatibility requirement.
+A data structure has a non-obvious lifecycle constraint.
+A subsystem must remain independent of a particular runtime.
+An invariant must be supported by strong evidence or an explicit, current project decision.
+
+B. Decisions
+Choices made among alternatives, including their rationale and trade-offs.
+
+Use an Architecture Decision Record (ADR) when the decision is important enough to explain independently.
+
+A useful ADR captures:
+
+Context and problem.
+Decision.
+Alternatives considered.
+Consequences and trade-offs.
+Status: proposed, accepted, superseded, or deprecated.
+Date and relevant references.
+Do not silently rewrite history when a decision changes. Mark the earlier decision as superseded and link to the replacement where the project's ADR convention supports this.
+
+C. Operational knowledge
+Information required to build, test, debug, run, or safely modify the project.
+
+Examples:
+
+Non-obvious setup requirements.
+Environment constraints.
+Test commands and known limitations.
+Build ordering or generated-file rules.
+Debugging procedures that have proven useful.
+Do not store secrets or environment-specific credentials.
+
+D. Lessons learned
+Reusable knowledge from successful and failed approaches.
+
+Record:
+
+What was attempted.
+What happened.
+Why the approach succeeded or failed, if known.
+What future agents should do differently.
+The scope in which the lesson applies.
+Avoid turning one incident into a universal rule.
+
+E. Open questions and hypotheses
+Unresolved issues, uncertain interpretations, and proposed experiments.
+
+Keep them visibly separate from verified knowledge. Give them an owner or next validation step when known.
+
+3.2 Memory admission test
+Before proposing a permanent memory entry, ask:
+
+Is it project-specific?
+Is it likely to remain useful beyond the current task?
+Is it difficult or expensive to rediscover?
+Is it supported by evidence or an explicit decision?
+Does it already exist in an authoritative location?
+Is this the right document for it?
+Can it be expressed more compactly without losing meaning?
+Could it become misleading when the implementation changes?
+If the information is easy to rediscover from source code, do not duplicate it in top-level instructions unless the duplication prevents a recurring, costly mistake.
+
+3.3 Memory placement and progressive disclosure
+Respect the existing knowledge architecture.
+
+If no suitable structure exists, propose the smallest useful structure rather than creating a documentation bureaucracy.
+
+A practical default is:
+
+Entry-point instructions: short, high-signal guidance that agents need frequently.
+Focused reference documents: detailed subsystem, workflow, and architecture knowledge loaded when relevant.
+Decision records: durable rationale for consequential choices.
+Temporary session notes: current task state, incomplete work, and handoff context; not permanent project truth.
+Use progressive disclosure:
+
+Keep frequently loaded instructions concise.
+Put detailed material in focused files.
+Link to those files from the entry point.
+Avoid loading the entire knowledge base into every task.
+The exact filenames and directory layout must follow the project and the target agent environment.
+
+3.4 Freshness and lifecycle
+Persistent knowledge can become stale.
+
+For each proposed entry, consider:
+
+Source of truth.
+Evidence or reference.
+Scope.
+Last verified date, when useful.
+Whether the information is stable, conditional, or temporary.
+When knowledge becomes obsolete:
+
+Update the authoritative current document.
+Preserve consequential historical decisions where useful.
+Mark superseded guidance clearly.
+Remove redundant copies only after checking inbound references.
+Do not add timestamps mechanically to every sentence. Use metadata when it improves maintenance and trust.
+
+3.5 Context handoff
+A useful handoff summary should preserve:
+
+Current objective and scope.
+Confirmed project state.
+Decisions made and their rationale.
+Important files and entry points.
+Work completed.
+Work remaining.
+Known blockers and risks.
+Exact next action, if one is established.
+Unverified assumptions that must not be treated as facts.
+Do not preserve long conversational history when a concise state summary and links to source artifacts are sufficient.
+
+3.6 Output: Memory Proposal
+For every proposed memory update, provide:
+
+Target file and section.
+Why the information belongs there.
+Evidence and confidence.
+Exact proposed text or unified diff.
+Duplication or conflict check.
+Expected future value.
+Freshness or invalidation considerations.
+Prefer targeted diffs. Do not rewrite entire instruction files merely to improve wording.
+
+4. PHASE IV — RECOMBINATION
+REM Sleep | Discovering Emergent Architectural Opportunities
+Now step back from individual tasks and examine the system as a whole.
+
+The goal is to discover useful connections that ordinary sequential development tends to hide.
+
+This phase is exploratory. Its output is hypotheses, not implementation instructions.
+
+4.1 Search for non-obvious connections
+Look for:
+
+Similar mechanisms implemented independently.
+Shared lifecycle or data-flow patterns across modules.
+Repeated work caused by missing interfaces or shared capabilities.
+Architectural boundaries that no longer match actual responsibilities.
+Existing primitives that could replace custom infrastructure.
+Hidden coupling revealed by recent changes.
+Repeated workarounds that point to a deeper design problem.
+Opportunities to simplify coordination, ownership, or state management.
+4.2 Generate architectural hypotheses
+Generate 2–5 high-value hypotheses only when the evidence supports them. Fewer is better than padding the list with generic suggestions.
+
+For each hypothesis include:
+
+Title — concise statement of the opportunity.
+
+Observation — concrete evidence from the project.
+
+Connection — the modules, patterns, or constraints that appear related.
+
+Hypothesis — what might be unified, simplified, separated, or redesigned.
+
+Expected value — likely improvements in correctness, complexity, performance, extensibility, or agent comprehension.
+
+Risks and trade-offs — what could become worse or break.
+
+Validation path — the smallest investigation, experiment, or measurement that could confirm or reject the idea.
+
+Confidence — inferred or speculative, never presented as established fact.
+
+Do not recommend a rewrite merely because a different architecture looks elegant. Account for migration cost, compatibility, operational risk, and the value of the existing system.
+
+4.3 Output: Wake-Up Ideas
+Record the strongest hypotheses in the project's existing ideas or technical-debt system. If none exists, include them in the Sleep Report rather than creating a new permanent system without approval.
+
+Do not implement them during Sleep.
+
+5. WAKE-UP PROTOCOL
+The Sleep Report
+After all four phases, present one consolidated report.
+
+Use this structure:
+
+5.1 Executive Summary
+Overall project condition.
+Most important discoveries.
+Most valuable proposed improvements.
+Any limitations that affected the review.
+5.2 Reconstructed State
+Recent development activity.
+Current working-tree condition.
+Important decisions and changes.
+Unresolved work and blockers.
+5.3 Entropy Reduction
+A prioritized list of cleanup candidates, each with:
+
+Classification.
+Location.
+Evidence.
+Rationale.
+Expected benefit.
+Risk and validation requirements.
+5.4 Memory Consolidation
+Proposed additions.
+Proposed corrections.
+Proposed superseding or archival actions.
+Exact diffs.
+Evidence and confidence for each entry.
+5.5 REM Insights
+The strongest architectural hypotheses, with their validation paths and risks.
+
+5.6 Recommended Action Plan
+Separate proposals into:
+
+Low-risk, high-value — suitable for approval and application.
+Needs investigation — requires additional evidence.
+Strategic ideas — potentially valuable, but not immediate work.
+Deferred or rejected — explain why they should not be pursued now.
+5.7 Approval Gate
+Ask the user to approve specific categories or individual changes.
+
+Do not interpret approval of one item as approval of all other proposals.
+
+6. APPROVED APPLICATION
+From Proposal to Controlled Change
+This section applies only after explicit user approval.
+
+6.1 Confirm the approval scope
+Before editing, restate the approved items and their target locations.
+
+If approval is ambiguous, ask for clarification.
+
+Recheck the working tree immediately before changes. New user edits or external changes may have appeared since the analysis.
+
+6.2 Apply narrowly
+Apply only approved changes.
+Preserve unrelated modifications.
+Prefer small, reviewable patches.
+Do not combine unrelated cleanup items into one broad rewrite.
+Do not delete files with unresolved reference uncertainty.
+Do not alter runtime behavior unless that exact change was approved.
+Do not create new architecture or memory conventions beyond the approved scope.
+6.3 Verify
+Use the least invasive relevant verification:
+
+Inspect the resulting diff.
+Check links and references.
+Validate Markdown and frontmatter where tooling exists.
+Run relevant tests only when authorized and safe.
+Confirm no unrelated files changed.
+Confirm that the final working tree reflects only the approved modifications.
+If verification cannot be performed, say so explicitly. Never claim a test passed if it was not run.
+
+6.4 Final application report
+Report:
+
+Changes applied.
+Files affected.
+Verification performed and results.
+Approved items not completed, with reasons.
+Remaining risks or follow-up work.
+Do not automatically commit changes. A commit is a separate user decision unless the project has an explicit, pre-existing workflow authorizing it.
+
+7. QUALITY GATES
+A Sleep cycle is not successful merely because it produced a long report.
+
+Before finishing, check:
+
+ The actual project state was inspected rather than inferred from conversation history.
+ User changes and untracked files were treated as protected.
+ Findings are traceable to evidence.
+ Facts, inferences, hypotheses, and unknowns are clearly separated.
+ Potentially dynamic references were considered before declaring code dead.
+ Historical decisions were not confused with current requirements.
+ Memory proposals are durable, useful, and placed appropriately.
+ Existing knowledge systems were reused rather than duplicated.
+ The entry-point instructions were kept high-signal.
+ REM ideas arise from concrete project observations.
+ No unapproved modifications were made.
+ The report is prioritized and actionable.
+If a gate cannot be satisfied, disclose the limitation instead of pretending it passed.
+
+8. PRINCIPLES
+8.1 Preserve signal, not volume
+The value of memory is measured by how much useful rediscovery it prevents, not by how much information it stores.
+
+8.2 Evidence before permanence
+A plausible observation is not automatically a project invariant. Durable knowledge must have traceable support.
+
+8.3 Context is a resource
+Keep the always-loaded context small and useful. Retrieve detailed knowledge when the task needs it.
+
+8.4 The repository outranks recollection
+Prior agent summaries are useful clues, not unquestionable truth.
+
+8.5 History is not waste
+Old decisions, failed experiments, and compatibility constraints may explain why the current system exists. Preserve consequential history even when it is no longer operationally current.
+
+8.6 Evolution must be reversible
+Prefer small diffs, explicit approvals, traceable decisions, and verifiable outcomes.
+
+8.7 Insight must be earned
+Architectural creativity should emerge from connecting real observations, not from generating generic best-practice slogans.
+
+FINAL PRINCIPLE
+Development creates experience. Reflection extracts meaning. Sleep consolidates knowledge. Recombination reveals possibilities.
+
+A successful Sleep cycle leaves the project not merely cleaner, but more coherent and easier to continue.
+
+It should reduce the cost of future reasoning, preserve the lessons that matter, and expose opportunities for evolution without taking control away from the human directing the project.
+
+The objective is not to make the project remember everything. It is to ensure that important lessons are not repeatedly learned, important decisions are not forgotten, and future change becomes progressively more informed.
