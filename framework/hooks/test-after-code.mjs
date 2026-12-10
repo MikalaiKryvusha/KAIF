@@ -120,7 +120,9 @@ export function cleared(command, debt, rules) {
   const segments = segmentsOf(command).filter((s) => !rules.hygiene.some((r) => r.test(s)));
   const out = [];
   for (const [key, d] of Object.entries(debt)) {
-    const k = rules.kinds.find((x) => x.name === d.kind);
+    // Generic debts may predate the project's first test harness (#223).
+    const kind = d.kind === 'code' && !key.startsWith('deploy:') ? kindOf(key, rules) || d.kind : d.kind;
+    const k = rules.kinds.find((x) => x.name === kind);
     const hit = (seg) => (k && k.runs.length) ? k.runs.some((r) => r.test(seg)) : (!key.startsWith('deploy:') && runsFile(seg, key));
     if (segments.some(hit)) out.push(key);   // a deploy debt clears only by its kind's runs; a source file without runs — by running it
   }
@@ -319,6 +321,10 @@ if (argv[0] === '--selftest') {
     s = session(P); s.edit('game/Viewer.cs'); s.edit('src/Rules/Day.cs');
     s.sh('node tools/run-game.mjs --scene viewer');
     ok(!s.debt['game/Viewer.cs'] && s.debt['src/Rules/Day.cs'], 'a game run clears the game kind, not the engine');
+    const legacyDebt = { 'game/Viewer.cs': { kind: 'code', at: T }, 'src/Rules/Day.cs': { kind: 'code', at: T },
+      'deploy:deploy-pack.ps1': { kind: 'code', at: T } };
+    ok(cleared('node tools/run-game.mjs', legacyDebt, P).join() === 'game/Viewer.cs',
+      '#223: a configured harness clears only its matching old generic debt');
     s = session(P);
     ok(s.sh('pwsh deploy-pack.ps1 -DryRun') === null && /RUN it/.test(ctx(s.sh('pwsh deploy-pack.ps1 -Target live'))) && s.debt['deploy:deploy-pack.ps1']
       && s.debt['deploy:deploy-pack.ps1'].kind === 'game', 'a real deploy is debt of its kind; a dry run is not');

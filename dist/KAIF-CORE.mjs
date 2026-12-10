@@ -999,6 +999,131 @@ function deploySkillMirror(path, content) {
   else writeIfNew(path, content);
 }
 
+const CODEX_AGENT_DEFAULTS = {
+  enabled: true,
+  default_subagent_model: 'gpt-6.2-sol',
+  default_subagent_reasoning_effort: 'high',
+  max_concurrent_threads_per_session: 1,
+};
+
+// Find TOML statements without interpreting their values. Quoted and multiline values
+// and nested arrays/tables can contain text that looks like an [agents] section.
+function tomlStatements(text) {
+  const tokens = /"""(?:\\[\s\S]|"(?!"")|[^"\\])*"{3,5}|'''(?:'(?!'')|[^'])*'{3,5}|"(?:\\.|[^"\\\r\n])*"|'[^'\r\n]*'|#[^\r\n]*|\r\n|[\r\n]|[.[\]{}=,]|[^\s.[\]{}=,"'#]+/g;
+  const statements = [];
+  let items = [], depth = 0;
+  for (const token of text.matchAll(tokens)) {
+    const word = token[0];
+    if (word.startsWith('#')) continue;
+    if (/^[\r\n]/.test(word)) {
+      if (!depth && items.length) { statements.push(items); items = []; }
+      continue;
+    }
+    if (word === '{' || word === '[') depth++;
+    if (word === '}' || word === ']') depth--;
+    if (depth < 0) return null;
+    items.push({ word, at: token.index });
+  }
+  if (depth) return null;
+  if (items.length) statements.push(items);
+  return statements;
+}
+
+function tomlKey(tokens) {
+  return tokens.filter(token => token.word !== '.').map(({ word }) => {
+    if (word.startsWith("'")) return word.slice(1, -1);
+    if (!word.startsWith('"')) return word;
+    return word.slice(1, -1).replace(/\\(?:u([\da-f]{4})|U([\da-f]{8})|(["\\]))/gi,
+      (match, short, long, literal) => literal ?? String.fromCodePoint(parseInt(short || long, 16)));
+  });
+}
+
+function codexAgentDefaults(text) {
+  const statements = tomlStatements(text);
+  if (!statements) return null;
+  const configured = new Set();
+  let section = [], header = null, dotted = false, inline = null;
+  for (const tokens of statements) {
+    const words = tokens.map(token => token.word);
+    if (words[0] === '[') {
+      const array = words[1] === '[';
+      section = tomlKey(tokens.slice(array ? 2 : 1, array ? -2 : -1));
+      if (section.join('.') === 'agents') {
+        if (array || header || dotted || inline) return null;
+        header = tokens.at(-1);
+      }
+      continue;
+    }
+    const equals = words.indexOf('=');
+    if (equals < 0) return null;
+    const key = tomlKey(tokens.slice(0, equals));
+    if (section.length === 1 && section[0] === 'agents') configured.add(key[0]);
+    if (section.length || key[0] !== 'agents') continue;
+    if (key.length > 1) {
+      dotted = true;
+      configured.add(key[1]);
+    } else {
+      inline = tokens.slice(equals + 1);
+      if (inline[0]?.word !== '{' || inline.at(-1)?.word !== '}') return null;
+      let start = 1, depth = 0;
+      for (let i = 1; i < inline.length - 1; i++) {
+        const { word } = inline[i];
+        if (!depth && word === '=') configured.add(tomlKey(inline.slice(start, i))[0]);
+        if (!depth && word === ',') start = i + 1;
+        if (word === '{' || word === '[') depth++;
+        if (word === '}' || word === ']') depth--;
+      }
+    }
+  }
+  // Codex accepts max_threads as the legacy spelling. Keep either spelling already chosen by the project.
+  if (configured.has('max_threads')) configured.add('max_concurrent_threads_per_session');
+  const additions = Object.entries(CODEX_AGENT_DEFAULTS).filter(([key]) => !configured.has(key))
+    .map(([key, value]) => (dotted ? 'agents.' : '') + key + ' = ' + JSON.stringify(value));
+  if (!additions.length) return text;
+  if (inline) {
+    const end = inline.at(-1).at;
+    const separator = inline.length === 2 || inline.at(-2).word === ',' ? ' ' : ', ';
+    return text.slice(0, end) + separator + additions.join(', ') + ' ' + text.slice(end);
+  }
+  const eol = text.match(/\r?\n/)?.[0] || '\n';
+  const rows = additions.join(eol) + eol;
+  if (header) {
+    const end = text.indexOf('\n', header.at);
+    if (end < 0) return text + eol + rows;
+    return text.slice(0, end + 1) + rows + text.slice(end + 1);
+  }
+  if (dotted) {
+    const bom = text.charCodeAt(0) === 0xFEFF ? 1 : 0;
+    return text.slice(0, bom) + rows + text.slice(bom);
+  }
+  return text + (text && !text.endsWith('\n') ? eol : '') + (text ? eol : '') + '[agents]' + eol + rows;
+}
+
+function seedCodexAgentDefaults(agents) {
+  if (!agents.includes('codex')) return;
+  const path = '.codex/config.toml', directory = dirname(path);
+  const tmp = path + '.' + process.pid + '.tmp';
+  try {
+    const entry = lstatSync(path, { throwIfNoEntry: false });
+    if (lstatSync(directory, { throwIfNoEntry: false })?.isSymbolicLink() || entry && !entry.isFile())
+      throw new Error('the project owns a link or a non-file config');
+    const before = entry ? readFileSync(path, 'utf8') : '';
+    const next = codexAgentDefaults(before);
+    if (next === null) throw new Error('the existing TOML could not be merged safely');
+    if (next === before) return;
+    mkdirSync(directory, { recursive: true });
+    try {
+      writeFileSync(tmp, next, { flag: 'wx' });
+      if (entry ? !existsSync(path) || readFileSync(path, 'utf8') !== before : existsSync(path))
+        throw new Error('the existing config changed during installation; retry with kaif-core sync');
+      renameSync(tmp, path);
+    } finally { rmSync(tmp, { force: true }); }
+    log('+ added missing Codex agent defaults in ' + path);
+  } catch (error) {
+    console.error('⚠ ' + path + ' kept: ' + error.message);
+  }
+}
+
 function deployAgentSystems(skillFiles, refFiles) {
   const names = skillFiles.map((f) => skillName(f.path));
   const copies = { 'claude-code': '.claude/skills', codex: '.agents/skills', 'kimi-code': '.kimi-code/skills', 'grok-build': '.grok/skills', cline: '.cline/skills' };
@@ -1015,6 +1140,7 @@ function deployAgentSystems(skillFiles, refFiles) {
   }
   if (AGENTS.includes('cline')) writeIfNew('.clinerules/kaif.md', CONTEXT_POINTER);
   if (AGENTS.includes('claude-code')) writeIfNew('CLAUDE.md', CONTEXT_POINTER);
+  seedCodexAgentDefaults(AGENTS);
   writeIfNew('AGENTS.md', contextPointer()); // universal fallback, with Kimi's explicit skill syntax on a Kimi-only install
 }
 
@@ -1358,7 +1484,7 @@ function writeAdaptationTask(unresolvedLive, translated, meta, values = {}) {
   if (AGENTS.includes('codex')) items.push(codexWireItem());
   if (wantsKimiHooks()) items.push(kimiWireItem());   // KA2 (2.10): Kimi Code set up on this machine
   items.push(['field-report', `MANDATORY field install report (the framework's feedback loop — written even when the install went smoothly): create \`reports/KAIF_UPDATES/<PROJECT>_KAIF_${meta.version}_INSTALL_REPORT.md\`, strictly in English, terse. Sections (genre canon: reports/README.md): 1. Chronology with numbers · 2. Friction and rakes (verbatim evidence; an explicit framework defect/improvement also gets its own ticket — skill /report-bug, templates A/B) · 3. What confused a cold agent (top 3) · 4. Final state and judge verdict (run a /fable-judge pass over the install; every number is a command's output).${fieldReportDelivery()}`]);
-  items.push(['verify', 'Run `node .kaif/kaif-core.mjs verify-final` — it checks these checkpoints and self-cleans the installer. Then commit `chore: deploy KAIF`.']);
+  items.push(['verify', 'Run `node .kaif/kaif-core.mjs checkpoint verify`, then `node .kaif/kaif-core.mjs verify-final`. The latter checks all checkpoints and self-cleans the installer. Then commit `chore: deploy KAIF`.']);
 
   const lines = [
     '# KAIF adaptation task — the final (and only) cognitive step',
@@ -1373,7 +1499,7 @@ function writeAdaptationTask(unresolvedLive, translated, meta, values = {}) {
     '> only the files an item names. Do NOT edit THIS file at all — record each finished item by running',
     '> the command shown next to it; the machinery appends the checkpoint for you.',
     '',
-    ...items.map(([id, text]) => `- **${id}** — ${text}\n  When done, run: \`node .kaif/kaif-core.mjs checkpoint ${id}\``),
+    ...items.map(([id, text]) => `- **${id}** — ${text}` + (id === 'verify' ? '' : `\n  When done, run: \`node .kaif/kaif-core.mjs checkpoint ${id}\``)),
     '',
     `Install parameters: version ${meta.version} · lang ${LANG} · mode ${MODE} · agents ${AGENTS.join(',')}`,
     '',
@@ -3704,6 +3830,8 @@ async function cmdUpdateVerify() {
   // UT2 (2.9, criterion 17; origin ticket #120): the same two-author route — an update run by the previous core left its pointers as
   // they were; this core brings the untouched ones up and refuses while an edited one lacks the resume rule, naming file and line
   const ptr = syncPointers();
+  // The outgoing core may have performed the update. Apply settings this core introduced.
+  seedCodexAgentDefaults(readJson(KAIF_JSON).agents || []);
   if (ptr.needRule.length) die(`update-verify REFUSED — ${POINTER_RULE_HINT(ptr.needRule)}; then re-run \`node .kaif/kaif-core.mjs update-verify\``);
   runFinalGates(UPDATE_TASK, 'KAIF-UPDATE', 'update-verify');
   moduleAudit();
@@ -4646,6 +4774,7 @@ function cmdCheck() {
 async function cmdSync() {
   await ensureCanonicalSkills();
   const { synced, linked, failed } = resyncCopies();
+  seedCodexAgentDefaults(readJson(KAIF_JSON).agents || []);
   log(`${failed ? '⚠' : '✅'} sync done — mirrors written ${synced}, linked copies kept ${linked}, write failures ${failed}`);
 }
 

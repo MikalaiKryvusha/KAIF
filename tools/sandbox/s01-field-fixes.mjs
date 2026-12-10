@@ -842,5 +842,44 @@ if (oldBundle16 && oldCore16) {
   }
 }
 
+// KAIF 2.11: Codex settings are seeded as defaults, including when a project has hand-written TOML.
+{
+  const project = join(ROOT, 'codex-agent-defaults');
+  mkdirSync(project);
+  const install = spawnSync(process.execPath, [join(REPO, 'framework', 'installer', 'KAIF-LOADER.mjs'),
+    '--source', DIST, '--agents', 'codex'], { cwd: project, encoding: 'utf8' });
+  ok(install.status === 0, 'Codex defaults: install succeeds', (install.stderr || install.stdout).slice(-1800));
+  if (install.status === 0) {
+    const config = join(project, '.codex/config.toml');
+    const installed = readFileSync(config, 'utf8');
+    ok(installed.includes('[agents]') && installed.includes('default_subagent_model = "gpt-6.2-sol"')
+      && installed.includes('default_subagent_reasoning_effort = "high"') && installed.includes('max_concurrent_threads_per_session = 1'),
+      'Codex defaults: first install provides project settings');
+    const adaptation = readFileSync(join(project, 'KAIF_ADAPTATION_TASK.md'), 'utf8').split('\n').find(line => line.startsWith('- **verify**'));
+    ok(/checkpoint verify.*verify-final/.test(adaptation), '#215: checkpoint verify precedes verify-final in the install task item');
+    const shapes = [
+      ['header + string with a decoy', "note = '''\r\n[agents]\r\nignored\r\n'''\r\n[agents] # ours\r\nenabled = false\r\nmax_threads = 2\r\n[features]\r\nvoice = false\r\n",
+        ['[agents] # ours\r\ndefault_subagent_model = "gpt-6.2-sol"\r\n', 'enabled = false\r\nmax_threads = 2\r\n[features]'], 'max_concurrent_threads_per_session'],
+      ['dotted', 'agents.enabled = false\n[features]\nvoice = false\n',
+        ['agents.default_subagent_model = "gpt-6.2-sol"', 'agents.enabled = false\n[features]'], '[agents]'],
+      ['inline', 'agents = { enabled = false, max_threads = 2 } # local\n[features]\nvoice = false\n',
+        ['agents = { enabled = false, max_threads = 2 ', 'default_subagent_reasoning_effort = "high"', '} # local\n[features]'], '[agents]'],
+    ];
+    for (const [label, original, expected, absent] of shapes) {
+      writeFileSync(config, original);
+      must(run, project, 'sync');
+      const merged = readFileSync(config, 'utf8');
+      must(run, project, 'sync');
+      ok(expected.every(text => merged.includes(text)) && !merged.includes(absent) && readFileSync(config, 'utf8') === merged,
+        `Codex defaults: ${label} preserves explicit values, formatting and repeatability`);
+    }
+    const other = join(ROOT, 'codex-agent-defaults-claude');
+    mkdirSync(other);
+    const claude = spawnSync(process.execPath, [join(REPO, 'framework', 'installer', 'KAIF-LOADER.mjs'),
+      '--source', DIST, '--agents', 'claude-code'], { cwd: other, encoding: 'utf8' });
+    ok(claude.status === 0 && !existsSync(join(other, '.codex/config.toml')), 'Codex defaults: a Claude-only install leaves Codex settings absent');
+  }
+}
+
 console.log(`\n${failures ? '❌ ПРОВАЛОВ: ' + failures : '✅ все песочницы зелёные'}`);
 process.exit(failures ? 1 : 0);

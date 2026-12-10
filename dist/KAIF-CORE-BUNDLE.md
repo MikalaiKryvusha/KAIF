@@ -9,7 +9,7 @@
   "version": "2.10",
   "released": "2026-12-05",
   "build": {
-    "sourceTree": "4bf00cb8b0daaaa3592b4d8d62c4abeb25602cc5cebff30fd1ef5f347252df44",
+    "sourceTree": "857980e9770de7bcba5dbfd3e3ce5a86590251f71b7791f05ad2bee3eeec0c25",
     "prerelease": null
   },
   "templateNotes": [
@@ -22627,6 +22627,13 @@ function projectRoot(cwd) {
 // by a colon, "Summary: ..." in that language \u2014 is prose, not an order. The verbs: run \u00b7 do \u00b7 execute \u00b7 start and the Russian
 // "execute \u00b7 launch \u00b7 do \u00b7 begin" (Unicode escapes, same invariant). An English "resume:" keeps firing \u2014 the boundary is the noun.
 const LEADING_RESUME = /^\s*(?:(?:run|do|execute|start|\u0432\u044b\u043f\u043e\u043b\u043d\u0438|\u0437\u0430\u043f\u0443\u0441\u0442\u0438|\u0441\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0447\u043d\u0438)\s+)?\/?(?:resume|\u0440\u0435\u0437\u044e\u043c[\u0430-\u044f\u0451]*(?![\p{L}\p{N}_])(?!\s*:))(?![\p{L}\p{N}_])/iu;
+// #222: an explicit cancellation can follow the name. A negative instruction with
+// its own object ("do not run tests") still belongs to the task below the command.
+const CANCEL_RESUME = /^[^\S\r\n]*[:,-]?[^\S\r\n]*(?:don't|don\u2019t|do[ \t]+not|cancel|stop|\u043e\u0442\u043c\u0435\u043d\u0430|\u043d\u0435[ \t]+(?:\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0434\u043e|\u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0439|\u0432\u044b\u043f\u043e\u043b\u043d\u044f\u0439))(?:[ \t]+\/?resume)?[ \t]*(?:[.!?,…]|[\r\n]|$)/iu;
+function wantsResume(prompt) {
+  const command = LEADING_RESUME.exec(prompt);
+  return command !== null && !CANCEL_RESUME.test(prompt.slice(command[0].length));
+}
 // The owner's word mid-turn (2.8, epic OW, OW2; AGENT_GUIDE.md \u2192 "The owner's word mid-turn"): a message that OPENS with "stop"
 // (or its Russian word) is an order to stop \u2014 obeyed even in doubt of its author, the price is asymmetric. An AMPLIFIER of the canon
 // rule, never its base: whether this event fires for a message typed MID-TURN is observed on one system and promised by none
@@ -22673,7 +22680,7 @@ try {
       `stop costs a minute, an ignored real one costs the owner's trust.`;
     const payload = (ENVELOPES[shape] || ENVELOPES.claude)(order, 'UserPromptSubmit');
     if (order.length <= OUTPUT_CAP) process.stdout.write(shape === 'kimi' ? payload : JSON.stringify(payload));
-  } else if (prompt !== null && LEADING_RESUME.test(prompt)) {
+  } else if (prompt !== null && wantsResume(prompt)) {
     const order =
       `KAIF: the owner's message OPENS with the word "resume" — that is an ORDER, not a topic ` +
       `(AGENT_GUIDE.md → "A leading skill word is an order"; the owner's word: "if I write it, I REQUIRE ` +
@@ -24357,7 +24364,9 @@ export function cleared(command, debt, rules) {
   const segments = segmentsOf(command).filter((s) => !rules.hygiene.some((r) => r.test(s)));
   const out = [];
   for (const [key, d] of Object.entries(debt)) {
-    const k = rules.kinds.find((x) => x.name === d.kind);
+    // Generic debts may predate the project's first test harness (#223).
+    const kind = d.kind === 'code' && !key.startsWith('deploy:') ? kindOf(key, rules) || d.kind : d.kind;
+    const k = rules.kinds.find((x) => x.name === kind);
     const hit = (seg) => (k && k.runs.length) ? k.runs.some((r) => r.test(seg)) : (!key.startsWith('deploy:') && runsFile(seg, key));
     if (segments.some(hit)) out.push(key);   // a deploy debt clears only by its kind's runs; a source file without runs — by running it
   }
@@ -24556,6 +24565,10 @@ if (argv[0] === '--selftest') {
     s = session(P); s.edit('game/Viewer.cs'); s.edit('src/Rules/Day.cs');
     s.sh('node tools/run-game.mjs --scene viewer');
     ok(!s.debt['game/Viewer.cs'] && s.debt['src/Rules/Day.cs'], 'a game run clears the game kind, not the engine');
+    const legacyDebt = { 'game/Viewer.cs': { kind: 'code', at: T }, 'src/Rules/Day.cs': { kind: 'code', at: T },
+      'deploy:deploy-pack.ps1': { kind: 'code', at: T } };
+    ok(cleared('node tools/run-game.mjs', legacyDebt, P).join() === 'game/Viewer.cs',
+      '#223: a configured harness clears only its matching old generic debt');
     s = session(P);
     ok(s.sh('pwsh deploy-pack.ps1 -DryRun') === null && /RUN it/.test(ctx(s.sh('pwsh deploy-pack.ps1 -Target live'))) && s.debt['deploy:deploy-pack.ps1']
       && s.debt['deploy:deploy-pack.ps1'].kind === 'game', 'a real deploy is debt of its kind; a dry run is not');

@@ -311,6 +311,10 @@ const isResumeOrder = (o) => {
 ok(isResumeOrder(resumeHook('resume\nделаем эпик LP')), 's14 resume-word: «resume» первым словом, задача ниже — приказ исполнить /resume целиком (под капом)');
 ok(isResumeOrder(resumeHook('Резюм. Продолжаем версию 2.7')), 's14 resume-word: «Резюм.» первым словом (кириллица, регистр, точка) — приказ');
 ok(isResumeOrder(resumeHook('/resume')), 's14 resume-word: «/resume» — приказ');
+for (const prompt of ['resume не делай', 'resume не надо', '/resume отмена', "resume don't", 'resume do not']) {
+  ok(resumeHook(prompt) === '', `s14 #222: явная отмена ${prompt} не даёт приказа`);
+}
+ok(isResumeOrder(resumeHook('resume\nDo not run the suite yet')), 's14 #222: отрицание внутри задачи сохраняет явную команду входа');
 ok(resumeHook('делаем эпик LP') === '', 's14 resume-word: промпт без слова — ТИШИНА', resumeHook('делаем эпик LP').slice(0, 120));
 ok(resumeHook('продолжай читать resume.log и скажи, что видишь') === '', 's14 resume-word: слово не первым (проза, граница пинка) — ТИШИНА');
 ok(resumeHook(undefined) === '', 's14 resume-word: событие без поля prompt — ТИШИНА (предикат по тексту не угадывается)');
