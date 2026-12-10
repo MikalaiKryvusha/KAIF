@@ -234,6 +234,14 @@ writeFileSync(join(DIST, 'KAIF-CORE.mjs'), coreSrc);
 // self-check enforces the codename line): add THIS release's entry every time — stale notes
 // were the single most-reported field defect (bug 10: six of eight 1.6 reports misled).
 const TEMPLATE_NOTES_BY_VERSION = {
+  '2.11': [
+    'Release title: KAIF 2.11',
+    'CODEX: test debt stays in the agent context. Outstanding debt survives Stop and can prompt the agent once in the next active turn. Matching runs remove the corresponding entries. Existing hook registrations keep their current definitions. Codex project configuration adds missing defaults for Sol, high reasoning effort and one spawned thread, while preserving explicit values.',
+    'CLAUDE CODE: the first measured 75% silences the hourly refresh timer for that session. When your own hook owns closure, set contextWindow.claudePolicy to "project" in .kaif/kaif.json. The shipped hook then records measurement and liveness.',
+    'AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.',
+    'SKILLS: sleep-project-consolidation produces one report and applies specific approved changes. russian-writing loads the two included Russian references on an explicit language or style request. Both skills ship with their local resources.',
+    'FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.',
+  ],
   '1.5': [
     'fable family vendored: /fable-method, /fable-loop, /fable-judge, /fable-domain (execution discipline; judge pass MANDATORY in the loops and /release)',
     'NEW key doc TESTING_FRAMEWORK.md: the 7 testing principles + [NOT-TESTED]/[TESTED: …] trust markers (false [TESTED] is a judge-hunted fraud)',

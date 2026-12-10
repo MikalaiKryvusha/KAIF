@@ -15,7 +15,7 @@
 </p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-FF1A8C.svg?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-2.10-FF1A8C.svg?style=flat-square)](https://github.com/MikalaiKryvusha/KAIF/releases)
+[![Version](https://img.shields.io/badge/Version-2.11-FF1A8C.svg?style=flat-square)](https://github.com/MikalaiKryvusha/KAIF/releases)
 [![Thin install](https://img.shields.io/badge/Install-thin%2C%20by%20machinery-3DDC84.svg?style=flat-square)](KAIF.md)
 [![Contours](https://img.shields.io/badge/Contours-9-8E44AD.svg?style=flat-square)](PROJECT_ARCHITECTURE_INTERNAL_MAP.md)
 [![Principles](https://img.shields.io/badge/Principles-16-2C7BE5.svg?style=flat-square)](PHILOSOPHY.md)
@@ -26,17 +26,17 @@
 
 **KAIF — Krinik AI Framework — a context-resilient, fundamental strategic-operational methodological framework for AI agents: resilience to context loss and discipline of autonomy.**
 
-KAIF 2.10 focuses on **Codex in VS Code on Windows**. Open a chat with `$resume` to read the project rules and pick up the previous handover. Work on a particular part of the project starts with the notes for that area.
+KAIF 2.11 focuses on **Codex in VS Code on Windows**. Open a chat with `$resume` to read the project rules and pick up the previous handover. Use `$autoloop` for approved work through a queue or until a named time.
 
-<a href="reports/RELEASE_NOTES_2.10.md">Release notes</a> · [Download releases](https://github.com/MikalaiKryvusha/KAIF/releases)
+<a href="reports/RELEASE_NOTES_2.11.md">Release notes</a> · [Download releases](https://github.com/MikalaiKryvusha/KAIF/releases)
 
 The context monitor reserves time for a handover. The next chat starts from the project's records. Automatic compaction consumes tokens, and a request before the handover is a context-control incident.
 
 <p align="center">
-  <img src="assets/kaif-2.10-release-en.webp" alt="KAIF 2.10 — Confronted KAIF. Codex, chat handover, work-area notes, and review of project-specific rules." width="840">
+  <img src="assets/kaif-2.11-release-en.webp" alt="KAIF 2.11. Quiet test reminders, one autonomous procedure and two new skills." width="840">
 </p>
 
-<p align="center"><strong>Version 2.10 — Confronted KAIF</strong> · 2026-12-05</p>
+<p align="center"><strong>Version 2.11</strong> · 2026-12-10</p>
 
 > KAIF has become a team. A team of AI agents, each taking on the role of an expert professional,
 > builds your project on the git worktree technology. In several VS Code windows at once, like a
@@ -338,7 +338,7 @@ science · design · business; a new sphere is authored at deploy time from the 
 
 ### 7.2. Agent systems
 
-**Codex for VS Code on Windows** is the primary target of KAIF 2.10. Codex discovers project skills in `.agents/skills/` and calls them with `$<name>`. Installation and update register 18 project hooks when no work areas are configured. Select the workspace spelling approved in Codex if drive-letter case makes the same folder appear with different trust states.
+**Codex for VS Code on Windows** is the primary target of KAIF 2.11. Codex discovers project skills in `.agents/skills/` and calls them with `$<name>`. Installation and update register 18 project hooks when no work areas are configured. Select the workspace spelling approved in Codex if drive-letter case makes the same folder appear with different trust states.
 
 The installer also prepares skill copies for Claude Code, Kimi Code, Grok Build, Cline, and Zoo Code. A universal `AGENTS.md` provides instructions for clients that use it. The Kimi Code adapter is WIP and development is paused. A long Kimi chat can compact before its handover is complete.
 
@@ -379,6 +379,7 @@ Table 5 — Versions
 | v2.8 | Noble KAIF | 2026-09-26 | KAIF becomes lighter and hears the owner: the agent answers the owner's word while it works and keeps working, the owner's answered decisions come before the plan, the owner's question page saves answers one at a time, the update loses nothing silently, the scanners see the project as git sees it, the canon keeps every rule and hands the stories behind its rules to the reference `KAIF_REFERENCE.md`, and a tester's bug report gets a required shape, with "not reproduced" written only after a hunt of at least three variants. |
 | v2.9 | Distilled KAIF | 2026-10-16 | A new version's delivery is wired and accepted at once: the install and update tasks wire the reminders themselves, the rule changes of a release are accepted without an interview; the agent answers a message the owner writes while it works in the chat at once and goes on with the work it started. The update names the places of the project that refer to removed skills and hooks, brings the pointers of the other agent systems up to date and, in an update across several versions, marks the project's own edits. The owner's question page behaves as he expects; a question to the owner is short; to a question under the word `resume` the agent answers and starts no work beyond it; the attribution linter keeps the owner's private files out of a shared commit; for git one command does one action. |
 | v2.10 | Confronted KAIF | 2026-12-05 | Codex for VS Code on Windows, measured chat handover, work-area knowledge, and owner review of conflicting local rules. |
+| v2.11 | KAIF 2.11 | 2026-12-10 | Quiet Codex test reminders, project agent defaults, a shared autonomy procedure, and new skills for consolidation and Russian writing. |
 
 ### 8.2. Repository layout
 
@@ -458,7 +459,7 @@ Use it, copy it, modify it, ship it — including on the framework's own project
 </p>
 
 [![Лицензия: MIT](https://img.shields.io/badge/Лицензия-MIT-FF1A8C.svg?style=flat-square)](LICENSE)
-[![Версия](https://img.shields.io/badge/Версия-2.10-FF1A8C.svg?style=flat-square)](https://github.com/MikalaiKryvusha/KAIF/releases)
+[![Версия](https://img.shields.io/badge/Версия-2.11-FF1A8C.svg?style=flat-square)](https://github.com/MikalaiKryvusha/KAIF/releases)
 [![Тонкая установка](https://img.shields.io/badge/Установка-тонкая%2C%20машинерией-3DDC84.svg?style=flat-square)](KAIF.md)
 [![Контуры](https://img.shields.io/badge/Контуров-9-8E44AD.svg?style=flat-square)](PROJECT_ARCHITECTURE_INTERNAL_MAP.md)
 [![Принципы](https://img.shields.io/badge/Принципов-16-2C7BE5.svg?style=flat-square)](PHILOSOPHY.md)
@@ -469,17 +470,17 @@ Use it, copy it, modify it, ship it — including on the framework's own project
 
 **КАИФ — Криник АИ Фреймворк — контекстоустойчивый фундаментальный стратегическо-операционный методологический фреймворк для ИИ-агентов: устойчивость к потере контекста и дисциплина автономности.**
 
-Основная система версии 2.10 — **Codex в VS Code на Windows**. Команда `$resume` возвращает агенту правила проекта и эстафету прошлого чата. Когда агент берётся за конкретную часть проекта, он обращается к заметкам по этому направлению.
+Основная система версии 2.11 — **Codex в VS Code на Windows**. Команда `$resume` возвращает агенту правила проекта и эстафету прошлого чата. Команда `$autoloop` запускает согласованную очередь задач до её конца или до заданного времени.
 
-<a href="reports/RELEASE_NOTES_2.10.md">Изменения версии</a> · [Скачать выпуски](https://github.com/MikalaiKryvusha/KAIF/releases)
+<a href="reports/RELEASE_NOTES_2.11.md">Изменения версии</a> · [Скачать выпуски](https://github.com/MikalaiKryvusha/KAIF/releases)
 
 Контроль окна оставляет время на эстафету. Новый чат начинает работу с записей проекта. Автосжатие расходует токены, и его запрос до передачи дел означает сбой управления окном.
 
 <p align="center">
-  <img src="assets/kaif-2.10-release-ru.webp" alt="KAIF 2.10 — Confronted KAIF. Codex, эстафета между чатами, знания по направлениям и согласование местных правил." width="840">
+  <img src="assets/kaif-2.11-release-ru.webp" alt="KAIF 2.11. Тихие напоминания о тестах, общий автономный цикл и два новых навыка." width="840">
 </p>
 
-<p align="center"><strong>Версия 2.10 — Confronted KAIF</strong> · 05.12.2026</p>
+<p align="center"><strong>Версия 2.11</strong> · 10.12.2026</p>
 
 > KAIF стал командным. Команда ИИ-агентов, каждый из которых принимает на себя роль
 > профессионала-эксперта, разрабатывает ваш проект по технологии git worktree. В нескольких окнах
@@ -780,7 +781,7 @@ origin и удаление делают свои навыки — попроси
 
 ### 7.2. Агентские системы
 
-**Codex для VS Code на Windows** является основной системой KAIF 2.10. Codex читает навыки в `.agents/skills/` и вызывает их через `$<имя>`. Для проекта без зарегистрированных направлений установка и обновление добавляют 18 обработчиков. Если доверие на Windows различается для двух написаний одного пути, откройте папку в том написании, которое вы одобрили в Codex.
+**Codex для VS Code на Windows** является основной системой KAIF 2.11. Codex читает навыки в `.agents/skills/` и вызывает их через `$<имя>`. Для проекта без зарегистрированных направлений установка и обновление добавляют 18 обработчиков. Если доверие на Windows различается для двух написаний одного пути, откройте папку в том написании, которое вы одобрили в Codex.
 
 Установщик также создаёт копии навыков для Claude Code, Kimi Code, Grok Build, Cline и Zoo Code. Для систем, которые читают `AGENTS.md`, предусмотрен общий файл инструкций. Адаптер Kimi Code находится в состоянии WIP, работа над ним приостановлена. Длинный чат Kimi может сжаться до передачи эстафеты.
 
@@ -821,6 +822,7 @@ KAIF поддерживает английскую и русскую локал�
 | v2.8 | Noble KAIF | 26.09.2026 | KAIF становится легче и слышит владельца: агент отвечает на слово владельца, пока работает, и работает дальше; отвеченные решения владельца идут раньше плана; страница вопросов владельца записывает ответы по одному; обновление ничего не теряет молча; сканеры видят проект так, как его видит git; канон держит каждое правило, истории правил переехали в пояснительную записку `KAIF_REFERENCE.md`; баг-репорт тестировщика получил обязательную форму, и «не воспроизвелось» пишется только после охоты за шагами. |
 | v2.9 | Distilled KAIF | 16.10.2026 | Поставка новой версии подключается и принимается сразу: задания установки и обновления сами подключают напоминания, правила новой версии принимаются без интервью; на сообщение владельца, написанное посреди работы, агент сразу отвечает в чате и продолжает начатую работу. Обновление называет места проекта, которые ссылаются на удалённые навыки и хуки, обновляет указатели других агентских систем и при обновлении через несколько версий помечает собственные правки проекта. Страница вопросов ведёт себя так, как ждёт владелец; вопрос владельцу короткий; на вопрос под словом `resume` агент отвечает и работу сверх ответа не начинает; линтер авторства не уносит личные файлы владельца в общий коммит; для git одна команда делает одно действие. |
 | v2.10 | Confronted KAIF | 05.12.2026 | Codex для VS Code на Windows, передача работы между чатами по замеру окна, знания по направлениям и согласование конфликтующих местных правил. |
+| v2.11 | KAIF 2.11 | 10.12.2026 | Тихие тестовые напоминания Codex, настройки субагентов, общий автономный цикл, навыки консолидации знаний и чистого русского языка. |
 
 ### 8.2. Структура репозитория
 

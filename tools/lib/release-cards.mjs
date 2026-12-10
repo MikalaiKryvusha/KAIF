@@ -69,7 +69,7 @@ export async function buildReleaseCards(args) {
     return;
   }
   const version = readJson(join(root, 'version.json'));
-  if (!Number.isInteger(version.major) || !Number.isInteger(version.minor) || typeof version.codename !== 'string' || !version.codename.trim())
+  if (!Number.isInteger(version.major) || !Number.isInteger(version.minor) || typeof version.codename !== 'string')
     throw new Error('version.json must provide major, minor and codename');
   const series = `${version.major}.${version.minor}`;
   const config = readJson(join(layoutDir, `${series}.json`));
@@ -84,7 +84,7 @@ export async function buildReleaseCards(args) {
     for (const lang of ['en', 'ru']) {
       const locale = config[lang];
       if (!locale?.platforms?.length || !locale.highlights?.length) throw new Error(`Missing platforms or highlights for ${lang}`);
-      const content = { ...locale, title: `KAIF ${series}`, edition: version.codename, origin };
+      const content = { ...locale, title: `KAIF ${series}`, edition: version.codename.trim() || locale.edition || version.name, origin };
       const png = await render(page, html, { width: 1600, height: 900, format: 'landscape', content, lang, medallion });
       const webp = execFileSync('magick', ['png:-', '-quality', '91', 'webp:-'], { input: png, maxBuffer: 16 * 1024 * 1024 });
       rendered.push({ file: join(root, 'assets', `kaif-${series}-release-${lang}.webp`), bytes: webp });

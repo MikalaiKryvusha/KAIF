@@ -1,0 +1,25 @@
+{
+  "medallion": "assets/kaif-release-medallion.webp",
+  "en": {
+    "edition": "Krinik AI Framework",
+    "kicker": "New release",
+    "heading": "What’s new",
+    "adapted": "Adapted for",
+    "platforms": [
+      ["Codex", "VS Code · Windows"],
+      ["Claude Code", "Context tools"]
+    ],
+    "highlights": ["Quiet test reminders", "Agent defaults for Codex", "One autonomous procedure", "Project consolidation", "Polished Russian on request", "One Claude closure monitor"]
+  },
+  "ru": {
+    "edition": "Криник АИ Фреймворк",
+    "kicker": "Новый релиз",
+    "heading": "Что нового",
+    "adapted": "Поддержка",
+    "platforms": [
+      ["Codex", "VS Code · Windows"],
+      ["Claude Code", "Контроль окна"]
+    ],
+    "highlights": ["Тихие напоминания о тестах", "Настройки субагентов Codex", "Общий автономный цикл", "Консолидация знаний", "Чистый русский по запросу", "Один монитор Claude"]
+  }
+}

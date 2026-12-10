@@ -1,7 +1,7 @@
 {
   "framework": "KAIF",
-  "version": "2.10",
-  "released": "2026-12-05",
+  "version": "2.11",
+  "released": "2026-12-10",
   "moduleCount": 845,
   "files": {
     "AGENT_GUIDE.md": [
