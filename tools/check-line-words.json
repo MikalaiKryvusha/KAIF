@@ -2,6 +2,7 @@
   "_note": "Guard 5u (tools/check-framework.mjs, 2.9 epic UT step UT5): every line `check` prints opening with ⚠ / ✖ / ℹ, and every refusal it prints through die() — in the functions of `printers` of framework/installer/KAIF-CORE.mjs — must match a pair: `line` is a fixed fragment of the printed literal, `word` names its axis and must stand in the `check` entry of framework/KAIF_REFERENCE.md §10.7. A new line of `check` → a pair here AND the word in that entry. Read also by tools/sandbox/probes/ut5-field-check-lines.mjs.",
   "printers": ["cmdCheck", "gitIgnoredDeployed", "budgetOverflow", "warnSphereLibrary", "parseBundle", "applyLanguage"],
   "pairs": [
+    { "line": "canonical skill migration is pending", "word": "canonical skill migration is pending" },
     { "line": "✖ MISSING or empty:", "word": "MISSING or empty" },
     { "line": "✖ marker schema:", "word": "marker schema" },
     { "line": "✖ marker unreadable as JSON", "word": "marker schema" },

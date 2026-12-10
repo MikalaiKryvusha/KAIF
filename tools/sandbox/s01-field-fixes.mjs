@@ -700,6 +700,43 @@ if (oldBundle16 && oldCore16) {
      'S16 контроль угрозы: прежнее ядро создало новый шаблонный канон, а локальная строка пока только в старом', r.out.slice(-700));
   const task16 = read16(T16, 'KAIF_UPDATE_TASK.md');
   const checklist16 = [...new Set([...task16.matchAll(/kaif-core\.mjs checkpoint ([a-z-]+)/g)].map((m) => m[1]))];
+  // Replay the first check and the early sync independently of the checkpoint route below.
+  const early16 = join(ROOT, 's16-early-canonical-review');
+  cpSync(T16, early16, { recursive: true });
+  const earlyManifest16 = read16(early16, '.kaif', 'deploy-manifest.json');
+  const pending16 = run(early16, 'check');
+  ok(pending16.code === 1 && /canonical skill migration is pending/.test(pending16.out)
+     && /kaif-core\.mjs sync/.test(pending16.out) && !/artifacts missing/.test(pending16.out)
+     && read16(early16, 'KAIF_UPDATE_TASK.md') === task16
+     && read16(early16, '.kaif', 'deploy-manifest.json') === earlyManifest16,
+     'S16 first check names the pending migration without writing or reporting false missing mirrors', pending16.out.slice(-500));
+  const noBaseline16 = join(ROOT, 's16-unavailable-baseline');
+  mkdirSync(noBaseline16);
+  const noBase16 = run(early16, `sync --baseline ${noBaseline16}`);
+  ok(noBase16.code === 1 && /without the 2\.9 templates/.test(noBase16.out)
+     && read16(early16, LEGACY16, 'resume', 'SKILL.md').includes(marker16),
+     'S16 unavailable baseline preserves the legacy skill and names the required release', noBase16.out.slice(-500));
+  const earlyTask16 = join(early16, 'KAIF_UPDATE_TASK.md');
+  appendFileSync(earlyTask16, '\nKAIF-UPDATE: review-news done\n');
+  const earlyMarker16 = JSON.parse(read16(early16, '.kaif', 'kaif.json'));
+  earlyMarker16.language = 'ru';
+  writeJson16(join(early16, '.kaif', 'kaif.json'), earlyMarker16);
+  const localized16 = '# Местное интервью\n\n## Порядок разговора\n\nТекст владельца из прежнего канона.\n';
+  writeFileSync(join(early16, LEGACY16, 'interview', 'SKILL.md'), localized16);
+  must(run, early16, `sync --baseline ${OLD16}`);
+  const repaired16 = read16(early16, 'KAIF_UPDATE_TASK.md');
+  const inventoryLine16 = repaired16.split('\n').find(line => line.startsWith('- **local-inventories**'));
+  ok(inventoryLine16?.includes('russian-writing') && inventoryLine16.includes('sleep-project-consolidation')
+     && inventoryLine16.includes('removed: none.') && repaired16.includes('KAIF-UPDATE: review-news done')
+     && repaired16.includes('## Review migrated skills')
+     && read16(early16, CANON16, 'resume', 'SKILL.md').includes(marker16),
+     'S16 early sync lists actual arrivals, preserves checkpoints and exposes the migrated skill review', inventoryLine16);
+  ok(repaired16.includes('localized on disk — compare meaning during canonical migration')
+     && read16(early16, CANON16, 'interview', 'SKILL.md') === localized16,
+     'S16 the localized comparison is marked for semantic review and keeps the local text');
+  must(run, early16, `sync --baseline ${OLD16}`);
+  ok(read16(early16, 'KAIF_UPDATE_TASK.md') === repaired16, 'S16 running sync again leaves the corrected task intact');
+  must(run, early16, 'check');
   must(run, T16, 'project-name "S16 Sandbox"');
   // Fill the fixture's instruction slots, the same adaptation exercised by S12 in s03.
   const slots16 = /<(?:REPO_URL|LICENSE|BUILD_COMMAND|TEST_HARNESS|YOUR AGENT\/MODEL|YOUR AGENT'S noreply EMAIL)>/g;
@@ -714,7 +751,7 @@ if (oldBundle16 && oldCore16) {
   must(run, T16, 'wire-hooks');
   for (const id of checklist16) {
     const extra = id === 'judge' ? ' --verdict "VERIFIED: sandbox route"' :
-      ['recheck', 'placeholders'].includes(id) ? ` --baseline ${OLD16}` : '';
+      ['recheck', 'placeholders', 'local-inventories'].includes(id) ? ` --baseline ${OLD16}` : '';
     must(run, T16, `checkpoint ${id}${extra}`);
     if (['recheck', 'placeholders'].includes(id)) {
       ok(read16(T16, CANON16, 'resume', 'SKILL.md').includes(marker16)

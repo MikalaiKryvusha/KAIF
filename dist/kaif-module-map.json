@@ -1,6 +1,6 @@
 {
   "framework": "KAIF",
-  "version": "2.11-rc2",
+  "version": "2.11",
   "released": "2026-12-10",
   "moduleCount": 845,
   "files": {
@@ -1456,7 +1456,7 @@
       {
         "signature": "### 10.7 Commands",
         "class": "static",
-        "sha256": "19aa71bc5c714358579e6fd001edfefac7d6dfd1486a243dc7629563bbe4c043",
+        "sha256": "842111f7af0c02d1d8266adc6b0f2112464cb1739bae29dc1650b6794ccff48c",
         "lines": [
           449,
           476

@@ -18,7 +18,7 @@
 
 **New skills.** `$sleep-project-consolidation` reviews accumulated work and returns one report. The agent applies individual changes after approval. `$russian-writing` reads rules and a writing guide from the installed copy when a user requests polished Russian.
 
-**Field fixes.** Cancellation after `resume` takes effect. A newly configured harness can clear an older generic test debt when its run matches. A clean installation records the final checkpoint before running the verifier.
+**Field fixes.** Cancel `resume` after a dash or name it explicitly on the next nonblank line. A newly configured harness can clear an older generic test debt when its run matches. A clean installation records the final checkpoint before running the verifier. On updates from a legacy skill directory, the new core points the agent to `sync` before the manifest check. The update task then lists skills by name, and localized skill comparisons remain available for review.
 
 ### Installation and updating
 
@@ -48,7 +48,7 @@ The verification uses Windows with Codex, clean installations and updates from 2
 
 **Новые навыки.** `$sleep-project-consolidation` разбирает накопленную работу и даёт один отчёт. Агент применяет отдельные изменения после согласования. Когда пользователь просит красивый русский язык, `$russian-writing` читает ядро и методичку из установленной копии.
 
-**Полевые исправления.** Явная отмена команды `resume` срабатывает. Прогон нового харнесса гасит старый тестовый долг по совпавшим файлам. При чистой установке агент записывает последнюю контрольную точку до запуска финальной проверки.
+**Полевые исправления.** Команду `resume` можно отменить после тире или явно назвать её в первой непустой строке ниже. Прогон нового харнесса гасит старый тестовый долг по совпавшим файлам. При чистой установке агент записывает последнюю контрольную точку до запуска финальной проверки. При обновлении со старого расположения навыков новое ядро подсказывает `sync` перед сверкой манифеста. Задание показывает изменения по именам навыков и оставляет переводы на содержательное ревью.
 
 ### Установка и обновление
 

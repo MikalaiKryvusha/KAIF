@@ -1,17 +1,17 @@
 {
   "framework": "KAIF",
-  "version": "2.11-rc2",
+  "version": "2.11",
   "released": "2026-12-10",
   "codename": "",
   "sha256": {
-    "KAIF-CORE.mjs": "95995274321abf3926ad1ec83fef1590c3da7a11a1dec73802f5a391e9665ea9",
-    "KAIF-CORE-BUNDLE.md": "c7d0f8cca9a64fe0e7b2545493ac46d8f1189182e6e637003371e320efd3b2e9"
+    "KAIF-CORE.mjs": "8f2dab6d15591f72e23faf10b1f92526372558101649e11481971552d8754707",
+    "KAIF-CORE-BUNDLE.md": "2324216fc438d2d4ff6e7e069d7d2a6ae93b16460c911a0da5f879561e480f2a"
   },
   "sourceTree": {
-    "sha256": "3b5f3ecc4c7e31f2e6b4e47d1dca427c8fa56c460027741709363656de6865eb",
+    "sha256": "d4e4f05bd0864f08e0e4f4a803b14075b89dadd8613cf4651ae2b2a0e019c24a",
     "files": 230
   },
-  "prerelease": "2.11",
+  "prerelease": null,
   "assets": {
     "KAIF.md": "thin entry point (bootstrap + embedded loader); transient in the target project",
     "KAIF-CORE.mjs": "installer machinery; lives on as .kaif/kaif-core.mjs",
