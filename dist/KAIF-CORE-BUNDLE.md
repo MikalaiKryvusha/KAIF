@@ -9,7 +9,7 @@
   "version": "2.10",
   "released": "2026-12-05",
   "build": {
-    "sourceTree": "857980e9770de7bcba5dbfd3e3ce5a86590251f71b7791f05ad2bee3eeec0c25",
+    "sourceTree": "e35abf57febd138ca068060afb3ee5532d26c9b528a73ba400f2c9c3ddd7ee10",
     "prerelease": null
   },
   "templateNotes": [
@@ -826,7 +826,7 @@ taxonomy above) is therefore RE-READ, not remembered, at four triggers:
 4. **Ritual points:** `/resume` (the full canon pass), `/refresh-context`, and every iteration of
    the long loops (`/autoloop` · `/dayloop` · `/nightloop` · `/guarded-loop`).
 
-A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
+A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. In Claude Code the first measured 75% also silences the hourly timer for the rest of the session. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
 
 A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it. The witness has two parts, both mandatory:
 
@@ -20979,6 +20979,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const STATE = join('.kaif', 'context-window.json');
+const CLAUDE_REFRESH_CUTOFF = 75;
 const DEPLOYMENT = join('.kaif', 'kaif.json');
 const TAIL_BYTES = 4 * 1024 * 1024;    // the last records of the transcript — the usage of the newest main-thread answer lives there
 const SESSIONS_KEPT = 20;
@@ -21711,24 +21712,38 @@ try {
     const marker = readJson(join(root, DEPLOYMENT)) || {};
     const cw = (marker.contextWindow && typeof marker.contextWindow === 'object') ? marker.contextWindow : {};
     const lu = ev.transcript_path && existsSync(ev.transcript_path) ? lastUsage(tailOf(ev.transcript_path)) : null;
-    const id = ev.session_id, all = readJson(join(root, STATE)) || {};
-    const st = all[id] || { said: [], seen: 0 };
-    let d = null;
-    if (lu) {
-      st.seen = Math.max(st.seen || 0, lu.used);
-      const win = windowOf({ model: lu.model, env: process.env, tokens: cw.tokens, seen: st.seen });
-      const gate = closeGate(ev, lu.used, win, cw);
-      if (gate) { process.stdout.write(JSON.stringify(gate)); process.exit(0); }
-      if (ev.hook_event_name === 'PreToolUse') process.exit(0);   // the gate's event says nothing else — the levels speak on the others
-      st.said = keptLevels(lu.used, win, st.said || []);
-      d = decide(lu.used, win, cw, st.said);
-      if (d) st.said = [...new Set([...st.said, ...d.levels])];
-    } else if (ev.hook_event_name === 'PreToolUse') process.exit(0);   // nothing to measure: the gate does not block; presence comes on the others
-    all[id] = { ...st, at: new Date().toISOString() };
-    const ids = Object.keys(all).sort((a, b) => String(all[b].at).localeCompare(String(all[a].at))).slice(0, SESSIONS_KEPT);
-    const kept = {}; for (const k of ids) kept[k] = all[k];
-    writeContextState(root, kept);
-    if (d) process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: ev.hook_event_name, additionalContext: d.line } }));
+    const observeOnly = cw.claudePolicy === 'project' || process.argv.includes('--observe-only');
+    let unlock = null;
+    try { unlock = acquireStateLock(root); } catch { /* still honor a computed decision if state storage is unavailable */ }
+    try {
+      const id = ev.session_id, all = readJson(join(root, STATE)) || {};
+      const st = all[id] || { said: [], seen: 0 };
+      let output;
+      if (lu) {
+        st.seen = Math.max(st.seen || 0, lu.used);
+        const win = windowOf({ model: lu.model, env: process.env, tokens: cw.tokens, seen: st.seen });
+        if (lu.used * 100 >= win * CLAUDE_REFRESH_CUTOFF || st.said?.some(level => level >= CLAUDE_REFRESH_CUTOFF))
+          st.refreshOff = true;
+        if (!observeOnly) {
+          if (ev.hook_event_name === 'PreToolUse') output = closeGate(ev, lu.used, win, cw);
+          else {
+            st.said = keptLevels(lu.used, win, st.said || []);
+            const d = decide(lu.used, win, cw, st.said);
+            if (d) {
+              st.said = [...new Set([...st.said, ...d.levels])];
+              output = { hookSpecificOutput: { hookEventName: ev.hook_event_name, additionalContext: d.line } };
+            }
+          }
+        }
+      }
+      all[id] = { ...st, at: new Date().toISOString() };
+      if (unlock) {
+        const ids = Object.keys(all).sort((a, b) => String(all[b].at).localeCompare(String(all[a].at))).slice(0, SESSIONS_KEPT);
+        const kept = Object.fromEntries(ids.map(key => [key, all[key]]));
+        try { writeContextState(root, kept); } catch { /* a missing receipt must not suppress a decision */ }
+      }
+      if (output) process.stdout.write(JSON.stringify(output));
+    } finally { if (unlock) unlock(); }
   }
 } catch { /* a hook never breaks the session */ }
 process.exit(0);
@@ -22522,6 +22537,13 @@ try {
       const { skipCodexRefresh } = await import('./codex-window-state.mjs');
       if (await skipCodexRefresh(root, input)) process.exit(0);
     }
+    if (shape === 'claude' && !input.turn_id && typeof input.session_id === 'string') {
+      try {
+        const measured = JSON.parse(readFileSync(join(root, '.kaif', 'context-window.json'), 'utf8').replace(/^\uFEFF/, ''))[input.session_id];
+        // Earlier monitors record threshold notices under said; current ones latch the measured cutoff.
+        if (measured?.refreshOff === true || measured?.said?.some(level => level >= 75)) process.exit(0);
+      } catch { /* the ordinary timer remains available until this session has a measurement */ }
+    }
     const ageLabel = future ? `the marker "at" lies ${Math.ceil(-ageMin)} min in the future - no witness`
       : ageMin === Infinity ? 'no refresh witness found this session' : `last refresh ${Math.round(ageMin)} min ago`;
     const order =
@@ -23010,6 +23032,8 @@ Kimi Code reports its displayed context size as `token_counting.measured` in `ag
 The Kimi adapter therefore measures on `UserPromptSubmit` and `PostToolUse`, keeps `Stop.usage` as a fallback, and rejects records older
 than the latest `context.apply_compaction`; `PostCompact` rearms the steps. Automatic compaction uses `loop_control.reserved_context_size`,
 so its internal trigger need not equal the displayed percentage (Kimi Code configuration docs, `loop_control` and `token_counting`).
+
+In Claude Code, set `contextWindow.claudePolicy` to `"project"` in `.kaif/kaif.json` when a project hook owns the closure policy. The shipped monitor keeps its measurements and liveness records, leaving decisions to the project hook. Its command also accepts `--observe-only` for installations that configure the registration directly. The first measured 75% in a Claude session silences the hourly refresh timer for that session. Explicit refresh commands and the timer in a new session remain available.
 
 **The knowledge hook — `knowledge-moment.mjs` (2.10, epic MM, origin #160 · #159 · #186).** Codex registers it for prompts and tool results. A session
 understood how a part works, or saw a map say otherwise, and the finding stayed in the chat. The hook speaks at the moments a memory is

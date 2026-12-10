@@ -339,7 +339,7 @@ taxonomy above) is therefore RE-READ, not remembered, at four triggers:
 4. **Ritual points:** `/resume` (the full canon pass), `/refresh-context`, and every iteration of
    the long loops (`/autoloop` · `/dayloop` · `/nightloop` · `/guarded-loop`).
 
-A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
+A COMPLETED closure ends automatic refresh for that session. In Codex it ends earlier, at the first measured 75% of the current thread. In Claude Code the first measured 75% also silences the hourly timer for the rest of the session. Continue with the context at hand and consult the relevant sections as needed. Later prompts, idle time and compaction preserve this boundary. New sessions refresh normally, and explicit owner requests to run `/resume` or `/refresh-context` still apply.
 
 A refresh is a VERIFIABLE ACTION, not a claim — recalling the rule does not prove following it. The witness has two parts, both mandatory:
 

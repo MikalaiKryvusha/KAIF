@@ -305,6 +305,8 @@ The Kimi adapter therefore measures on `UserPromptSubmit` and `PostToolUse`, kee
 than the latest `context.apply_compaction`; `PostCompact` rearms the steps. Automatic compaction uses `loop_control.reserved_context_size`,
 so its internal trigger need not equal the displayed percentage (Kimi Code configuration docs, `loop_control` and `token_counting`).
 
+In Claude Code, set `contextWindow.claudePolicy` to `"project"` in `.kaif/kaif.json` when a project hook owns the closure policy. The shipped monitor keeps its measurements and liveness records, leaving decisions to the project hook. Its command also accepts `--observe-only` for installations that configure the registration directly. The first measured 75% in a Claude session silences the hourly refresh timer for that session. Explicit refresh commands and the timer in a new session remain available.
+
 **The knowledge hook — `knowledge-moment.mjs` (2.10, epic MM, origin #160 · #159 · #186).** Codex registers it for prompts and tool results. A session
 understood how a part works, or saw a map say otherwise, and the finding stayed in the chat. The hook speaks at the moments a memory is
 written — the owner's word, an error of prediction (a failed call), a recalled document that may now be wrong, the first touch of a

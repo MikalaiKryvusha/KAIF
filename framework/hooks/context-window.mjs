@@ -58,6 +58,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const STATE = join('.kaif', 'context-window.json');
+const CLAUDE_REFRESH_CUTOFF = 75;
 const DEPLOYMENT = join('.kaif', 'kaif.json');
 const TAIL_BYTES = 4 * 1024 * 1024;    // the last records of the transcript — the usage of the newest main-thread answer lives there
 const SESSIONS_KEPT = 20;
@@ -790,24 +791,38 @@ try {
     const marker = readJson(join(root, DEPLOYMENT)) || {};
     const cw = (marker.contextWindow && typeof marker.contextWindow === 'object') ? marker.contextWindow : {};
     const lu = ev.transcript_path && existsSync(ev.transcript_path) ? lastUsage(tailOf(ev.transcript_path)) : null;
-    const id = ev.session_id, all = readJson(join(root, STATE)) || {};
-    const st = all[id] || { said: [], seen: 0 };
-    let d = null;
-    if (lu) {
-      st.seen = Math.max(st.seen || 0, lu.used);
-      const win = windowOf({ model: lu.model, env: process.env, tokens: cw.tokens, seen: st.seen });
-      const gate = closeGate(ev, lu.used, win, cw);
-      if (gate) { process.stdout.write(JSON.stringify(gate)); process.exit(0); }
-      if (ev.hook_event_name === 'PreToolUse') process.exit(0);   // the gate's event says nothing else — the levels speak on the others
-      st.said = keptLevels(lu.used, win, st.said || []);
-      d = decide(lu.used, win, cw, st.said);
-      if (d) st.said = [...new Set([...st.said, ...d.levels])];
-    } else if (ev.hook_event_name === 'PreToolUse') process.exit(0);   // nothing to measure: the gate does not block; presence comes on the others
-    all[id] = { ...st, at: new Date().toISOString() };
-    const ids = Object.keys(all).sort((a, b) => String(all[b].at).localeCompare(String(all[a].at))).slice(0, SESSIONS_KEPT);
-    const kept = {}; for (const k of ids) kept[k] = all[k];
-    writeContextState(root, kept);
-    if (d) process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: ev.hook_event_name, additionalContext: d.line } }));
+    const observeOnly = cw.claudePolicy === 'project' || process.argv.includes('--observe-only');
+    let unlock = null;
+    try { unlock = acquireStateLock(root); } catch { /* still honor a computed decision if state storage is unavailable */ }
+    try {
+      const id = ev.session_id, all = readJson(join(root, STATE)) || {};
+      const st = all[id] || { said: [], seen: 0 };
+      let output;
+      if (lu) {
+        st.seen = Math.max(st.seen || 0, lu.used);
+        const win = windowOf({ model: lu.model, env: process.env, tokens: cw.tokens, seen: st.seen });
+        if (lu.used * 100 >= win * CLAUDE_REFRESH_CUTOFF || st.said?.some(level => level >= CLAUDE_REFRESH_CUTOFF))
+          st.refreshOff = true;
+        if (!observeOnly) {
+          if (ev.hook_event_name === 'PreToolUse') output = closeGate(ev, lu.used, win, cw);
+          else {
+            st.said = keptLevels(lu.used, win, st.said || []);
+            const d = decide(lu.used, win, cw, st.said);
+            if (d) {
+              st.said = [...new Set([...st.said, ...d.levels])];
+              output = { hookSpecificOutput: { hookEventName: ev.hook_event_name, additionalContext: d.line } };
+            }
+          }
+        }
+      }
+      all[id] = { ...st, at: new Date().toISOString() };
+      if (unlock) {
+        const ids = Object.keys(all).sort((a, b) => String(all[b].at).localeCompare(String(all[a].at))).slice(0, SESSIONS_KEPT);
+        const kept = Object.fromEntries(ids.map(key => [key, all[key]]));
+        try { writeContextState(root, kept); } catch { /* a missing receipt must not suppress a decision */ }
+      }
+      if (output) process.stdout.write(JSON.stringify(output));
+    } finally { if (unlock) unlock(); }
   }
 } catch { /* a hook never breaks the session */ }
 process.exit(0);

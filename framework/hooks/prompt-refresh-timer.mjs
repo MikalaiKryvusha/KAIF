@@ -125,6 +125,13 @@ try {
       const { skipCodexRefresh } = await import('./codex-window-state.mjs');
       if (await skipCodexRefresh(root, input)) process.exit(0);
     }
+    if (shape === 'claude' && !input.turn_id && typeof input.session_id === 'string') {
+      try {
+        const measured = JSON.parse(readFileSync(join(root, '.kaif', 'context-window.json'), 'utf8').replace(/^\uFEFF/, ''))[input.session_id];
+        // Earlier monitors record threshold notices under said; current ones latch the measured cutoff.
+        if (measured?.refreshOff === true || measured?.said?.some(level => level >= 75)) process.exit(0);
+      } catch { /* the ordinary timer remains available until this session has a measurement */ }
+    }
     const ageLabel = future ? `the marker "at" lies ${Math.ceil(-ageMin)} min in the future - no witness`
       : ageMin === Infinity ? 'no refresh witness found this session' : `last refresh ${Math.round(ageMin)} min ago`;
     const order =

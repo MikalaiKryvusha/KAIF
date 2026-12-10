@@ -177,6 +177,51 @@ ok(JSON.stringify((frag.hooks?.PreToolUse || []).map((g) => [g.matcher, (g.hooks
   ok(n.status === 0 && (n.stdout || '') === '', 's14 MM2: уведомление фоновой задачи — тишина (не слово владельца)', `${n.status} «${(n.stdout || '').slice(0, 200)}»`);
 }
 
+// 2.11: Claude owns its own refresh cutoff and can delegate closure to one project monitor.
+{
+  const marker = join(S, '.kaif', 'kaif.json'), before = readFileSync(marker);
+  const refresh = join(S, '.kaif', 'refresh-marker.json');
+  const previous = existsSync(refresh) ? readFileSync(refresh) : null;
+  const transcript = join(dirname(S), 's14-claude-policy.jsonl');
+  const clock = '2020-01-01T00:00:00Z';
+  const event = { cwd: S, session_id: 's14-claude-policy', transcript_path: transcript,
+    hook_event_name: 'UserPromptSubmit', prompt: 'continue' };
+  const measured = used => writeFileSync(transcript, JSON.stringify({
+    type: 'assistant', message: { model: 'claude-opus-5-5', usage: { input_tokens: used } },
+  }));
+  const call = (script, e = event) => spawnSync(process.execPath, [join(S, '.kaif', 'hooks', script)], {
+    cwd: S, input: JSON.stringify(e), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: S },
+  }).stdout;
+  const timer = (e = event) => call('prompt-refresh-timer.mjs', e);
+  const monitor = (e = event) => call('context-window.mjs', e);
+  try {
+    const config = JSON.parse(before);
+    config.contextWindow = { tokens: 100000, claudePolicy: 'project' };
+    writeFileSync(marker, JSON.stringify(config));
+    writeFileSync(refresh, JSON.stringify({ at: clock }));
+    measured(74000);
+    ok(monitor() === '' && /KAIF context refresh/.test(timer()), 's14 A3 Claude: below 75% the hourly timer still runs');
+    measured(75000);
+    ok(monitor() === '' && timer() === '', 's14 A3 Claude: project-owned monitor stays quiet and the measured cutoff silences the timer');
+    measured(60000);
+    monitor();
+    ok(timer() === '' && /KAIF context refresh/.test(timer({ ...event, session_id: 's14-claude-fresh' })),
+      's14 A3 Claude: lower reading in the same session stays quiet; a fresh session can refresh');
+    ok(monitor({ ...event, hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_input: { skill: 'end-chat-soft' } }) === '',
+      's14 A3 Claude: project-owned mode leaves the closing gate to the project');
+    measured(95000);
+    ok(monitor() === '', 's14 A3 Claude: no competing forced closure from the shipped observer');
+    delete config.contextWindow.claudePolicy;
+    writeFileSync(marker, JSON.stringify(config));
+    ok(/end-chat-force/.test(monitor({ ...event, session_id: 's14-claude-default' })),
+      's14 A3 Claude: the standard monitor still closes when it owns the policy');
+  } finally {
+    writeFileSync(marker, before);
+    if (previous) writeFileSync(refresh, previous);
+    else rmSync(refresh, { force: true });
+  }
+}
+
 // ---------------------------------------------------------------- поведение: test-after-code (2.10, эпик HC, HC8; #175 · #176, критерий 28)
 // Развёрнутый хук тестирования: самопроверка (случаи критерия 28) и живой вызов как в Claude Code — правка src/app.mjs → долг в
 // .kaif/test-debt.json и приказ; остановка с долгом → блок со списком; повтор остановки без новых правок → тишина; прогон самого файла

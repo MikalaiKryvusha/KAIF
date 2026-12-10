@@ -53,7 +53,7 @@
       {
         "signature": "### Context refresh — the re-read rule and its witness",
         "class": "static",
-        "sha256": "31570eb78b14c3899f33158afe493c9cdc414e948c3709e3e166659d8da8e5af",
+        "sha256": "48f158ebbc58fc33817c32c0a3320b6236a4d1db92875ea334d98ff90a197c51",
         "lines": [
           182,
           218
@@ -5781,10 +5781,10 @@
       {
         "signature": "## Other agent systems",
         "class": "static",
-        "sha256": "4ba7c786099489a0e3609e7251775f34c67c15c830271df899f6140c116d45fa",
+        "sha256": "653866e45b218c92e509070e441c9993d12262092e9a0a7682f9ef47c9f6a063",
         "lines": [
           224,
-          353
+          355
         ]
       }
     ],
