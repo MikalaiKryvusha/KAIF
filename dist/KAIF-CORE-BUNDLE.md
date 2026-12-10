@@ -9,7 +9,7 @@
   "version": "2.10",
   "released": "2026-12-05",
   "build": {
-    "sourceTree": "8575a2b46fc897aee61f0ccb094769da2ce60716ed1c48d9ff153240b8835679",
+    "sourceTree": "4bf00cb8b0daaaa3592b4d8d62c4abeb25602cc5cebff30fd1ef5f347252df44",
     "prerelease": null
   },
   "templateNotes": [
@@ -621,19 +621,8 @@
     "TESTING_FRAMEWORK.md": "framework/TESTING_FRAMEWORK.md"
   },
   "sectionsNew": {
-    "prev": "v2.9",
-    "files": {
-      ".kaif/hooks/README.md": [
-        "### Codex installation and update",
-        "### Work-area knowledge"
-      ],
-      ".kaif/KAIF_REFERENCE.md": [
-        "### `TESTING_FRAMEWORK.md` → Red is a claim too — earn it like green"
-      ],
-      "TESTING_FRAMEWORK.md": [
-        "## Red is a claim too — earn it like green"
-      ]
-    }
+    "prev": "v2.10",
+    "files": {}
   }
 }
 ``````
@@ -20777,7 +20766,7 @@ export function recordContextFailure(dir, reason) {
   if (!contextFailed(dir)) writeFileSync(join(dir, 'context-failure.json'), JSON.stringify({ at: new Date().toISOString(), reason }));
 }
 
-function eventThread(root, ev) {
+export function eventThread(root, ev) {
   const id = ev.session_id;
   const envId = process.env.CODEX_THREAD_ID;
   if (!uuid.test(id || '') || ev.agent_id || (envId && envId !== id)) return null;
@@ -23023,11 +23012,10 @@ swallowed every novelty moment it was built for. It never blocks and never stops
 events, not understanding: the canon carries the rest — the `KNOWLEDGE:` line of the closing and loop rituals. A queued message — a
 subagent's hand-back — reaches it as a prompt and is recognised as not the owner's; whether the owner's own mid-turn word reaches it is not yet observed. Without the hook the `KNOWLEDGE:` line stands as written.
 
-**The testing hook — `test-after-code.mjs` (2.10, epic HC, origin #175 · #176).** Codex records source files touched through apply_patch and checks outstanding debt on Stop. Two field
+**The testing hook — `test-after-code.mjs` (2.10, epic HC, origin #175 · #176).** Codex records source files touched through apply_patch. In 2.11 (#224), a tool result carries the testing order as developer context once per thread and turn while there is outstanding debt. Stop keeps the debt and returns silently in Codex. The next active turn can receive its own reminder when a tool returns. Two field
 deployments of one owner built it the same week: a session wrote code, checked its syntax and said "done", or asked the owner whether
 to test it. Every write of a file that changes the product becomes a test debt; only a RUN of its own kind clears it — a build, a
-linter, `--check`, `--help` never do, and the body of a heredoc is data; the stop of a turn with debt is refused once per debt with the
-list (a repeated stop with nothing new written passes, in this turn or a later one — no loop). Without project data one kind `code`
+linter, `--check`, `--help` never do, and the body of a heredoc is data. Claude Code refuses Stop once per debt signature, and Kimi handles that continuation through its dispatcher. Without project data one kind `code`
 (source files, configs excluded) is cleared by a command that runs the file itself — an interpreter with the file as its script; its
 name elsewhere in a command (`git add`, `cat`, a commit tool) is not a run; a project names its kinds, runs, hygiene and deploys in
 `.kaif/kaif.json` → `testHook` (the shape is in the script's header). When no run is possible or the owner forbade it —
@@ -24263,6 +24251,7 @@ process.exit(0);
 //     `py_compile`, `compileall`, a linter, a build) never clears; the body of a heredoc is data, never a command (field: a test case
 //     appended by heredoc named the game launcher and cleared the debt); a deploy command is debt of its own kind;
 //   Claude Stop with debt → {"decision":"block","reason": …} once per debt signature; the same signature again — in this turn or a later one → silence.
+//   Codex Stop is silent. PostToolUse carries the order as developer context once per thread and turn, including carried-over debt.
 //   A RUN of the default kind: an interpreter in the command and the file as the first word after its flags; the file's name elsewhere
 //   (`git add`, `cat`, `grep`, a commit tool's `--only`) is not a run.
 // Kinds and patterns are the PROJECT's data (`.kaif/kaif.json` → `testHook`, shape below); the mechanism is the framework's. Without data
@@ -24292,7 +24281,7 @@ process.exit(0);
 //  «node --check x && node x» was read as hygiene whole) — hygiene is judged per segment since, continuation lines joined first, a
 //  deploy judged per segment (light judge, s98) — these three fixes are proven by hygiene only (--selftest 22 cases, eight mutants),
 //  the live probe above ran on the hook before them; report testcases/reports/2026-11-06_s98-hc8-testing-hook.md]
-import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, mkdtempSync, rmSync, rmdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative, isAbsolute, basename, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -24301,6 +24290,8 @@ const DEPLOYMENT = join('.kaif', 'kaif.json');
 const WRITE_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 const SHELL_TOOLS = new Set(['Bash', 'PowerShell']);
 const LIST_MAX = 6;                    // files named in a line; the rest are counted
+const RECENT_CODEX_THREADS = 64;
+const LOCK_TIMEOUT_MS = 2000, STALE_LOCK_MS = 30000, LOCK_POLL_MS = 20;
 // the default kind: the source extensions of the knowledge hook (configs are not code — judge of session 97, finding 5)
 const CODE_EXT = /\.(?:m?[jt]sx?|cjs|py|go|rs|java|kt|cs|c|cc|cpp|h|hpp|rb|php|swift|sh|ps1|sql|vue|svelte|html|css)$/i;
 const NOT_PROJECT = /^(?:\.kaif|\.claude|\.git|node_modules|dist|build|vendor)\//;
@@ -24391,12 +24382,29 @@ export function runsFile(cmd, rel) {
 }
 const listOf = (debt) => { const ks = Object.keys(debt); return ks.slice(0, LIST_MAX).join(', ') + (ks.length > LIST_MAX ? ` and ${ks.length - LIST_MAX} more` : ''); };
 const signature = (debt) => { const ks = Object.keys(debt).sort(); return ks.join('|') + '@' + ks.map((k) => debt[k].at).sort().pop(); };
+const notice = (text) => ({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } });
 
 // The decision — (event, state, root, rules, now, options) → { out | null, state }; pure apart from the clock passed in.
 // Claude suppresses a repeated debt signature. Kimi instead suppresses the SECOND Stop of the same continuation in its engine, so its
 // next ordinary Stop must still deliver an unresolved debt (bugs/156); `options.kimi` selects that engine contract.
-export function handle(ev, st, root, rules, now, { kimi = false } = {}) {
-  const s = { debt: { ...((st && st.debt) || {}) }, waivers: [...((st && st.waivers) || [])], lastStop: (st && st.lastStop) || '' };
+export function handle(ev, st, root, rules, now, { kimi = false, codex = false } = {}) {
+  if (!codex) return accountForRun(ev, st, root, rules, now, kimi);
+  if (ev.hook_event_name !== 'PostToolUse') return { out: null, state: st };
+
+  const result = accountForRun(ev, st, root, rules, now, false);
+  const { out, state } = result;
+  const { session_id: thread, turn_id: turn } = ev;
+  if (!Object.keys(state.debt).length || typeof thread !== 'string' || typeof turn !== 'string' || !thread || !turn) return result;
+  const seen = new Map(state.codexReminders || []);
+  if (seen.get(thread) === turn) return { out: null, state };
+  seen.delete(thread);
+  seen.set(thread, turn);
+  state.codexReminders = [...seen].slice(-RECENT_CODEX_THREADS);
+  return { out: out || notice(LINES.full(listOf(state.debt))), state };
+}
+
+function accountForRun(ev, st, root, rules, now, kimi) {
+  const s = { ...st, debt: { ...st?.debt }, waivers: [...(st?.waivers || [])], lastStop: st?.lastStop || '' };
   const name = String(ev.hook_event_name || ''), tool = String(ev.tool_name || '');
   if (name === 'Stop') {
     if (!Object.keys(s.debt).length) { s.lastStop = ''; return { out: null, state: s }; }
@@ -24409,12 +24417,11 @@ export function handle(ev, st, root, rules, now, { kimi = false } = {}) {
     return { out: { decision: 'block', reason: LINES.full(listOf(s.debt)) }, state: s };
   }
   if (name !== 'PostToolUse') return { out: null, state: s };
-  const say = (text) => ({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text } });
   if (tool === 'apply_patch' && typeof ev.tool_input?.command === 'string') {
     let result = { state: s, out: null };
     for (const match of ev.tool_input.command.matchAll(/^\*\*\* (?:Add File: |Update File: |Move to: )(.+)$/gm)) {
       const file = resolve(ev.cwd || root, match[1].trim());
-      const next = handle({ ...ev, tool_name: 'Edit', tool_input: { file_path: file } }, result.state, root, rules, now);
+      const next = accountForRun({ ...ev, tool_name: 'Edit', tool_input: { file_path: file } }, result.state, root, rules, now, kimi);
       result = { state: next.state, out: next.out || result.out };
     }
     return result;
@@ -24432,7 +24439,7 @@ export function handle(ev, st, root, rules, now, { kimi = false } = {}) {
     const first = !Object.keys(s.debt).length;
     s.debt[rel] = { kind, at: now };
     const n = Object.keys(s.debt).length;
-    return { out: say(first ? LINES.full(listOf(s.debt)) : LINES.short(n, listOf(s.debt))), state: s };
+    return { out: notice(first ? LINES.full(listOf(s.debt)) : LINES.short(n, listOf(s.debt))), state: s };
   }
   if (SHELL_TOOLS.has(tool)) {
     const command = String((ev.tool_input || {}).command || '');
@@ -24445,18 +24452,39 @@ export function handle(ev, st, root, rules, now, { kimi = false } = {}) {
     if (deployed.length) {
       const first = !Object.keys(s.debt).length;
       for (const k of deployed) s.debt[k] = { kind: rules.deployKind, at: now };
-      return { out: say(first ? LINES.full(listOf(s.debt)) : LINES.short(Object.keys(s.debt).length, listOf(s.debt))), state: s };
+      return { out: notice(first ? LINES.full(listOf(s.debt)) : LINES.short(Object.keys(s.debt).length, listOf(s.debt))), state: s };
     }
     if (!done.length) return { out: null, state: s };
-    return { out: say(LINES.cleared(done.join(', '), Object.keys(s.debt).length ? listOf(s.debt) : '')), state: s };
+    return { out: notice(LINES.cleared(done.join(', '), Object.keys(s.debt).length ? listOf(s.debt) : '')), state: s };
   }
   return { out: null, state: s };
 }
 
 function load(root) { return readJson(join(root, STATE)) || {}; }
 function save(root, s) {
-  const p = join(root, STATE); mkdirSync(dirname(p), { recursive: true });
-  writeFileSync(p + '.tmp', JSON.stringify(s, null, 1) + '\n'); renameSync(p + '.tmp', p);
+  const p = join(root, STATE), tmp = `${p}.${process.pid}.tmp`;
+  try { writeFileSync(tmp, JSON.stringify(s, null, 1) + '\n'); renameSync(tmp, p); }
+  finally { rmSync(tmp, { force: true }); }
+}
+
+// Different Codex threads can finish tools together. Serialize their ledger and reminder updates.
+function updateState(root, update) {
+  const lock = join(root, STATE) + '.lock';
+  mkdirSync(dirname(lock), { recursive: true });
+  const until = Date.now() + LOCK_TIMEOUT_MS, wait = new Int32Array(new SharedArrayBuffer(4));
+  for (;;) {
+    try { mkdirSync(lock); break; }
+    catch (error) {
+      if (error.code !== 'EEXIST' || Date.now() >= until) throw error;
+      try { if (Date.now() - statSync(lock).mtimeMs > STALE_LOCK_MS) rmdirSync(lock); } catch { /* another process released it */ }
+      Atomics.wait(wait, 0, 0, LOCK_POLL_MS);
+    }
+  }
+  try {
+    const before = load(root), result = update(before);
+    if (JSON.stringify(before) !== JSON.stringify(result.state)) save(root, result.state);
+    return result;
+  } finally { rmdirSync(lock); }
 }
 const configOf = (root) => { const m = readJson(join(root, DEPLOYMENT)) || {}; return (m.testHook && typeof m.testHook === 'object') ? m.testHook : {}; };
 
@@ -24545,8 +24573,11 @@ if (argv[0] === '--status' || argv[0] === '--waive') {
   if (argv[0] === '--status') { console.log(keys.length ? `test debt: ${keys.length} — ${keys.map((k) => `${k} [${s.debt[k].kind}]`).join(', ')}` : 'test debt: none'); process.exit(0); }
   const why = argv.slice(1).join(' ').trim();
   if (!why) { console.log('--waive needs a reason: why this code cannot be run (no device, …)'); process.exit(1); }
-  save(root, { ...s, debt: {}, waivers: [...(s.waivers || []), { at: new Date().toISOString(), files: keys, why }] });
-  console.log(`waived ${keys.length} file(s): ${why}`); process.exit(0);
+  const { waived } = updateState(root, state => {
+    const files = Object.keys(state.debt || {});
+    return { waived: files.length, state: { ...state, debt: {}, waivers: [...(state.waivers || []), { at: new Date().toISOString(), files, why }] } };
+  });
+  console.log(`waived ${waived} file(s): ${why}`); process.exit(0);
 }
 try {
   const ev = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
@@ -24554,12 +24585,15 @@ try {
     const root = process.env.CLAUDE_PROJECT_DIR || projectRoot(ev.cwd);
     const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
     if (kimi && !existsSync(join(root, DEPLOYMENT))) process.exit(0);
-    if (!kimi && ev.hook_event_name === 'Stop' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
-      const { skipCodexStopGuard } = await import('./codex-window-state.mjs');
-      if (await skipCodexStopGuard(root, ev)) process.exit(0);
-    }
-    const r = handle(ev, load(root), root, rulesOf(configOf(root)), new Date().toISOString(), { kimi });
-    save(root, r.state);
+    const event = ev.hook_event_name;
+    if (event !== 'PostToolUse' && event !== 'Stop') process.exit(0);
+    const window = !kimi && existsSync(new URL('./codex-window-state.mjs', import.meta.url))
+      ? await import('./codex-window-state.mjs') : null;
+    // Codex exposes turn_id on both events. Its rollout identity covers older registered clients.
+    const codex = !kimi && (typeof ev.turn_id === 'string' && !!ev.turn_id || !!window?.eventThread(root, ev));
+    if (event === 'Stop' && (codex || await window?.skipCodexStopGuard(root, ev))) process.exit(0);
+    const r = updateState(root, state => handle(ev, state, root, rulesOf(configOf(root)), new Date().toISOString(), { kimi, codex }));
+    if (codex && r.out && await window?.skipCodexStopGuard(root, ev)) process.exit(0);
     if (r.out && kimi && r.out.decision === 'block') { console.error(r.out.reason); process.exit(2); }
     if (r.out && !kimi) process.stdout.write(JSON.stringify(r.out));
   }

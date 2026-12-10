@@ -313,11 +313,10 @@ swallowed every novelty moment it was built for. It never blocks and never stops
 events, not understanding: the canon carries the rest — the `KNOWLEDGE:` line of the closing and loop rituals. A queued message — a
 subagent's hand-back — reaches it as a prompt and is recognised as not the owner's; whether the owner's own mid-turn word reaches it is not yet observed. Without the hook the `KNOWLEDGE:` line stands as written.
 
-**The testing hook — `test-after-code.mjs` (2.10, epic HC, origin #175 · #176).** Codex records source files touched through apply_patch and checks outstanding debt on Stop. Two field
+**The testing hook — `test-after-code.mjs` (2.10, epic HC, origin #175 · #176).** Codex records source files touched through apply_patch. In 2.11 (#224), a tool result carries the testing order as developer context once per thread and turn while there is outstanding debt. Stop keeps the debt and returns silently in Codex. The next active turn can receive its own reminder when a tool returns. Two field
 deployments of one owner built it the same week: a session wrote code, checked its syntax and said "done", or asked the owner whether
 to test it. Every write of a file that changes the product becomes a test debt; only a RUN of its own kind clears it — a build, a
-linter, `--check`, `--help` never do, and the body of a heredoc is data; the stop of a turn with debt is refused once per debt with the
-list (a repeated stop with nothing new written passes, in this turn or a later one — no loop). Without project data one kind `code`
+linter, `--check`, `--help` never do, and the body of a heredoc is data. Claude Code refuses Stop once per debt signature, and Kimi handles that continuation through its dispatcher. Without project data one kind `code`
 (source files, configs excluded) is cleared by a command that runs the file itself — an interpreter with the file as its script; its
 name elsewhere in a command (`git add`, `cat`, a commit tool) is not a run; a project names its kinds, runs, hygiene and deploys in
 `.kaif/kaif.json` → `testHook` (the shape is in the script's header). When no run is possible or the owner forbade it —

@@ -733,10 +733,16 @@ function vanishedHeadings(oldFiles, newFiles, renamesByVersion, deprecations) {
 // new heading in the CURRENT map and its old heading in the PREVIOUS release's map — else the
 // build FAILS (an error, not a warning: a broken declaration is never a deliberate choice).
 // Older pairs are history and are not re-judged: their old headings are legitimately gone.
-function brokenRenames(oldFiles, newFiles, renamesByVersion, prevVersion, gtFn) {
+function stableVersionAfter(a, b) {
+  const parts = version => version.split('.').map(Number);
+  const [majorA, minorA = 0, patchA = 0] = parts(a), [majorB, minorB = 0, patchB = 0] = parts(b);
+  return majorA > majorB || (majorA === majorB && (minorA > minorB || (minorA === minorB && patchA > patchB)));
+}
+
+function brokenRenames(oldFiles, newFiles, renamesByVersion, prevVersion) {
   const out = [];
   for (const [v, perPath] of Object.entries(renamesByVersion || {})) {
-    if (prevVersion && !gtFn(v, prevVersion)) continue;
+    if (prevVersion && !stableVersionAfter(v, prevVersion)) continue;
     for (const [path, pairs] of Object.entries(perPath || {})) {
       const now = new Set((newFiles[path] || []).map((m) => m.signature));
       const was = new Set((oldFiles[path] || []).map((m) => m.signature));
@@ -764,15 +770,16 @@ function selfProofVanished() {
   if (untouched.length) fails.push('неизменная карта покраснела: ' + untouched.join(' · '));
   // 5g — both halves of a declared pair (E4): a typo in the NEW half, an OLD half that never existed,
   // a pair from an older release that is history and must stay silent.
-  const gtV = (a, b) => parseFloat(a) > parseFloat(b);
-  const typo = brokenRenames(oldF, newF, { '9.9': { 'a/S.md': [['## Alpha', '## Alpha2-TYPO']] } }, '9.8', gtV);
+  const typo = brokenRenames(oldF, newF, { '2.11': { 'a/S.md': [['## Alpha', '## Alpha2-TYPO']] } }, '2.10');
   if (!typo.some((s) => s.includes('new heading not in the current template'))) fails.push('5g: опечатка в НОВОЙ половине пары не покраснела');
-  const ghost = brokenRenames(oldF, newF, { '9.9': { 'a/S.md': [['## Never', '## Alpha2']] } }, '9.8', gtV);
+  const ghost = brokenRenames(oldF, newF, { '2.11': { 'a/S.md': [['## Never', '## Alpha2']] } }, '2.10');
   if (!ghost.some((s) => s.includes('old heading was not in release'))) fails.push('5g: несуществующий СТАРЫЙ заголовок не покраснел');
-  const fine = brokenRenames(oldF, newF, { '9.9': { 'a/S.md': [['## Alpha', '## Alpha2']] } }, '9.8', gtV);
+  const fine = brokenRenames(oldF, newF, { '2.11': { 'a/S.md': [['## Alpha', '## Alpha2']] } }, '2.10');
   if (fine.length) fails.push('5g: верная пара покраснела: ' + fine.join(' · '));
-  const history = brokenRenames(oldF, newF, { '9.7': { 'a/S.md': [['## Long-gone', '## Also-gone']] } }, '9.8', gtV);
+  const history = brokenRenames(oldF, newF, { '2.9': { 'a/S.md': [['## Long-gone', '## Also-gone']] } }, '2.10');
   if (history.length) fails.push('5g: пара прошлого релиза (история) покраснела: ' + history.join(' · '));
+  if (!stableVersionAfter('2.10.1', '2.10') || stableVersionAfter('2.10.0', '2.10'))
+    fails.push('5g: стабильный патч сравнивается отдельно от major и minor');
   return fails;
 }
 
@@ -1925,7 +1932,7 @@ if (existsSync(distDir)) {
           // 5g (bugs/114): a declared pair must be real on BOTH halves — an ERROR, because a typo here
           // silently returns the duplicate in every field tree AND silences 5f.
           const prevVer = prev.replace(/^v/, '');
-          const broken = brokenRenames(oldMap.files || {}, mm.files || {}, meta.renamesByVersion, prevVer, (a, b) => parseFloat(a) > parseFloat(b));
+          const broken = brokenRenames(oldMap.files || {}, mm.files || {}, meta.renamesByVersion, prevVer);
           for (const b of broken) errors.push(`гард 5g: объявленная пара переименования не сходится с шаблонами — ${b}`);
           if (!broken.length) distNote += ' · 5g: объявленные пары сходятся';
         }

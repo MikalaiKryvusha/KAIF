@@ -24,7 +24,7 @@ export function recordContextFailure(dir, reason) {
   if (!contextFailed(dir)) writeFileSync(join(dir, 'context-failure.json'), JSON.stringify({ at: new Date().toISOString(), reason }));
 }
 
-function eventThread(root, ev) {
+export function eventThread(root, ev) {
   const id = ev.session_id;
   const envId = process.env.CODEX_THREAD_ID;
   if (!uuid.test(id || '') || ev.agent_id || (envId && envId !== id)) return null;

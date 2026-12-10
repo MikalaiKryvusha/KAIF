@@ -158,7 +158,31 @@ try {
   assert.equal(run('test-after-code.mjs', [], stop).stdout, '', 'the owner stop is kept even with outstanding test debt');
   sample(84000, 100000);
   event('UserPromptSubmit', { prompt: 'Continue the work' });
-  assert.equal(JSON.parse(run('test-after-code.mjs', [], stop).stdout).decision, 'block', 'ordinary Stop still asks for the test');
+  assert.equal(run('test-after-code.mjs', [], stop).stdout, '', 'the 2.10 Codex registration is already quiet with no turn_id');
+  const post = (turn, command = 'git status', extra = {}) => refresh('PostToolUse', 'test-after-code.mjs', {
+    turn_id: turn, tool_name: 'Bash', tool_input: { command }, ...extra,
+  });
+  const context = (output) => JSON.parse(output || '{}').hookSpecificOutput?.additionalContext;
+  const turn = randomUUID();
+  assert.match(context(post(turn)), /Not run: src\/app\.mjs/, 'old debt reaches developer context in the first eligible tool');
+  assert.equal(post(turn), '', 'a second tool in the same turn stays quiet');
+  const otherTurn = randomUUID();
+  assert.match(context(post(otherTurn, 'git status', { session_id: other, transcript_path: undefined })), /src\/app\.mjs/,
+    'a second thread receives its own reminder');
+  assert.equal(post(turn), '', 'a reminder in another thread must not rearm the original turn');
+  assert.equal(post(otherTurn, 'git status', { session_id: other, transcript_path: undefined }), '');
+  const nextTurn = randomUUID();
+  const write = post(nextTurn, undefined, { tool_name: 'apply_patch',
+    tool_input: { command: "*** Add File: src/second.mjs\n+console.log(42);" } });
+  assert.match(context(write), /2 .*src\/second\.mjs/, 'a new edit still records debt and gives internal context');
+  assert.equal(post(nextTurn), '');
+  mkdirSync(join(root, 'src'), { recursive: true });
+  writeFileSync(join(root, 'src', 'app.mjs'), 'console.log(42);');
+  const ran = spawnSync(process.execPath, ['src/app.mjs'], { cwd: root, encoding: 'utf8' });
+  assert.equal(ran.status, 0, ran.stderr);
+  assert.equal(ran.stdout.trim(), '42');
+  assert.match(context(post(randomUUID(), 'node src/app.mjs')), /run counted for src\/app\.mjs/);
+  assert.deepEqual(Object.keys(JSON.parse(readFileSync(statePath, 'utf8')).debt), ['src/second.mjs']);
   writeFileSync(statePath, JSON.stringify({ debt, lastStop: '' }));
   sample(90000, 100000);
   assert.equal(run('test-after-code.mjs', [], stop).stdout, '', 'the first urgent Stop skips the test block before the context hook runs');
@@ -174,6 +198,7 @@ try {
   loop('--handoff');
   assert.equal(event('Stop').continue, false);
   assert.equal(run('test-after-code.mjs', [], stop).stdout, '', 'saved handoff wins before farewell capture');
+  assert.equal(post(randomUUID()), '', 'a tool after the handoff does not issue another test order');
   assert.equal(run('stop-farewell-capture.mjs', [], stop).status, 0);
   assert.equal(readFileSync(farewell, 'utf8').trim(), stop.last_assistant_message);
   assert.equal(event('Stop').continue, false);
