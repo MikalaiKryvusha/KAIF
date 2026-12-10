@@ -242,6 +242,7 @@ const TEMPLATE_NOTES_BY_VERSION = {
     'SKILLS: sleep-project-consolidation produces one report and applies specific approved changes. russian-writing loads the two included Russian references on an explicit language or style request. Both skills ship with their local resources.',
     'FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.',
     'RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path.',
+    'RESUME: cancellation works after a dash and on the first nonblank line below the command when it names resume explicitly. Preserve local invocation adapters when merging the hook. An instruction about the task still runs after the entry ritual.',
   ],
   '1.5': [
     'fable family vendored: /fable-method, /fable-loop, /fable-judge, /fable-domain (execution discipline; judge pass MANDATORY in the loops and /release)',

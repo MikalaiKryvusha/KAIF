@@ -41,8 +41,8 @@ const run = (cwd, args) => {
 };
 // Запуск хука как его запускает агентская система: JSON на stdin, JSON (или тишина) на stdout.
 // Терпим к отсутствию/крашу скрипта: свод досчитывает все ассерты (EXP-0027 — краш затирает счёт)
-const runHook = (cwd, script, input) => {
-  try { return execFileSync(process.execPath, [join(cwd, '.kaif', 'hooks', script)], { input: JSON.stringify(input), cwd }).toString(); }
+const runHook = (cwd, script, input, args = []) => {
+  try { return execFileSync(process.execPath, [join(cwd, '.kaif', 'hooks', script), ...args], { input: JSON.stringify(input), cwd }).toString(); }
   catch (e) { return `<HOOK-CRASH: ${String(e.message).slice(0, 120)}>`; }
 };
 // Терпимый парс stdout хука: не-JSON читается как пустой объект, ассерты честно краснеют
@@ -346,9 +346,9 @@ ok(/last refresh 1\d\d min ago/.test(out), 's14 таймер: маркер с BO
 // 2.6 файла нет (ассерт «доехал» и три «приказа» красные), на мутанте с сломанным предикатом три
 // «приказа» красные при зелёных «тишинах» (plans/110, RS6).
 console.log('\n=== s14: хук prompt-resume-word — первое слово владельца (эпик RS 2.7) ===');
-const resumeHook = (prompt) => runHook(S, 'prompt-resume-word.mjs',
+const resumeHook = (prompt, shape = 'claude') => runHook(S, 'prompt-resume-word.mjs',
   prompt === undefined ? { hook_event_name: 'UserPromptSubmit', cwd: S }
-                       : { hook_event_name: 'UserPromptSubmit', cwd: S, prompt });
+                       : { hook_event_name: 'UserPromptSubmit', cwd: S, prompt }, ['--emit', shape]);
 const isResumeOrder = (o) => {
   const j = parseHook(o); const c = j.hookSpecificOutput?.additionalContext || '';
   return j.hookSpecificOutput?.hookEventName === 'UserPromptSubmit' && /\/resume/.test(c) && /IN FULL/.test(c) && c.length < 10000;
@@ -360,6 +360,25 @@ for (const prompt of ['resume не делай', 'resume не надо', '/resume
   ok(resumeHook(prompt) === '', `s14 #222: явная отмена ${prompt} не даёт приказа`);
 }
 ok(isResumeOrder(resumeHook('resume\nDo not run the suite yet')), 's14 #222: отрицание внутри задачи сохраняет явную команду входа');
+// The field replay on v2.11-rc1 caught seven missing cancellation forms in each envelope.
+const fieldResumeCases = [
+  ['resume: do not.', false], ['resume, cancel.', false], ['резюм, отмена', false],
+  ['resume — cancel.', false], ['резюм – не запускай.', false],
+  ['resume\ncancel resume', false], ['resume:\r\n  cancel /skill:resume.', false],
+  ['резюм\nне запускай резюм.', false], ['resume\nDo not run resume', false],
+  ['resume — do not run resume', false], ['resume\nDo not run tests', true],
+  ['resume – do not run tests', true], ['resume\ncancel deployment', true],
+  ['resume\ncancel', true], ['resume\ncancel resume logging', true],
+  ['резюм\nпроверь отчёт', true], ['резюме: заголовок', false],
+  ['resume\ncancel resume.log', true], ['resume\n\ncancel resume.', false],
+];
+for (const shape of ['claude', 'kimi']) {
+  for (const [prompt, orderExpected] of fieldResumeCases) {
+    const output = resumeHook(prompt, shape);
+    const order = shape === 'kimi' ? /\/skill:resume.*skill IN FULL/.test(output) : isResumeOrder(output);
+    ok(orderExpected ? order : output === '', `s14 #222 ${shape}: ${JSON.stringify(prompt)} → ${orderExpected ? 'приказ' : 'тишина'}`, output);
+  }
+}
 ok(resumeHook('делаем эпик LP') === '', 's14 resume-word: промпт без слова — ТИШИНА', resumeHook('делаем эпик LP').slice(0, 120));
 ok(resumeHook('продолжай читать resume.log и скажи, что видишь') === '', 's14 resume-word: слово не первым (проза, граница пинка) — ТИШИНА');
 ok(resumeHook(undefined) === '', 's14 resume-word: событие без поля prompt — ТИШИНА (предикат по тексту не угадывается)');

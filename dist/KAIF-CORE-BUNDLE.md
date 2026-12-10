@@ -1,15 +1,15 @@
 <!-- GENERATED FILE — the KAIF installer bundle. Built by tools/build-framework.mjs; fetched and parsed by KAIF-CORE.mjs. Never edit or deploy by hand. -->
-# KAIF-CORE-BUNDLE · v2.11-rc1 (2026-12-10)
+# KAIF-CORE-BUNDLE · v2.11-rc2 (2026-12-10)
 
 > **FILE: `kaif-bundle-manifest.json`** — bundle metadata (data for KAIF-CORE, never written to disk)
 
 ``````json
 {
   "framework": "KAIF",
-  "version": "2.11-rc1",
+  "version": "2.11-rc2",
   "released": "2026-12-10",
   "build": {
-    "sourceTree": "9b81de175b86a8305a6ac36d902b71b4c0f23de8e5e5cc5d4cea0ae96f2e388d",
+    "sourceTree": "3b5f3ecc4c7e31f2e6b4e47d1dca427c8fa56c460027741709363656de6865eb",
     "prerelease": "2.11"
   },
   "templateNotes": [
@@ -19,7 +19,8 @@
     "AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.",
     "SKILLS: sleep-project-consolidation produces one report and applies specific approved changes. russian-writing loads the two included Russian references on an explicit language or style request. Both skills ship with their local resources.",
     "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.",
-    "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path."
+    "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path.",
+    "RESUME: cancellation works after a dash and on the first nonblank line below the command when it names resume explicitly. Preserve local invocation adapters when merging the hook. An instruction about the task still runs after the entry ritual."
   ],
   "templateNotesByVersion": {
     "2.11": [
@@ -29,7 +30,8 @@
       "AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.",
       "SKILLS: sleep-project-consolidation produces one report and applies specific approved changes. russian-writing loads the two included Russian references on an explicit language or style request. Both skills ship with their local resources.",
       "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.",
-      "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path."
+      "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path.",
+      "RESUME: cancellation works after a dash and on the first nonblank line below the command when it names resume explicitly. Preserve local invocation adapters when merging the hook. An instruction about the task still runs after the entry ritual."
     ],
     "1.5": [
       "fable family vendored: /fable-method, /fable-loop, /fable-judge, /fable-domain (execution discipline; judge pass MANDATORY in the loops and /release)",
@@ -212,14 +214,15 @@
       "The adaptation task now INSTALLS the owner-voice portrait decision (field issue #4): an owner-voice item with an EXECUTING checkpoint stands BEFORE goal-plan — the portrait question is settled before the first owner-facing text; the legal \"none\" outcome is the recorded `no voice portrait` line in AGENT_GUIDE. Language routing is now by AUDIENCE, never by directory (#6): \"does the OWNER read this?\" — epic meta-plans, MASTER_PLAN/STATUS, everything in interviews/ are owner-side; recon and executor detail stay English.",
       "Release codename for this version: KAIF 2.3 — Subjected KAIF"
     ],
-    "2.11-rc1": [
+    "2.11-rc2": [
       "Release title: KAIF 2.11",
       "CODEX: test debt stays in the agent context. Outstanding debt survives Stop and can prompt the agent once in the next active turn. Matching runs remove the corresponding entries. Existing hook registrations keep their current definitions. Codex project configuration adds missing defaults for Sol, high reasoning effort and one spawned thread, while preserving explicit values.",
       "CLAUDE CODE: the first measured 75% silences the hourly refresh timer for that session. When your own hook owns closure, set contextWindow.claudePolicy to \"project\" in .kaif/kaif.json. The shipped hook then records measurement and liveness.",
       "AUTONOMY: autoloop owns the queue and timed procedures. The dayloop, nightloop and guarded-loop commands remain available as compatibility entries. When an older entry carries project edits, review the migration diff and carry those project rules into the shared procedure or local policy. Use the watchdog reference to preserve external recovery.",
       "SKILLS: sleep-project-consolidation produces one report and applies specific approved changes. russian-writing loads the two included Russian references on an explicit language or style request. Both skills ship with their local resources.",
       "FIELD FIXES: explicit cancellation suppresses the leading resume hook. A matching configured harness can clear generic debt written before the harness was declared. The installation task records checkpoint verify before invoking verify-final.",
-      "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path."
+      "RC1: mirror checks allow Git line-ending conversion while detecting changed text. A challenge to an earlier claim starts a check of the underlying record. Test accounting recognizes a successful direct execution of a byte-identical installed copy at a known framework path.",
+      "RESUME: cancellation works after a dash and on the first nonblank line below the command when it names resume explicitly. Preserve local invocation adapters when merging the hook. An instruction about the task still runs after the entry ritual."
     ]
   },
   "deprecations": [
@@ -408,7 +411,7 @@
       "# Портрет голоса владельца KAIF — публичный слепок правил",
       "# Ядро голоса и мышления владельца KAIF — публичный слепок"
     ],
-    "url": "https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.11-rc1/AUTHOR_STYLOMETRY.md"
+    "url": "https://raw.githubusercontent.com/MikalaiKryvusha/KAIF/v2.11-rc2/AUTHOR_STYLOMETRY.md"
   },
   "sources": {
     ".kaif/_explain-page-template.html": "framework/templates/_explain-page-template.html",
@@ -1260,9 +1263,9 @@ nothing in the tree says so.
    "continue" is the kick's word (`/kaif-go`), and an alias shared by two skills is resolved by the
    skill whose rule names it.
 2. **The same word mid-sentence stays prose** ("keep reading resume.log") — position decides; an imperative before it is still
-   the order ("run resume", its Russian mirror — how two field sessions were opened), the Russian noun as a heading ("Summary:"
-   in that language, a colon after it) stays prose. Any other first word from the family fires — one extra entry ritual is
-   cheaper than one skipped.
+   the order ("run resume"). The Russian noun with a colon is a heading. An explicit cancellation
+   such as `resume — cancel` cancels the ritual. The first nonblank line below can also cancel it
+   by naming the skill, as in `cancel resume`. A task instruction such as `Do not run tests` keeps the entry order.
 3. **The mechanical half — `.kaif/hooks/prompt-resume-word.mjs`** (optional refresh-hooks module,
    wiring in its README) reads the first word of every prompt and injects the order; silent on all
    other messages. The rule is complete without it; the hook makes it hard to forget. `/fable-judge`
@@ -22396,12 +22399,21 @@ function projectRoot(cwd) {
 // by a colon, "Summary: ..." in that language \u2014 is prose, not an order. The verbs: run \u00b7 do \u00b7 execute \u00b7 start and the Russian
 // "execute \u00b7 launch \u00b7 do \u00b7 begin" (Unicode escapes, same invariant). An English "resume:" keeps firing \u2014 the boundary is the noun.
 const LEADING_RESUME = /^\s*(?:(?:run|do|execute|start|\u0432\u044b\u043f\u043e\u043b\u043d\u0438|\u0437\u0430\u043f\u0443\u0441\u0442\u0438|\u0441\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0447\u043d\u0438)\s+)?\/?(?:resume|\u0440\u0435\u0437\u044e\u043c[\u0430-\u044f\u0451]*(?![\p{L}\p{N}_])(?!\s*:))(?![\p{L}\p{N}_])/iu;
-// #222: an explicit cancellation can follow the name. A negative instruction with
-// its own object ("do not run tests") still belongs to the task below the command.
-const CANCEL_RESUME = /^[^\S\r\n]*[:,-]?[^\S\r\n]*(?:don't|don\u2019t|do[ \t]+not|cancel|stop|\u043e\u0442\u043c\u0435\u043d\u0430|\u043d\u0435[ \t]+(?:\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0434\u043e|\u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0439|\u0432\u044b\u043f\u043e\u043b\u043d\u044f\u0439))(?:[ \t]+\/?resume)?[ \t]*(?:[.!?,…]|[\r\n]|$)/iu;
+// #222, #228: on the command line the target is implicit. On the first
+// nonblank line below it, require the skill name to distinguish it from a task.
+const CANCEL_PREFIX = /[^\S\r\n]*(?:[:,\u2013\u2014-][^\S\r\n]*)?/u.source;
+const CANCEL_ACTION = /(?:don't|don\u2019t|do[ \t]+not|cancel|stop|\u043e\u0442\u043c\u0435\u043d\u0430|\u043d\u0435[ \t]+(?:\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0434\u043e|\u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0439|\u0432\u044b\u043f\u043e\u043b\u043d\u044f\u0439))/u.source;
+const CANCEL_TARGET = /[ \t]+(?:(?:run|do|execute|start)[ \t]+)?\/?(?:skill:)?(?:resume|\u0440\u0435\u0437\u044e\u043c\u0435?)/u.source;
+// A dotted filename such as resume.log is a task argument, not the skill name.
+const CANCEL_END = /[ \t]*(?:[.!?,\u2026](?![\p{L}\p{N}_])|[\r\n]|$)/u.source;
+const CANCEL_ON_COMMAND_LINE = new RegExp(`^${CANCEL_PREFIX}${CANCEL_ACTION}(?:${CANCEL_TARGET})?${CANCEL_END}`, 'iu');
+const CANCEL_BELOW_COMMAND = new RegExp(`^${CANCEL_PREFIX}(?:\\r?\\n[^\\S\\r\\n]*)+${CANCEL_ACTION}${CANCEL_TARGET}${CANCEL_END}`, 'iu');
+
 function wantsResume(prompt) {
   const command = LEADING_RESUME.exec(prompt);
-  return command !== null && !CANCEL_RESUME.test(prompt.slice(command[0].length));
+  if (!command) return false;
+  const tail = prompt.slice(command[0].length);
+  return !CANCEL_ON_COMMAND_LINE.test(tail) && !CANCEL_BELOW_COMMAND.test(tail);
 }
 // The owner's word mid-turn (2.8, epic OW, OW2; AGENT_GUIDE.md \u2192 "The owner's word mid-turn"): a message that OPENS with "stop"
 // (or its Russian word) is an order to stop \u2014 obeyed even in doubt of its author, the price is asymmetric. An AMPLIFIER of the canon
@@ -22724,7 +22736,10 @@ reachable from that session). The Codex registrations were updated for KAIF 2.10
 | **Cline** | *(not supported)* | ❌ | ❌ | ❌ hooks are SDK plugins (TS/JS objects), not config-invoked commands |
 | **Zoo Code** | *(markdown ritual)* | — | — | — no hook mechanism |
 
-**The resume-word hook** reads `prompt` on UserPromptSubmit in Claude Code and Codex. The Cursor,
+**The resume-word hook** reads `prompt` on UserPromptSubmit in Claude Code and Codex. A prompt such as
+`resume — cancel` emits no resume order. On the first nonblank line below the command, put
+`cancel resume` (or its Russian equivalent) to cancel the ritual. Task instructions such as
+`Do not run tests` keep the entry order in effect. The Cursor,
 Copilot and Antigravity samples omit it (prompt field not verified for those three clients).
 
 **The clock hook — `clock-now.mjs` (2.10, epic PT).** In Codex it supplies the time on prompt and asks

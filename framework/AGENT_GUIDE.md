@@ -625,9 +625,9 @@ nothing in the tree says so.
    "continue" is the kick's word (`/kaif-go`), and an alias shared by two skills is resolved by the
    skill whose rule names it.
 2. **The same word mid-sentence stays prose** ("keep reading resume.log") — position decides; an imperative before it is still
-   the order ("run resume", its Russian mirror — how two field sessions were opened), the Russian noun as a heading ("Summary:"
-   in that language, a colon after it) stays prose. Any other first word from the family fires — one extra entry ritual is
-   cheaper than one skipped.
+   the order ("run resume"). The Russian noun with a colon is a heading. An explicit cancellation
+   such as `resume — cancel` cancels the ritual. The first nonblank line below can also cancel it
+   by naming the skill, as in `cancel resume`. A task instruction such as `Do not run tests` keeps the entry order.
 3. **The mechanical half — `.kaif/hooks/prompt-resume-word.mjs`** (optional refresh-hooks module,
    wiring in its README) reads the first word of every prompt and injects the order; silent on all
    other messages. The rule is complete without it; the hook makes it hard to forget. `/fable-judge`

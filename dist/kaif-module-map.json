@@ -1,6 +1,6 @@
 {
   "framework": "KAIF",
-  "version": "2.11-rc1",
+  "version": "2.11-rc2",
   "released": "2026-12-10",
   "moduleCount": 845,
   "files": {
@@ -215,7 +215,7 @@
       {
         "signature": "### A leading skill word is an order — the first word of the owner's message",
         "class": "static",
-        "sha256": "6ee470ca25b4f21d44835d8964397c4e81d0bef89bd572d787802ebcab9fa031",
+        "sha256": "a99dcd993e22f595d51b2006a3c17fb104bea91b5b3e4c6e106dfae2e820f387",
         "lines": [
           616,
           635
@@ -5755,10 +5755,10 @@
       {
         "signature": "## Other agent systems",
         "class": "static",
-        "sha256": "eb203cbe2a3c9652f9264c0c4b5f4b872aa02f52c30aa38ad96c80f83f38391e",
+        "sha256": "02df51d30f02883c701f32796f6e62ab3c6cfe69cf005e61fee824313deecda4",
         "lines": [
           224,
-          357
+          360
         ]
       }
     ],

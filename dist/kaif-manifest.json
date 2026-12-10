@@ -1,14 +1,14 @@
 {
   "framework": "KAIF",
-  "version": "2.11-rc1",
+  "version": "2.11-rc2",
   "released": "2026-12-10",
   "codename": "",
   "sha256": {
     "KAIF-CORE.mjs": "95995274321abf3926ad1ec83fef1590c3da7a11a1dec73802f5a391e9665ea9",
-    "KAIF-CORE-BUNDLE.md": "24fe34e0ff2806d4bbe5c1bae9a59fc55f69862703bdd50bedf7a4303bba2e0d"
+    "KAIF-CORE-BUNDLE.md": "c7d0f8cca9a64fe0e7b2545493ac46d8f1189182e6e637003371e320efd3b2e9"
   },
   "sourceTree": {
-    "sha256": "9b81de175b86a8305a6ac36d902b71b4c0f23de8e5e5cc5d4cea0ae96f2e388d",
+    "sha256": "3b5f3ecc4c7e31f2e6b4e47d1dca427c8fa56c460027741709363656de6865eb",
     "files": 230
   },
   "prerelease": "2.11",

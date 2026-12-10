@@ -85,12 +85,21 @@ function projectRoot(cwd) {
 // by a colon, "Summary: ..." in that language \u2014 is prose, not an order. The verbs: run \u00b7 do \u00b7 execute \u00b7 start and the Russian
 // "execute \u00b7 launch \u00b7 do \u00b7 begin" (Unicode escapes, same invariant). An English "resume:" keeps firing \u2014 the boundary is the noun.
 const LEADING_RESUME = /^\s*(?:(?:run|do|execute|start|\u0432\u044b\u043f\u043e\u043b\u043d\u0438|\u0437\u0430\u043f\u0443\u0441\u0442\u0438|\u0441\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0447\u043d\u0438)\s+)?\/?(?:resume|\u0440\u0435\u0437\u044e\u043c[\u0430-\u044f\u0451]*(?![\p{L}\p{N}_])(?!\s*:))(?![\p{L}\p{N}_])/iu;
-// #222: an explicit cancellation can follow the name. A negative instruction with
-// its own object ("do not run tests") still belongs to the task below the command.
-const CANCEL_RESUME = /^[^\S\r\n]*[:,-]?[^\S\r\n]*(?:don't|don\u2019t|do[ \t]+not|cancel|stop|\u043e\u0442\u043c\u0435\u043d\u0430|\u043d\u0435[ \t]+(?:\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0434\u043e|\u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0439|\u0432\u044b\u043f\u043e\u043b\u043d\u044f\u0439))(?:[ \t]+\/?resume)?[ \t]*(?:[.!?,…]|[\r\n]|$)/iu;
+// #222, #228: on the command line the target is implicit. On the first
+// nonblank line below it, require the skill name to distinguish it from a task.
+const CANCEL_PREFIX = /[^\S\r\n]*(?:[:,\u2013\u2014-][^\S\r\n]*)?/u.source;
+const CANCEL_ACTION = /(?:don't|don\u2019t|do[ \t]+not|cancel|stop|\u043e\u0442\u043c\u0435\u043d\u0430|\u043d\u0435[ \t]+(?:\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0434\u043e|\u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0439|\u0432\u044b\u043f\u043e\u043b\u043d\u044f\u0439))/u.source;
+const CANCEL_TARGET = /[ \t]+(?:(?:run|do|execute|start)[ \t]+)?\/?(?:skill:)?(?:resume|\u0440\u0435\u0437\u044e\u043c\u0435?)/u.source;
+// A dotted filename such as resume.log is a task argument, not the skill name.
+const CANCEL_END = /[ \t]*(?:[.!?,\u2026](?![\p{L}\p{N}_])|[\r\n]|$)/u.source;
+const CANCEL_ON_COMMAND_LINE = new RegExp(`^${CANCEL_PREFIX}${CANCEL_ACTION}(?:${CANCEL_TARGET})?${CANCEL_END}`, 'iu');
+const CANCEL_BELOW_COMMAND = new RegExp(`^${CANCEL_PREFIX}(?:\\r?\\n[^\\S\\r\\n]*)+${CANCEL_ACTION}${CANCEL_TARGET}${CANCEL_END}`, 'iu');
+
 function wantsResume(prompt) {
   const command = LEADING_RESUME.exec(prompt);
-  return command !== null && !CANCEL_RESUME.test(prompt.slice(command[0].length));
+  if (!command) return false;
+  const tail = prompt.slice(command[0].length);
+  return !CANCEL_ON_COMMAND_LINE.test(tail) && !CANCEL_BELOW_COMMAND.test(tail);
 }
 // The owner's word mid-turn (2.8, epic OW, OW2; AGENT_GUIDE.md \u2192 "The owner's word mid-turn"): a message that OPENS with "stop"
 // (or its Russian word) is an order to stop \u2014 obeyed even in doubt of its author, the price is asymmetric. An AMPLIFIER of the canon

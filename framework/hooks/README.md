@@ -249,7 +249,10 @@ reachable from that session). The Codex registrations were updated for KAIF 2.10
 | **Cline** | *(not supported)* | ❌ | ❌ | ❌ hooks are SDK plugins (TS/JS objects), not config-invoked commands |
 | **Zoo Code** | *(markdown ritual)* | — | — | — no hook mechanism |
 
-**The resume-word hook** reads `prompt` on UserPromptSubmit in Claude Code and Codex. The Cursor,
+**The resume-word hook** reads `prompt` on UserPromptSubmit in Claude Code and Codex. A prompt such as
+`resume — cancel` emits no resume order. On the first nonblank line below the command, put
+`cancel resume` (or its Russian equivalent) to cancel the ritual. Task instructions such as
+`Do not run tests` keep the entry order in effect. The Cursor,
 Copilot and Antigravity samples omit it (prompt field not verified for those three clients).
 
 **The clock hook — `clock-now.mjs` (2.10, epic PT).** In Codex it supplies the time on prompt and asks
