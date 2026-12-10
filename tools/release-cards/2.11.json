@@ -4,12 +4,12 @@
     "edition": "Krinik AI Framework",
     "kicker": "New release",
     "heading": "What’s new",
-    "adapted": "Adapted for",
+    "adapted": "Support",
     "platforms": [
-      ["Codex", "VS Code · Windows"],
-      ["Claude Code", "Context tools"]
+      ["Codex", ""],
+      ["KIMI", "WIP"]
     ],
-    "highlights": ["Quiet test reminders", "Codex handover fixes", "One autonomous procedure", "Project consolidation", "Polished Russian on request", "One Claude closure monitor"]
+    "highlights": ["Quiet test reminders", "Codex handover fixes", "One autonomous procedure", "Project consolidation", "Polished Russian on request", "Owner requests take priority"]
   },
   "ru": {
     "edition": "Криник АИ Фреймворк",
@@ -17,9 +17,9 @@
     "heading": "Что нового",
     "adapted": "Поддержка",
     "platforms": [
-      ["Codex", "VS Code · Windows"],
-      ["Claude Code", "Контроль окна"]
+      ["Codex", ""],
+      ["KIMI", "WIP"]
     ],
-    "highlights": ["Тихие напоминания о тестах", "Исправления эстафеты Codex", "Общий автономный цикл", "Консолидация знаний", "Чистый русский по запросу", "Один монитор Claude"]
+    "highlights": ["Тихие напоминания о тестах", "Исправления эстафеты Codex", "Общий автономный цикл", "Консолидация знаний", "Чистый русский по запросу", "Приоритет задач владельца"]
   }
 }

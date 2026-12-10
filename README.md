@@ -26,7 +26,7 @@
 
 **KAIF — Krinik AI Framework — a context-resilient, fundamental strategic-operational methodological framework for AI agents: resilience to context loss and discipline of autonomy.**
 
-KAIF 2.11 focuses on **Codex in VS Code on Windows**. Open a chat with `$resume` to read the project rules and pick up the previous handover. Use `$autoloop` for approved work through a queue or until a named time.
+KAIF gives different agent systems a common workflow. Use `resume` to load the project rules and pick up the previous handover. Use `autoloop` to work through an approved queue or until a named time.
 
 <a href="reports/RELEASE_NOTES_2.11.md">Release notes</a> · [Download releases](https://github.com/MikalaiKryvusha/KAIF/releases)
 
@@ -104,7 +104,7 @@ The context monitor reserves time for a handover. The next chat starts from the 
 ### 2.2. Installation procedure
 
 1. Download [`KAIF.md`](https://github.com/MikalaiKryvusha/KAIF/releases/latest/download/KAIF.md) and put it in your project root.
-2. Open the project in Codex for VS Code on Windows. Ask the agent to *“Install KAIF from KAIF.md for Codex. My working language is English. Use GOAL.md if it exists.”* You can ask for Russian or for an anonymous deployment in the same prompt.
+2. Open the project in your agent system. Ask the agent to *“Install KAIF from KAIF.md. My working language is English. Use GOAL.md if it exists.”* You can name the target agent systems or ask for Russian or an anonymous deployment in the same prompt.
 3. Review any installer permission prompt from your agent system. When the task has wired the project hooks, approve them in **Codex Settings → Hooks**.
 4. Open a fresh chat in the same trusted project folder. Use `$resume` to start the project workflow. Ask the agent to run `node .kaif/hooks/context-window.mjs --alive` to verify that this chat received a hook event.
 5. Add your project goal to `GOAL.md` if you have one ready. The agent uses that file to prepare its plan and maps.
@@ -338,7 +338,7 @@ science · design · business; a new sphere is authored at deploy time from the 
 
 ### 7.2. Agent systems
 
-**Codex for VS Code on Windows** is the primary target of KAIF 2.11. Codex discovers project skills in `.agents/skills/` and calls them with `$<name>`. Installation and update register 18 project hooks when no work areas are configured. Select the workspace spelling approved in Codex if drive-letter case makes the same folder appear with different trust states.
+Codex discovers project skills in `.agents/skills/` and calls them with `$<name>`. Installation and update register 18 project hooks when no work areas are configured. If drive-letter case changes how Codex treats the folder on Windows, use the workspace path you approved in Codex.
 
 The installer also prepares skill copies for Claude Code, Kimi Code, Grok Build, Cline, and Zoo Code. A universal `AGENTS.md` provides instructions for clients that use it. The Kimi Code adapter is WIP and development is paused. A long Kimi chat can compact before its handover is complete.
 
@@ -429,7 +429,7 @@ artifacts are never hand-edited.
 
 ### 8.4. Limitations of the current version
 
-1. The release acceptance path is Codex for VS Code on Windows. The Kimi Code adapter is WIP. Automatic opening of a fresh VS Code chat is outside the release.
+1. The Kimi Code adapter is WIP. In VS Code, open a fresh chat from the client. The release notes list the tested environments.
 2. Skill copies and hook coverage depend on the agent system. The [hook guide](framework/hooks/README.md) lists the supported events and the setup for each client.
 3. The sandbox polygon (28 suites) exercises installation, updates, and the shipped mechanics. Live chat behavior is checked in a trusted Codex thread.
 4. English and Russian are maintained. The other language packs retain their published translations and trigger aliases.
@@ -470,7 +470,7 @@ Use it, copy it, modify it, ship it — including on the framework's own project
 
 **КАИФ — Криник АИ Фреймворк — контекстоустойчивый фундаментальный стратегическо-операционный методологический фреймворк для ИИ-агентов: устойчивость к потере контекста и дисциплина автономности.**
 
-Основная система версии 2.11 — **Codex в VS Code на Windows**. Команда `$resume` возвращает агенту правила проекта и эстафету прошлого чата. Команда `$autoloop` запускает согласованную очередь задач до её конца или до заданного времени.
+KAIF задаёт общий порядок работы для разных агентских систем. Навык `resume` загружает правила проекта и передаёт агенту записи из предыдущего чата. Навык `autoloop` запускает согласованную очередь задач и ведёт её до завершения или до заданного времени.
 
 <a href="reports/RELEASE_NOTES_2.11.md">Изменения версии</a> · [Скачать выпуски](https://github.com/MikalaiKryvusha/KAIF/releases)
 
@@ -547,7 +547,7 @@ Use it, copy it, modify it, ship it — including on the framework's own project
 ### 2.2. Порядок установки
 
 1. Скачайте [`KAIF.md`](https://github.com/MikalaiKryvusha/KAIF/releases/latest/download/KAIF.md) и положите файл в корень проекта.
-2. Откройте проект в Codex для VS Code на Windows. Попросите агента установить KAIF. Например, *«Установи KAIF из KAIF.md для Codex. Мой рабочий язык русский. Прочитай GOAL.md, если он есть»*. В той же просьбе можно указать анонимный режим.
+2. Откройте проект в своей агентской системе и попросите агента установить KAIF. Например, *«Установи KAIF из KAIF.md. Мой рабочий язык русский. Прочитай GOAL.md, если он есть»*. В той же просьбе можно указать нужные агентские системы или анонимный режим.
 3. Просмотрите запрос на запуск установщика, если агентская система его покажет. Когда агент подключит проектные хуки, одобрите их в **Codex Settings → Hooks**.
 4. Откройте новый чат в той же доверенной папке. Вызовите `$resume`. Для проверки хуков попросите агента выполнить `node .kaif/hooks/context-window.mjs --alive`. Команда покажет, получил ли текущий чат событие хука.
 5. Запишите цель в `GOAL.md`, если она уже сформулирована. Агент использует её для плана и карт проекта.
@@ -781,7 +781,7 @@ origin и удаление делают свои навыки — попроси
 
 ### 7.2. Агентские системы
 
-**Codex для VS Code на Windows** является основной системой KAIF 2.11. Codex читает навыки в `.agents/skills/` и вызывает их через `$<имя>`. Для проекта без зарегистрированных направлений установка и обновление добавляют 18 обработчиков. Если доверие на Windows различается для двух написаний одного пути, откройте папку в том написании, которое вы одобрили в Codex.
+Codex читает проектные навыки в `.agents/skills/` и вызывает их через `$<имя>`. Если в проекте нет зарегистрированных направлений, установка и обновление добавляют 18 обработчиков. Если на Windows Codex различает два написания пути по регистру буквы диска, откройте папку по пути, который вы одобрили в Codex.
 
 Установщик также создаёт копии навыков для Claude Code, Kimi Code, Grok Build, Cline и Zoo Code. Для систем, которые читают `AGENTS.md`, предусмотрен общий файл инструкций. Адаптер Kimi Code находится в состоянии WIP, работа над ним приостановлена. Длинный чат Kimi может сжаться до передачи эстафеты.
 
@@ -872,7 +872,7 @@ interviews/ homeworks/ reports/       (в каждой свой README)
 
 ### 8.4. Ограничения текущей версии
 
-1. Приёмка версии проходит в Codex для VS Code на Windows. Адаптер Kimi Code находится в состоянии WIP. Новый чат VS Code открывает пользователь.
+1. Адаптер Kimi Code находится в разработке. Новый чат VS Code открывает пользователь. Среды испытаний перечислены в релизных примечаниях.
 2. Расположение навыков и состав подключаемых хуков зависят от агентской системы. События и команды подключения описаны в [руководстве по хукам](framework/hooks/README.md).
 3. Песочный полигон (28 сводов) проверяет установку, обновление и машинерию поставки. Работу хуков в чате проверяют в доверенном треде Codex.
 4. KAIF поддерживает английскую и русскую локализации. Остальные пакеты содержат ранее опубликованные переводы и фразы вызова навыков.
