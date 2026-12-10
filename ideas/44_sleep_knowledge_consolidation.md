@@ -2,7 +2,7 @@
 
 > **Создан:** 2026-12-10.
 > **Родитель:** [KAIF #226](https://github.com/MikalaiKryvusha/KAIF/issues/226).
-> **Статус:** ✅ Принято в 2.11 владельцем 2026-12-10 12:28 +03:00, №182. Имя команды — `/sleep-project-consolidation`. Один итоговый отчёт.
+> **Статус:** ✅ Реализовано в 2.11 по решению №182. Имя команды — `/sleep-project-consolidation`. Один итоговый отчёт. [Пилот T5](../testcases/reports/2026-12-10_kaif_2.11_consolidation_and_russian_skills.md).
 > **Вовне:** —
 
 ## Вектор цели (Achieve)

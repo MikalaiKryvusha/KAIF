@@ -128,7 +128,7 @@ below.
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/layers-en-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/layers-en-light.svg">
-    <img src="assets/layers-en-light.svg" width="880" alt="What a deployed KAIF consists of, in four layers: Commands (38 repeatable rituals you invoke by name) — you work here; State and knowledge, and Rules of work (plain markdown, versioned with the project) — the agent maintains these; Machinery (.kaif/, checksum verification, update by file provenance, 6 agent systems, 10 languages) — installed and updated mechanically.">
+    <img src="assets/layers-en-light.svg" width="880" alt="What a deployed KAIF consists of, in four layers: Commands (40 repeatable rituals you invoke by name) — you work here; State and knowledge, and Rules of work (plain markdown, versioned with the project) — the agent maintains these; Machinery (.kaif/, checksum verification, update by file provenance, 6 agent systems, 10 languages) — installed and updated mechanically.">
   </picture>
 </p>
 
@@ -194,7 +194,7 @@ The closing guard reserves the required operations for handover. If Codex tries 
    are appended at deploy time; the skill bodies stay English.
 2. Skills are generated for six agent systems at once — Claude Code, Codex, Kimi Code, Grok Build, Cline,
    Zoo Code — plus the universal `AGENTS.md`; the canonical copies live in `.kaif/skills-canonical/`.
-3. Thirty-eight skills are deployed.
+3. Forty skills are deployed.
 
 Table 3 — The skills
 
@@ -212,6 +212,8 @@ Table 3 — The skills
 | `/refresh-context` | Re-read the master plan, the maps and the open backlog mid-marathon — rebuild the big picture. |
 | `/check-backlog` | Audit `bugs/` + `ideas/` + `plans/`: list what is open, tag the finished `DONE`. |
 | `/experience` | Capture a lesson into `EXPERIENCE.md` — or recall lessons by tags before a task. |
+| `/sleep-project-consolidation` | Review accumulated work and propose lasting project knowledge in one report. Approve individual edits before the agent applies them. |
+| `/russian-writing` | Request polished Russian. The agent reads the rules and guide from the installed skill, writes the text and checks the result. |
 | `/report-bug` | File a defect document in `bugs/` by the canon — one file per bug. |
 | `/bug-research` | Deep investigation without code edits — mandatory after 3 failed blind fixes. |
 | `/propose-idea` | Propose a feature as an `ideas/` document — implemented only after the owner's approval. |
@@ -390,7 +392,7 @@ KAIF.jpg                              the logo
 framework/                            the canonical universal templates (the payload)
   _intro.md                           the narrative of the full core
   installer/                          KAIF-CORE.mjs (the machinery) · KAIF-LOADER.mjs · the thin core's narrative
-  skills/                             38 skill templates (one directory per skill)
+  skills/                             40 skill templates (one directory per skill)
   spheres/                            sphere libraries: programming · science · design · business · _template · _index
   adapters/                           11 agent-system adapters (six skill-target systems + fallback and archived ones)
   templates/_owner-voice-template.md  the owner-voice portrait skeleton (ships to .kaif/)
@@ -430,8 +432,8 @@ artifacts are never hand-edited.
 2. Skill copies and hook coverage depend on the agent system. The [hook guide](framework/hooks/README.md) lists the supported events and the setup for each client.
 3. The sandbox polygon (28 suites) exercises installation, updates, and the shipped mechanics. Live chat behavior is checked in a trusted Codex thread.
 4. English and Russian are maintained. The other language packs retain their published translations and trigger aliases.
-5. The delivery holds 14 documents + 7 READMEs + 38 skills + 1 unpacker = 60 embedded files;
-   200 bundle blocks; 849 modules.
+5. The delivery holds 14 documents + 7 READMEs + 40 skills + 1 unpacker = 62 embedded files;
+   205 bundle blocks; 845 modules.
 
 ## License
 
@@ -567,7 +569,7 @@ Use it, copy it, modify it, ship it — including on the framework's own project
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/layers-ru-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/layers-ru-light.svg">
-    <img src="assets/layers-ru-light.svg" width="880" alt="Из чего состоит развёрнутый KAIF, четыре слоя: Команды (38 повторяемых ритуалов — вызов по имени) — этим слоем пользуетесь вы; Состояние и знание и Правила работы (обычный markdown, версионируется вместе с проектом) — их ведёт агент; Механика (.kaif/, сверка контрольных сумм, обновление по происхождению файла, 6 систем, 10 языков) — ставится и обновляется механически.">
+    <img src="assets/layers-ru-light.svg" width="880" alt="Из чего состоит развёрнутый KAIF, четыре слоя: Команды (40 повторяемых ритуалов — вызов по имени) — этим слоем пользуетесь вы; Состояние и знание и Правила работы (обычный markdown, версионируется вместе с проектом) — их ведёт агент; Механика (.kaif/, сверка контрольных сумм, обновление по происхождению файла, 6 систем, 10 языков) — ставится и обновляется механически.">
   </picture>
 </p>
 
@@ -633,7 +635,7 @@ Use it, copy it, modify it, ship it — including on the framework's own project
    тела навыков остаются английскими.
 2. Навыки генерируются сразу для шести агентских систем — Claude Code, Codex, Kimi Code, Grok Build, Cline,
    Zoo Code — плюс универсальный `AGENTS.md`; канонические копии живут в `.kaif/skills-canonical/`.
-3. Разворачиваются тридцать восемь навыков.
+3. Разворачиваются сорок навыков.
 
 Таблица 3 — Навыки
 
@@ -651,6 +653,8 @@ Use it, copy it, modify it, ship it — including on the framework's own project
 | `/refresh-context` | Перечитать мастер-план, карты и открытый беклог посреди марафона — восстановить картину. |
 | `/check-backlog` | Ревизия `bugs/` + `ideas/` + `plans/`: что открыто, сделанному — тег `DONE`. |
 | `/experience` | Зафиксировать урок в `EXPERIENCE.md` — или вспомнить уроки по тегам перед задачей. |
+| `/sleep-project-consolidation` | Разобрать накопившуюся работу и предложить, какие знания сохранить. Вы получаете один отчёт и утверждаете нужные правки по отдельности. |
+| `/russian-writing` | Попросите написать красивым русским языком. Агент прочитает ядро и методичку из установленного навыка, напишет текст и вычитает его. |
 | `/report-bug` | Завести документ дефекта в `bugs/` по канону — один файл на баг. |
 | `/bug-research` | Глубокое исследование без правок кода — обязательно после 3 неудачных слепых фиксов. |
 | `/propose-idea` | Предложить фичу документом в `ideas/` — реализация только после одобрения владельца. |
@@ -830,7 +834,7 @@ KAIF.jpg                              логотип
 framework/                            канонические универсальные шаблоны (полезная нагрузка)
   _intro.md                           нарратив полного ядра
   installer/                          KAIF-CORE.mjs (машинерия) · KAIF-LOADER.mjs · нарратив тонкого ядра
-  skills/                             38 шаблонов навыков (по директории на навык)
+  skills/                             40 шаблонов навыков (по директории на навык)
   spheres/                            библиотеки сфер: programming · science · design · business · _template · _index
   adapters/                           11 адаптеров агентских систем (шесть целевых для навыков + фолбэки и архивные)
   templates/_owner-voice-template.md  скелет портрета голоса владельца (едет в .kaif/)
@@ -870,8 +874,8 @@ interviews/ homeworks/ reports/       (в каждой свой README)
 2. Расположение навыков и состав подключаемых хуков зависят от агентской системы. События и команды подключения описаны в [руководстве по хукам](framework/hooks/README.md).
 3. Песочный полигон (28 сводов) проверяет установку, обновление и машинерию поставки. Работу хуков в чате проверяют в доверенном треде Codex.
 4. KAIF поддерживает английскую и русскую локализации. Остальные пакеты содержат ранее опубликованные переводы и фразы вызова навыков.
-5. В поставке 14 документов + 7 README + 38 навыков + 1 распаковщик = 60 встроенных файлов;
-   200 блоков бандла; 849 модулей.
+5. В поставке 14 документов + 7 README + 40 навыков + 1 распаковщик = 62 встроенных файлов;
+   205 блоков бандла; 845 модулей.
 
 ## Лицензия
 

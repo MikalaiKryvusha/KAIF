@@ -9,7 +9,7 @@
   "version": "2.10",
   "released": "2026-12-05",
   "build": {
-    "sourceTree": "a524134195534541dd8b655be4b9dfd3e6383ac0bb0c58c1f25e6a424120fd4c",
+    "sourceTree": "b2e20129ec89203e34650e92d417bfc17254627211d681deb916c0952a85e589",
     "prerelease": null
   },
   "templateNotes": [
@@ -491,6 +491,10 @@
     ".kaif/skills-canonical/report-bug/SKILL.md": "framework/skills/report-bug/SKILL.md",
     ".kaif/skills-canonical/resume/SKILL.md": "framework/skills/resume/SKILL.md",
     ".kaif/skills-canonical/revision/SKILL.md": "framework/skills/revision/SKILL.md",
+    ".kaif/skills-canonical/russian-writing/references/russian-rules.md": "framework/skills/russian-writing/references/russian-rules.md",
+    ".kaif/skills-canonical/russian-writing/references/russian-writing-guide.md": "framework/skills/russian-writing/references/russian-writing-guide.md",
+    ".kaif/skills-canonical/russian-writing/SKILL.md": "framework/skills/russian-writing/SKILL.md",
+    ".kaif/skills-canonical/sleep-project-consolidation/SKILL.md": "framework/skills/sleep-project-consolidation/SKILL.md",
     ".kaif/skills-canonical/strict-code-review/SKILL.md": "framework/skills/strict-code-review/SKILL.md",
     ".kaif/skills-canonical/team-deployment/references/team-adopt.md": "framework/skills/team-deployment/references/team-adopt.md",
     ".kaif/skills-canonical/team-deployment/references/team-ci-template.md": "framework/skills/team-deployment/references/team-ci-template.md",
@@ -3377,14 +3381,14 @@ project's working language); **OTHER KAIF documents** — the project's local "h
 
 ## 6. The skill system
 
-Thirty-eight skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
+Forty skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
 mirrored into every declared agent system (§7.3). Groups:
 
 - **Session:** `resume` (read ALL canon documents, pick one main thing) · `pause` (soft-park the
   chat: logical stopping point, green tree, local commit, NO pushes) · `end-chat-soft` (the unhurried full closure; since 2.7, epic SF — origin issue #67 — the farewell report answers `Standing falsehood: none` or names the statement and the places it was corrected in; the force closure carries the same line as one phrase) + `end-chat-force` (the urgent capture-and-go closure:
   STATUS handover, judge, commit AND push) · `refresh-context` · `check-backlog`.
 - **Autonomy:** `autoloop` is the procedure for both end conditions in the table below. `dayloop`, `nightloop` and `guarded-loop` are compatibility entries. Every item has a verification and judge pass. The main thread records the owner's decisions and preserves the run's bounds when handing over.
-- **Knowledge:** `experience` · `report-bug` · `bug-research` · `propose-idea` · `interview`.
+- **Knowledge:** `experience` · `report-bug` · `bug-research` · `propose-idea` · `interview` · `sleep-project-consolidation` (read-only project review, one report, application after approval).
 - **Owner contour (2.1):** `owner-voice` (a stylometric portrait of the owner's written voice from
   their own texts; portrait and rewrite modes, the skeleton ships as
   `.kaif/_owner-voice-template.md`, and the filled portrait lives at the project root as the
@@ -3395,7 +3399,7 @@ mirrored into every declared agent system (§7.3). Groups:
   `plan-epic` (the full ladder for heavy work: industry web-recon + local recon → research doc →
   meta-plan with phases → operational plan of the NEXT phase only).
 - **Vision:** `revision` · `fix-vision` · `what-next` · `help-kaif` (reads THIS reference).
-- **Canon writing:** `derive-styleguide` (§13.4).
+- **Writing:** `derive-styleguide` (§13.4) · `russian-writing` (explicit style request, with Russian rules and examples shipped as local references).
 - **Strict code review:** `strict-code-review` enables independent review of each finished code change for the current chat at the owner’s request. After fixes a fresh reviewer checks the revised diff until a round finds no confirmed defects.
 - **Code quality (2.1):** `code-revision` — the periodic reading revision of the codebase by the
   strongest model: zoned parallel reviewers armed with the project's paid-for failure classes
@@ -8927,6 +8931,107 @@ to fill it, and pause. The master plan is derived from the goal, never guessed i
 - `MASTER_PLAN.md` is a **living reference**, not a task — never DONE-tag it.
 - The relationship is one-directional: `GOAL.md` drives `MASTER_PLAN.md`, which drives `plans/NN_*.md`.
   Keep it flowing that way — don't let the plan drift from the goal.
+``````
+
+> **FILE: `.kaif/skills-canonical/russian-writing/SKILL.md`** — replace the command placeholders with the project's real commands
+
+``````md
+---
+name: russian-writing
+description: Write or revise elegant, natural Russian on request, including «напиши красивым русским языком» or «вычитай русский текст». Read the local KAIF rules and guide before drafting. Ordinary Russian-language requests follow the normal workflow.
+---
+
+# /russian-writing
+
+Use this skill when the user explicitly asks for natural, well-crafted Russian or for an edit of Russian style. Apply the requested genre and level of formality.
+
+1. Before drafting, read both shipped references from this installed skill: [Russian writing rules](references/russian-rules.md) and [the Russian writing guide](references/russian-writing-guide.md). The materials are included with KAIF and can be used offline.
+2. Preserve the author's meaning, facts, technical identifiers, direct quotations and the requested level of detail. Write or revise the Russian text using the rules and the genre examples.
+3. Read the resulting text as Russian. Check who acts in each sentence, how each action is named, what pronouns refer to, and whether the punctuation follows the syntax. For an edit, compare the revised text with the original and restore any meaning or distinction lost in rewriting.
+4. Return the requested text. Keep the references and the language check in the working context unless the user asks for an explanation.
+``````
+
+> **FILE: `.kaif/skills-canonical/russian-writing/references/russian-rules.md`** — verbatim
+
+``````md
+# Ядро чистого русского языка
+
+1. **Назовите действующего.** Поставьте в подлежащее того, кто выполняет действие, если он известен. Безличная форма уместна, когда деятеля нет или он несущественен.
+2. **Выразите действие глаголом.** Раскрывайте отглагольные существительные, которые скрывают, кто и что делает. Устойчивый термин сохраняйте, если без него теряется точность.
+3. **Дайте местоимению ясный адрес.** Местоимение относится к одному понятному слову. При двусмысленности повторите точное название.
+4. **Держите мысль целиком.** Начинайте с известного читателю, новое сообщайте в естественной позиции. Делите длинное предложение там, где начинается вторая мысль.
+5. **Проверяйте сочетаемость.** Ищите естественную русскую связь слов. Избавляйтесь от английского каркаса и цепочек родительных падежей, мешающих понять связи.
+6. **Сохраняйте смысловые различия.** Возможность, предположение, требование и факт выражайте разными средствами. Названия, числа, область действия и условия сохраняйте точно.
+7. **Выбирайте регистр по жанру.** В инструкции укажите действие и результат. В справочном тексте дайте определение. В деловом сообщении сообщите конкретное состояние и следующий шаг.
+8. **Ставьте знаки по синтаксису.** Тире сохраняется, когда его требует или допускает конструкция. Если знак прикрывает пропущенное действие, восстановите сказуемое. Запятую ставьте по правилу, учитывая границы оборотов и предложений.
+9. **Убирайте шум.** Снимайте канцелярит, речевые заглушки и лишние повторы. Повтор точного термина уместен, если местоимение или замена создают двусмысленность.
+10. **Сверяйте правку с источником.** В отредактированном тексте остаются намерение, факты, исключения и уровень уверенности автора.
+``````
+
+> **FILE: `.kaif/skills-canonical/russian-writing/references/russian-writing-guide.md`** — verbatim
+
+``````md
+# Методичка чистого русского языка
+
+Сначала восстановите мысль. Одним предложением сформулируйте, кто что сделал, при каких условиях и что из этого следует. Выберите жанр, а затем напишите текст.
+
+| Если встретилась такая фраза | Возможная редакция | Что проверить |
+|---|---|---|
+| «После запуска производится проверка подключения» | «После запуска приложение проверяет подключение». | Из журнала видно, что проверку выполняет приложение. |
+| «Выполнена реализация сохранения настроек» | «Приложение сохраняет настройки». | Речь идёт о работающей функции, а не только о внесённой правке. |
+| «Когда редактор открыл отчёт, он был пуст» | «Редактор открыл отчёт. В отчёте ещё не было записей». | Пустым был отчёт, а не редактор. |
+| «Задача имеет зависимость от результата замера» | «Завершение задачи зависит от того, что покажет замер». | Результат замера определяет, можно ли завершить задачу. |
+| «Результат — в журнале. Следующий шаг — сверяем числа» | «Результат записан в журнале. Сверьте числа с исходным замером». | Первое тире возможно в краткой помете. Во второй фразе проще назвать действие. |
+| «Это может свидетельствовать о повреждении файла» | «Возможно, файл повреждён». | Предположение остаётся предположением. Если источник уже подтвердил повреждение, назовите доказательство. |
+
+## Выбор формы
+
+- **Ответ в чате.** Начните с результата или прямого ответа. Добавьте условия, от которых зависит понимание ответа.
+- **Инструкция.** Обращайтесь к читателю и сохраняйте порядок действий. Там, где шаг может завершиться по-разному, назовите ожидаемый выход.
+- **Технический отчёт.** Сначала назовите наблюдение и его источник. Отделяйте подтверждённый результат от объяснения причины.
+- **Редактура авторского текста.** Сохраняйте голос, степень категоричности и цитаты. Исправляйте ошибки в своей редакции. В прямой цитате оставляйте исходные слова.
+
+## Вычитка
+
+1. У каждого длинного предложения есть ясный центр. Разделите его, если вторая мысль затрудняет чтение первой.
+2. У каждого местоимения один понятный адрес. У каждого действия назван актор там, где это важно.
+3. Сочетания звучат естественно в выбранном жанре. Лишние связки и переводные обороты убраны.
+4. Пунктуация следует конструкции. Числа, имена, условия и степень уверенности совпадают с источником.
+5. Прочитайте готовый отрывок целиком. Если при чтении приходится додумывать, кто говорит или что произошло, восстановите связь прямо в тексте.
+``````
+
+> **FILE: `.kaif/skills-canonical/sleep-project-consolidation/SKILL.md`** — replace the command placeholders with the project's real commands
+
+``````md
+---
+name: sleep-project-consolidation
+description: Reconstruct recent work, find obsolete or duplicated material, and propose lasting knowledge in one report. Use for project consolidation, project sleep, «сон проекта» or «собери знания проекта».
+---
+
+# /sleep-project-consolidation
+
+Use the repository and its maintained records to establish the state of the project. Preserve the most useful knowledge for later sessions. Produce a single report.
+
+## Analyse the project
+
+**Keep this stage read-only.** Identify the project root and scope. Inspect Git status, active and staged changes, recent history and relevant project notes. Preserve uncommitted changes and sensitive data. Use existing evidence and static inspection. Running unfamiliar tooling, contacting external services or changing the tree requires authorization for that action.
+
+1. **Reconstruct.** Record completed work, active changes, unresolved decisions and risks. Confirm claims from the current source, tests, configuration and maintainers' decisions. Record discrepancies between observed behavior and approved requirements.
+2. **Reduce clutter.** Investigate duplication, conflicting guidance and obsolete material. Check dynamic and external references before proposing removal. Mark each candidate safe, requiring validation, or retained. State the reason and any validation needed.
+3. **Consolidate knowledge.** Consider invariants, decisions, operational procedures, lessons and open questions. Admit a durable entry when evidence supports it and a future session would benefit from finding it. Prefer one existing source of truth. Give the target file or section, evidence and proposed text or diff. Preserve consequential history.
+4. **Develop hypotheses.** Use observed connections between components to propose a small number of useful improvements. Give the anticipated effect, risk and smallest check that could resolve each hypothesis. Omit hypotheses the evidence cannot support.
+
+Attach a path, line, commit, test or other record to each material finding. Label evidence as **VERIFIED**, **CORROBORATED**, **INFERRED**, **HYPOTHESIS** or **UNKNOWN**. Put open questions beside their validation path.
+
+## Deliver one report
+
+- **State.** What the project actually contains, what changed, and what remains uncertain.
+- **Proposals.** Prioritized cleanup, knowledge updates and hypotheses. Each proposed edit has its target, evidence, and effect.
+- **Approval.** List the edits the owner can approve individually. Analysis ends at this point.
+
+## Apply approved items
+
+Check the current worktree again. Apply only the specifically approved items and preserve unrelated work. Verify the resulting diff, links and affected behavior. Update the same report with the result and any items still open. Follow the project's authorization for commits and external actions.
 ``````
 
 > **FILE: `.kaif/skills-canonical/strict-code-review/SKILL.md`** — replace the command placeholders with the project's real commands
@@ -27941,7 +28046,9 @@ NN_DONE_x.md`) плюс раздел статуса. Справочные док
   "owner-voice": "«портрет моего стиля», «пиши как я», «это не мой язык», «перепиши моим голосом», «проверь голос», «сверь со стилометрией»",
   "owner-reviews": "«сделай вычитку страницей», «отрендери интервью», «разверни контур согласований»",
   "team-deployment": "«разверни команду», «организуй команду агентов», «команда агентов», «развёртывание команды»",
-  "kaif-go": "«/go», «дальше», «поехали», «давай», «продолжай»"
+  "kaif-go": "«/go», «дальше», «поехали», «давай», «продолжай»",
+  "sleep-project-consolidation": "«сон проекта», «собери знания проекта», «разбери накопленные решения проекта»",
+  "russian-writing": "«напиши красивым русским языком», «чистый русский язык», «вычитай русский текст»"
 }
 ``````
 

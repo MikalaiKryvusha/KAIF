@@ -155,14 +155,14 @@ project's working language); **OTHER KAIF documents** — the project's local "h
 
 ## 6. The skill system
 
-Thirty-eight skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
+Forty skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
 mirrored into every declared agent system (§7.3). Groups:
 
 - **Session:** `resume` (read ALL canon documents, pick one main thing) · `pause` (soft-park the
   chat: logical stopping point, green tree, local commit, NO pushes) · `end-chat-soft` (the unhurried full closure; since 2.7, epic SF — origin issue #67 — the farewell report answers `Standing falsehood: none` or names the statement and the places it was corrected in; the force closure carries the same line as one phrase) + `end-chat-force` (the urgent capture-and-go closure:
   STATUS handover, judge, commit AND push) · `refresh-context` · `check-backlog`.
 - **Autonomy:** `autoloop` is the procedure for both end conditions in the table below. `dayloop`, `nightloop` and `guarded-loop` are compatibility entries. Every item has a verification and judge pass. The main thread records the owner's decisions and preserves the run's bounds when handing over.
-- **Knowledge:** `experience` · `report-bug` · `bug-research` · `propose-idea` · `interview`.
+- **Knowledge:** `experience` · `report-bug` · `bug-research` · `propose-idea` · `interview` · `sleep-project-consolidation` (read-only project review, one report, application after approval).
 - **Owner contour (2.1):** `owner-voice` (a stylometric portrait of the owner's written voice from
   their own texts; portrait and rewrite modes, the skeleton ships as
   `.kaif/_owner-voice-template.md`, and the filled portrait lives at the project root as the
@@ -173,7 +173,7 @@ mirrored into every declared agent system (§7.3). Groups:
   `plan-epic` (the full ladder for heavy work: industry web-recon + local recon → research doc →
   meta-plan with phases → operational plan of the NEXT phase only).
 - **Vision:** `revision` · `fix-vision` · `what-next` · `help-kaif` (reads THIS reference).
-- **Canon writing:** `derive-styleguide` (§13.4).
+- **Writing:** `derive-styleguide` (§13.4) · `russian-writing` (explicit style request, with Russian rules and examples shipped as local references).
 - **Strict code review:** `strict-code-review` enables independent review of each finished code change for the current chat at the owner’s request. After fixes a fresh reviewer checks the revised diff until a round finds no confirmed defects.
 - **Code quality (2.1):** `code-revision` — the periodic reading revision of the codebase by the
   strongest model: zoned parallel reviewers armed with the project's paid-for failure classes

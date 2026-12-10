@@ -5,11 +5,11 @@
   "codename": "Confronted KAIF",
   "sha256": {
     "KAIF-CORE.mjs": "287c3f0007def3b731162b428ee5d473288bd80d36d8c6fb3940f4d0c57d06bb",
-    "KAIF-CORE-BUNDLE.md": "4abd2e7025e457121d8cbbc1756835457e51851a7a07f347a8e5e5b345226375"
+    "KAIF-CORE-BUNDLE.md": "6c09777e345cb7032ca236c13a2e55e5bae1fe4d67ab1e85b4965ab1e72ae26d"
   },
   "sourceTree": {
-    "sha256": "a524134195534541dd8b655be4b9dfd3e6383ac0bb0c58c1f25e6a424120fd4c",
-    "files": 226
+    "sha256": "b2e20129ec89203e34650e92d417bfc17254627211d681deb916c0952a85e589",
+    "files": 230
   },
   "prerelease": null,
   "assets": {

@@ -2,7 +2,7 @@
   "framework": "KAIF",
   "version": "2.10",
   "released": "2026-12-05",
-  "moduleCount": 834,
+  "moduleCount": 845,
   "files": {
     "AGENT_GUIDE.md": [
       {
@@ -1258,7 +1258,7 @@
       {
         "signature": "## 6. The skill system",
         "class": "static",
-        "sha256": "8714fd5f03eb2bdaa9ca9d8eea5dbc2bfdb9a18a669d4d1453652e12d06cdb69",
+        "sha256": "f22fb3a6e9317cd99db243b0a48c4e17d39d7631d28669002886e8bab2e960ff",
         "lines": [
           155,
           197
@@ -4416,6 +4416,113 @@
         "lines": [
           40,
           44
+        ]
+      }
+    ],
+    ".kaif/skills-canonical/russian-writing/SKILL.md": [
+      {
+        "signature": "<preamble>",
+        "class": "static",
+        "sha256": "99fded796dea9fbed348c2758d4cb50571f462a096593cfb54d4ecccb4878dd2",
+        "lines": [
+          1,
+          5
+        ]
+      },
+      {
+        "signature": "# /russian-writing",
+        "class": "static",
+        "sha256": "69948029ccd9a8b890e4bc66f1d2b31e551befabd48362e14ed0ea2ba42336c8",
+        "lines": [
+          6,
+          14
+        ]
+      }
+    ],
+    ".kaif/skills-canonical/russian-writing/references/russian-rules.md": [
+      {
+        "signature": "# Ядро чистого русского языка",
+        "class": "static",
+        "sha256": "393c74bc9ab503600642b97d7e4a2368486fa67f66789e781c1017ee77ff6e0e",
+        "lines": [
+          1,
+          13
+        ]
+      }
+    ],
+    ".kaif/skills-canonical/russian-writing/references/russian-writing-guide.md": [
+      {
+        "signature": "# Методичка чистого русского языка",
+        "class": "static",
+        "sha256": "f7f5247724f004e63dcd2f79523084844968ac7f402a87feedd194b67a25640e",
+        "lines": [
+          1,
+          13
+        ]
+      },
+      {
+        "signature": "## Выбор формы",
+        "class": "static",
+        "sha256": "7d304539675730f28b8b9dbec906a4ba3bf24a0bcc2c87fb5768563bc2211fc3",
+        "lines": [
+          14,
+          20
+        ]
+      },
+      {
+        "signature": "## Вычитка",
+        "class": "static",
+        "sha256": "ced88c823d47a4dd966f530edabae49119e8065e39c726e3760ca0bbf027540c",
+        "lines": [
+          21,
+          28
+        ]
+      }
+    ],
+    ".kaif/skills-canonical/sleep-project-consolidation/SKILL.md": [
+      {
+        "signature": "<preamble>",
+        "class": "static",
+        "sha256": "894d0282a33e70cb9ede879e021467469338a8154c0bb0e7b371e349a6c20b3e",
+        "lines": [
+          1,
+          5
+        ]
+      },
+      {
+        "signature": "# /sleep-project-consolidation",
+        "class": "static",
+        "sha256": "42fbe9c68ee9cf3e29a2e0e20e65f304d55140f4e779ba2383e6976059306fb8",
+        "lines": [
+          6,
+          9
+        ]
+      },
+      {
+        "signature": "## Analyse the project",
+        "class": "static",
+        "sha256": "46a740078004196052d85e1f9544f983dbfb2dab4c69a96df5c496d99d6d3758",
+        "lines": [
+          10,
+          20
+        ]
+      },
+      {
+        "signature": "## Deliver one report",
+        "class": "static",
+        "sha256": "2594a422bf38e0658cee2c0ed6ae690dc2f527747d5e6b392247bc349a0672d9",
+        "lines": [
+          21,
+          26
+        ]
+      },
+      {
+        "signature": "## Apply approved items",
+        "class": "static",
+        "sha256": "e5f1a5006d699e94b80f0857f33cd23eab5522fe432d54694df488382030cf0e",
+        "lines": [
+          27,
+          30
         ]
       }
     ],

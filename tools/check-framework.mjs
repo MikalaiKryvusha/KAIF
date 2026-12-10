@@ -52,6 +52,8 @@ const CYRILLIC_DATA_CARRIERS = [
   'tools/kaif-testrun-lint.mjs',       // the RU field keywords of the run report (Работа · Контур · …) + RU selftest fixtures (2.7, TR)
   'tools/kaif-attribution-lint.mjs',   // the RU attribution patterns ("решение владельца", "по слову владельца") + the RU field line of #55 as a selftest fixture (2.7, AW)
   'tools/kaif-voice-lint.mjs',         // the RU §8 heading and column keywords of the voice portrait (паттерн · класс · подсказка · исключение) + RU selftest fixtures (2.7, VC)
+  'skills/russian-writing/references/russian-rules.md',         // Russian norms read on request by the Russian-writing skill
+  'skills/russian-writing/references/russian-writing-guide.md', // Russian examples and editing checklist for the same skill
 ];
 // The author's own name is an ATTRIBUTION, not a leaked example — it must stay in the bylines of
 // the narrative spines. Exempted as FULL phrases: a bare token ("Кот") would excuse whole sentences.

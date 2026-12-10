@@ -111,7 +111,7 @@ Unpacking produces this layout (all wrapper docs written in the owner's language
 │
 │  ── WIRING ──
 ├── .kaif/kaif.json     # deploy marker: version · released · origin · tracking · sphere · agents
-├── .kaif/skills-canonical/ # the canonical skills — 38 in all
+├── .kaif/skills-canonical/ # the canonical skills — 40 in all
 ├── package.json        # KAIF adds kaif:* handles here (respectfully; removed on uninstall)
 └── kaif-unpack.mjs     # the mechanical unpacker (transient: deleted after injection, with KAIF.md)
 ```
@@ -2895,14 +2895,14 @@ project's working language); **OTHER KAIF documents** — the project's local "h
 
 ## 6. The skill system
 
-Thirty-eight skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
+Forty skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
 mirrored into every declared agent system (§7.3). Groups:
 
 - **Session:** `resume` (read ALL canon documents, pick one main thing) · `pause` (soft-park the
   chat: logical stopping point, green tree, local commit, NO pushes) · `end-chat-soft` (the unhurried full closure; since 2.7, epic SF — origin issue #67 — the farewell report answers `Standing falsehood: none` or names the statement and the places it was corrected in; the force closure carries the same line as one phrase) + `end-chat-force` (the urgent capture-and-go closure:
   STATUS handover, judge, commit AND push) · `refresh-context` · `check-backlog`.
 - **Autonomy:** `autoloop` is the procedure for both end conditions in the table below. `dayloop`, `nightloop` and `guarded-loop` are compatibility entries. Every item has a verification and judge pass. The main thread records the owner's decisions and preserves the run's bounds when handing over.
-- **Knowledge:** `experience` · `report-bug` · `bug-research` · `propose-idea` · `interview`.
+- **Knowledge:** `experience` · `report-bug` · `bug-research` · `propose-idea` · `interview` · `sleep-project-consolidation` (read-only project review, one report, application after approval).
 - **Owner contour (2.1):** `owner-voice` (a stylometric portrait of the owner's written voice from
   their own texts; portrait and rewrite modes, the skeleton ships as
   `.kaif/_owner-voice-template.md`, and the filled portrait lives at the project root as the
@@ -2913,7 +2913,7 @@ mirrored into every declared agent system (§7.3). Groups:
   `plan-epic` (the full ladder for heavy work: industry web-recon + local recon → research doc →
   meta-plan with phases → operational plan of the NEXT phase only).
 - **Vision:** `revision` · `fix-vision` · `what-next` · `help-kaif` (reads THIS reference).
-- **Canon writing:** `derive-styleguide` (§13.4).
+- **Writing:** `derive-styleguide` (§13.4) · `russian-writing` (explicit style request, with Russian rules and examples shipped as local references).
 - **Strict code review:** `strict-code-review` enables independent review of each finished code change for the current chat at the owner’s request. After fixes a fresh reviewer checks the revised diff until a round finds no confirmed defects.
 - **Code quality (2.1):** `code-revision` — the periodic reading revision of the codebase by the
   strongest model: zoned parallel reviewers armed with the project's paid-for failure classes
@@ -3966,6 +3966,8 @@ unpacking, copy each verbatim, replacing the command placeholders (`<BUILD_COMMA
 | `refresh-context` | hygiene | Re-read the master plan, maps, and guidance; rebuild the backlog. |
 | `check-backlog` | hygiene | Walk the knowledge dirs, tag finished work DONE, return the open list. |
 | `experience` | knowledge | Capture a lesson into `EXPERIENCE.md`, or recall relevant lessons before a task. |
+| `sleep-project-consolidation` | accumulated knowledge | Reconstruct the project, find clutter and propose durable knowledge in a single report. Apply approved changes only. |
+| `russian-writing` | requested Russian style | Read the two included Russian references before writing or editing a text for a user who asks for polished Russian. |
 | `report-bug` | knowledge | File a bug document by the canon. |
 | `bug-research` | knowledge | Deep investigation without coding, after 3 failed fix attempts. |
 | `propose-idea` | knowledge | Propose a feature/improvement for the human's approval. |
@@ -8203,6 +8205,62 @@ cannot anchor in the parent is scope drift, caught before the diff.
 - Produce a plan without acceptance criteria or verification — "steps done" is not "task done"
   (`TESTING_FRAMEWORK.md`: raw output is untrusted).
 - Skip the plan because "the task is clear" — clear to THIS session; the plan is for the next one.
+``````
+
+### `.kaif/skills-canonical/russian-writing/SKILL.md`
+
+> **FILE: `.kaif/skills-canonical/russian-writing/SKILL.md`** — replace the command placeholders (`<BUILD_COMMAND>`/`<COMMIT_COMMAND>`/`<TEST_HARNESS>`) with the project's real commands
+
+``````md
+---
+name: russian-writing
+description: Write or revise elegant, natural Russian on request, including «напиши красивым русским языком» or «вычитай русский текст». Read the local KAIF rules and guide before drafting. Ordinary Russian-language requests follow the normal workflow.
+---
+
+# /russian-writing
+
+Use this skill when the user explicitly asks for natural, well-crafted Russian or for an edit of Russian style. Apply the requested genre and level of formality.
+
+1. Before drafting, read both shipped references from this installed skill: [Russian writing rules](references/russian-rules.md) and [the Russian writing guide](references/russian-writing-guide.md). The materials are included with KAIF and can be used offline.
+2. Preserve the author's meaning, facts, technical identifiers, direct quotations and the requested level of detail. Write or revise the Russian text using the rules and the genre examples.
+3. Read the resulting text as Russian. Check who acts in each sentence, how each action is named, what pronouns refer to, and whether the punctuation follows the syntax. For an edit, compare the revised text with the original and restore any meaning or distinction lost in rewriting.
+4. Return the requested text. Keep the references and the language check in the working context unless the user asks for an explanation.
+``````
+
+### `.kaif/skills-canonical/sleep-project-consolidation/SKILL.md`
+
+> **FILE: `.kaif/skills-canonical/sleep-project-consolidation/SKILL.md`** — replace the command placeholders (`<BUILD_COMMAND>`/`<COMMIT_COMMAND>`/`<TEST_HARNESS>`) with the project's real commands
+
+``````md
+---
+name: sleep-project-consolidation
+description: Reconstruct recent work, find obsolete or duplicated material, and propose lasting knowledge in one report. Use for project consolidation, project sleep, «сон проекта» or «собери знания проекта».
+---
+
+# /sleep-project-consolidation
+
+Use the repository and its maintained records to establish the state of the project. Preserve the most useful knowledge for later sessions. Produce a single report.
+
+## Analyse the project
+
+**Keep this stage read-only.** Identify the project root and scope. Inspect Git status, active and staged changes, recent history and relevant project notes. Preserve uncommitted changes and sensitive data. Use existing evidence and static inspection. Running unfamiliar tooling, contacting external services or changing the tree requires authorization for that action.
+
+1. **Reconstruct.** Record completed work, active changes, unresolved decisions and risks. Confirm claims from the current source, tests, configuration and maintainers' decisions. Record discrepancies between observed behavior and approved requirements.
+2. **Reduce clutter.** Investigate duplication, conflicting guidance and obsolete material. Check dynamic and external references before proposing removal. Mark each candidate safe, requiring validation, or retained. State the reason and any validation needed.
+3. **Consolidate knowledge.** Consider invariants, decisions, operational procedures, lessons and open questions. Admit a durable entry when evidence supports it and a future session would benefit from finding it. Prefer one existing source of truth. Give the target file or section, evidence and proposed text or diff. Preserve consequential history.
+4. **Develop hypotheses.** Use observed connections between components to propose a small number of useful improvements. Give the anticipated effect, risk and smallest check that could resolve each hypothesis. Omit hypotheses the evidence cannot support.
+
+Attach a path, line, commit, test or other record to each material finding. Label evidence as **VERIFIED**, **CORROBORATED**, **INFERRED**, **HYPOTHESIS** or **UNKNOWN**. Put open questions beside their validation path.
+
+## Deliver one report
+
+- **State.** What the project actually contains, what changed, and what remains uncertain.
+- **Proposals.** Prioritized cleanup, knowledge updates and hypotheses. Each proposed edit has its target, evidence, and effect.
+- **Approval.** List the edits the owner can approve individually. Analysis ends at this point.
+
+## Apply approved items
+
+Check the current worktree again. Apply only the specifically approved items and preserve unrelated work. Verify the resulting diff, links and affected behavior. Update the same report with the result and any items still open. Follow the project's authorization for commits and external actions.
 ``````
 
 ### `.kaif/skills-canonical/strict-code-review/SKILL.md`

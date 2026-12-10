@@ -224,6 +224,8 @@ unpacking, copy each verbatim, replacing the command placeholders (`<BUILD_COMMA
 | `refresh-context` | hygiene | Re-read the master plan, maps, and guidance; rebuild the backlog. |
 | `check-backlog` | hygiene | Walk the knowledge dirs, tag finished work DONE, return the open list. |
 | `experience` | knowledge | Capture a lesson into `EXPERIENCE.md`, or recall relevant lessons before a task. |
+| `sleep-project-consolidation` | accumulated knowledge | Reconstruct the project, find clutter and propose durable knowledge in a single report. Apply approved changes only. |
+| `russian-writing` | requested Russian style | Read the two included Russian references before writing or editing a text for a user who asks for polished Russian. |
 | `report-bug` | knowledge | File a bug document by the canon. |
 | `bug-research` | knowledge | Deep investigation without coding, after 3 failed fix attempts. |
 | `propose-idea` | knowledge | Propose a feature/improvement for the human's approval. |
